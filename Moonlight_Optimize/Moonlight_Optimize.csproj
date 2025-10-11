@@ -8,4 +8,54 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <ItemGroup>
+    <None Remove="Fonts\DrukCyr-Bold.ttf" />
+    <None Remove="Images\Button_Account.png" />
+    <None Remove="Images\Button_Close.png" />
+    <None Remove="Images\Button_Scroll.png" />
+    <None Remove="Images\Cloud.png" />
+    <None Remove="Images\Cloud_With_Socials.png" />
+    <None Remove="Images\logo.png" />
+    <None Remove="Images\Moon.png" />
+    <None Remove="Images\Moonlight Logo %281%29.png" />
+    <None Remove="Images\Moonlight_Logo_TaskPanel.png" />
+    <None Remove="Images\Star.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Fonts\DrukCyr-Bold.ttf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button_Account.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button_Close.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button_Scroll.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Cloud.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Cloud_With_Socials.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\logo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Moon.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Moonlight Logo (1).png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Moonlight_Logo_TaskPanel.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Star.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
 </Project>

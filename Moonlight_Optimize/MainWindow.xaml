@@ -5,8 +5,30 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Moonlight_Optimize"
         mc:Ignorable="d"
-        Title="Moonlight Optimize" Height="500" Width="800" 
-        WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True" Background="Transparent">
+        Title="Moonlight Optimize" Height="500" Width="800" Icon="/Images/Moonlight_Logo_TaskPanel.png"
+        WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True" Background="Transparent"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <FontFamily x:Key="CustomFont">/Fonts/DrukCyr-Bold.ttf</FontFamily>
+        <Style x:Key="NoHoverButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                          VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
 
     <Border x:Name="Border_Main" 
             CornerRadius="15" 
@@ -42,12 +64,14 @@
                     Grid.Column="2" Grid.Row="0"></Image>
 
             <StackPanel Grid.Column="2" Margin="10" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
-                <Button x:Name="ScrollButton" 
+                <Button x:Name="ScrollButton"
                         Width="23" Height="23"
                         Background="Transparent"
                         BorderThickness="0"
                         Click="ScrollButton_Click"
-                        Margin="0,15,10,0">
+                        Margin="0,15,10,0"
+                        Cursor="Hand"
+                        Style="{StaticResource NoHoverButton}">
 
                     <Image Source="/Images/Button_Scroll.png"
                                Width="23" Height="23"
@@ -58,7 +82,9 @@
                         Width="25" Height="25"
                         Background="Transparent"
                         BorderThickness="0"
-                        Click="CloseButton_Click">
+                        Click="CloseButton_Click"
+                        Cursor="Hand"
+                        Style="{StaticResource NoHoverButton}">
 
                     <Image Source="/Images/Button_Close.png" 
                                Width="25" Height="25"
@@ -76,11 +102,32 @@
                     Click="AccountButton_Click"
                     Grid.Row="3"
                     HorizontalAlignment="Left"
-                    Margin="10">
+                    Margin="10"
+                    Cursor="Hand"
+                    Style="{StaticResource NoHoverButton}">
 
                 <Image Source="/Images/Button_Account.png" 
                            Width="50" Height="50"
                            RenderOptions.BitmapScalingMode="HighQuality"/>
+            </Button>
+
+            <Button Background="#540797"
+                    Width="197"
+                    Height="50"
+                    Grid.Row="2"
+                    Grid.Column="1" Grid.ColumnSpan="2" Margin="472,13,10,12"
+                    Content="Оптимизировать"
+                    FontSize="16"
+                    FontFamily="{StaticResource CustomFont}"
+                    Foreground="White"
+                    Cursor="Hand"
+                    BorderBrush="Transparent"
+                    Style="{StaticResource NoHoverButton}">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="15"></Setter>
+                    </Style>
+                </Button.Resources>
             </Button>
         </Grid>
     </Border>

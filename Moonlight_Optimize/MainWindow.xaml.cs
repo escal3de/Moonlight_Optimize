@@ -35,5 +35,10 @@ namespace Moonlight_Optimize
         {
             WindowState = WindowState.Minimized;
         }
+
+        private void AccountButton_Click(Object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }

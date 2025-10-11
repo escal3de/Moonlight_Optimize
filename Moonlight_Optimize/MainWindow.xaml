@@ -68,6 +68,20 @@
 
             <Image Source="/Images/Cloud_With_Socials.png" Height="85" HorizontalAlignment="Center"
                     Grid.Column="1" Grid.Row="2" Margin="0,0,0,-10"></Image>
+
+            <Button x:Name="AccountButton" 
+                    Width="50" Height="50"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Click="AccountButton_Click"
+                    Grid.Row="3"
+                    HorizontalAlignment="Left"
+                    Margin="10">
+
+                <Image Source="/Images/Button_Account.png" 
+                           Width="50" Height="50"
+                           RenderOptions.BitmapScalingMode="HighQuality"/>
+            </Button>
         </Grid>
     </Border>
 </Window>

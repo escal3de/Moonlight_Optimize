@@ -111,6 +111,7 @@
                            RenderOptions.BitmapScalingMode="HighQuality"/>
             </Button>
 
+            <!--Разобраться с шрифтами-->
             <Button Background="#540797"
                     Width="197"
                     Height="50"

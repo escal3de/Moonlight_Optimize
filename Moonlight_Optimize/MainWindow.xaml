@@ -24,6 +24,7 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="auto"></RowDefinition>
                 <RowDefinition Height="*"></RowDefinition>
+                <RowDefinition Height="auto"></RowDefinition>
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"></ColumnDefinition>
@@ -64,6 +65,9 @@
                                RenderOptions.BitmapScalingMode="HighQuality"/>
                 </Button>
             </StackPanel>
+
+            <Image Source="/Images/Cloud_With_Socials.png" Height="85" HorizontalAlignment="Center"
+                    Grid.Column="1" Grid.Row="2" Margin="0,0,0,-10"></Image>
         </Grid>
     </Border>
 </Window>

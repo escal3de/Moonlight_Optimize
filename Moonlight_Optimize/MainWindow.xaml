@@ -273,7 +273,7 @@
                             HorizontalAlignment="Left"
                             Style="{StaticResource NoHoverButton}">
 
-                        <Image Source="/Images/Games/Counter-Strike (1).png" 
+                        <Image Source="/Images/Games/Counter-Strike.png" 
                                Width="140" Height="140"
                                RenderOptions.BitmapScalingMode="HighQuality" Cursor=""/>
                     </Button>

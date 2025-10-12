@@ -275,7 +275,7 @@
 
                         <Image Source="/Images/Games/Counter-Strike.png" 
                                Width="140" Height="140"
-                               RenderOptions.BitmapScalingMode="HighQuality" Cursor=""/>
+                               RenderOptions.BitmapScalingMode="HighQuality"/>
                     </Button>
 
                     <Button x:Name="ButtonGameFortnite"
@@ -392,6 +392,13 @@
                         Cursor="Hand"
                         Grid.Column="0"
                         Style="{StaticResource ButtonWithShadow}">
+                    <Button.ToolTip>
+                        <ToolTip Content="Наш Telegram канал" 
+                                 Placement="Right"
+                                 Background="#3B016E"
+                                 Foreground="White"
+                                 BorderBrush="#540797"/>
+                    </Button.ToolTip>
 
                     <Image Source="/Images/Telegram_Icon.png"
                            Width="40" Height="40"
@@ -407,6 +414,14 @@
                         Grid.Column="1"
                         Style="{StaticResource ButtonWithShadow}">
 
+                    <Button.ToolTip>
+                        <ToolTip Content="YouTube канал разработчика" 
+                                 Placement="Right"
+                                 Background="#3B016E"
+                                 Foreground="White"
+                                 BorderBrush="#540797"/>
+                    </Button.ToolTip>
+
                     <Image Source="/Images/YouTube_Icon.png"
                            Width="40" Height="40"
                            RenderOptions.BitmapScalingMode="HighQuality"/>
@@ -420,6 +435,14 @@
                         Cursor="Hand"
                         Grid.Column="2"
                         Style="{StaticResource ButtonWithShadow}">
+
+                    <Button.ToolTip>
+                        <ToolTip Content="TikTok разработчика" 
+                                 Placement="Right"
+                                 Background="#3B016E"
+                                 Foreground="White"
+                                 BorderBrush="#540797"/>
+                    </Button.ToolTip>
 
                     <Image Source="/Images/TikTok_Icon.png"
                            Width="40" Height="40"
@@ -472,6 +495,14 @@
                     Cursor="Hand"
                     Margin="0,0,100,0"
                     Style="{StaticResource NoHoverButton}">
+
+                <Button.ToolTip>
+                    <ToolTip Content="Добавить профиль с настройками" 
+                             Placement="Right"
+                             Background="#3B016E"
+                             Foreground="White"
+                             BorderBrush="#540797"/>
+                </Button.ToolTip>
 
                 <Image Source="/Images/Button_Add_Profile.png" 
                        Width="50" Height="50"

@@ -246,6 +246,118 @@
                     </Button>
                 </Grid>
             </Border>
+            
+            <!--Основной контент (игры)-->
+            <Border Background="#3B016E" Opacity="0.5" Width="507" Height="310"
+                    Grid.Row="1" Grid.Column="1" Margin="162,10,10,10" Grid.ColumnSpan="2"
+                    CornerRadius="15">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="160"></ColumnDefinition>
+                        <ColumnDefinition Width="160"></ColumnDefinition>
+                        <ColumnDefinition Width="160"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+
+                    <Button x:Name="ButtonGameCS"
+                            Width="140" Height="140"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Click="ButtonGameCS_Click"
+                            Cursor="Hand"
+                            Grid.Column="0"
+                            HorizontalAlignment="Left"
+                            Style="{StaticResource NoHoverButton}">
+
+                        <Image Source="/Images/Games/CS_GAME.png" 
+                               Width="140" Height="140"
+                               RenderOptions.BitmapScalingMode="HighQuality"/>
+                    </Button>
+
+                    <Button x:Name="ButtonGameFortnite"
+                            Width="140" Height="140"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Click="ButtonGameFortnite_Click"
+                            Cursor="Hand"
+                            Grid.Column="1"
+                            Style="{StaticResource NoHoverButton}">
+
+                        <Image Source="/Images/Games/FORTNITE_GAME.png" 
+                               Width="140" Height="140"
+                               RenderOptions.BitmapScalingMode="HighQuality"/>
+                    </Button>
+
+                    <Button x:Name="ButtonGameGta"
+                            Width="140" Height="140"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Click="ButtonGameGta_Click"
+                            Cursor="Hand"
+                            Grid.Column="2"
+                            HorizontalAlignment="Right"
+                            Style="{StaticResource NoHoverButton}">
+
+                        <Image Source="/Images/Games/GTA_GAME.png" 
+                               Width="140" Height="140"
+                               RenderOptions.BitmapScalingMode="HighQuality"/>
+                    </Button>
+
+                    <Button x:Name="ButtonGameValorant"
+                            Width="140" Height="140"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Click="ButtonGameValorant_Click"
+                            Cursor="Hand"
+                            Grid.Column="0"
+                            Grid.Row="1"
+                            HorizontalAlignment="Left"
+                            Margin="0,10,0,0"
+                            Style="{StaticResource NoHoverButton}">
+
+                        <Image Source="/Images/Games/VALORANT_GAME.png" 
+                           Width="140" Height="140"
+                           RenderOptions.BitmapScalingMode="HighQuality"/>
+                    </Button>
+
+                    <Button x:Name="ButtonGameSquad"
+                            Width="140" Height="140"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Click="ButtonGameSquad_Click"
+                            Cursor="Hand"
+                            Grid.Column="1"
+                            Grid.Row="1"
+                            HorizontalAlignment="Center"
+                            Margin="0,10,0,0"
+                            Style="{StaticResource NoHoverButton}">
+
+                        <Image Source="/Images/Games/SQUAD_GAME.png" 
+                           Width="140" Height="140"
+                           RenderOptions.BitmapScalingMode="HighQuality"/>
+                    </Button>
+
+                    <Button x:Name="ButtonGameCyberpunk"
+                            Width="140" Height="140"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Click="ButtonGameCyberpunk_Click"
+                            Cursor="Hand"
+                            Grid.Column="2"
+                            Grid.Row="1"
+                            HorizontalAlignment="Right"
+                            Margin="0,10,0,0"
+                            Style="{StaticResource NoHoverButton}">
+
+                        <Image Source="/Images/Games/CYBERPUNK_GAME.png" 
+                           Width="140" Height="140"
+                           RenderOptions.BitmapScalingMode="HighQuality"/>
+                    </Button>
+                </Grid>
+            </Border>
 
 
             <!--По сути футтер-->

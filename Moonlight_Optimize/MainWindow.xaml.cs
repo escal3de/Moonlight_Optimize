@@ -74,5 +74,35 @@ namespace Moonlight_Optimize
         {
             OpenURL("https://t.me/escal3deit");
         }
+
+        private void ButtonGameCS_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Выбрана игра CS");
+        }
+
+        private void ButtonGameFortnite_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Выбрана игра Fortnite");
+        }
+
+        private void ButtonGameGta_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Выбрана игра GTA");
+        }
+
+        private void ButtonGameValorant_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Выбрана игра VALORANT");
+        }
+
+        private void ButtonGameSquad_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Выбрана игра SQUAD");
+        }
+
+        private void ButtonGameCyberpunk_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Выбрана игра CYBERPUNK");
+        }
     }
 }

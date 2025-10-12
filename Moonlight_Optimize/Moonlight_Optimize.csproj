@@ -18,11 +18,18 @@
     <None Remove="Images\Cloud_With_Socials.png" />
     <None Remove="Images\Constellation.png" />
     <None Remove="Images\Custom_Menu_Icon.png" />
+    <None Remove="Images\Games\Counter-Strike.png" />
     <None Remove="Images\Games\CS_GAME.png" />
+    <None Remove="Images\Games\Cyberpunk.png" />
     <None Remove="Images\Games\CYBERPUNK_GAME.png" />
+    <None Remove="Images\Games\Fortnite.png" />
     <None Remove="Images\Games\FORTNITE_GAME.png" />
+    <None Remove="Images\Games\GTA 5.png" />
+    <None Remove="Images\Games\GTA_5.png" />
     <None Remove="Images\Games\GTA_GAME.png" />
+    <None Remove="Images\Games\Squad.png" />
     <None Remove="Images\Games\SQUAD_GAME.png" />
+    <None Remove="Images\Games\Valorant.png" />
     <None Remove="Images\Games\VALORANT_GAME.png" />
     <None Remove="Images\logo.png" />
     <None Remove="Images\Main_Menu_Icon.png" />
@@ -68,19 +75,37 @@
     <Content Include="Images\Custom_Menu_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Images\Games\Counter-Strike.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Images\Games\CS_GAME.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Games\Cyberpunk.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Games\CYBERPUNK_GAME.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Images\Games\Fortnite.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Images\Games\FORTNITE_GAME.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Games\GTA_5.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Games\GTA_GAME.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Images\Games\Squad.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Images\Games\SQUAD_GAME.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Games\Valorant.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Games\VALORANT_GAME.png">

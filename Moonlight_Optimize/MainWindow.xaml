@@ -9,8 +9,9 @@
         WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True" Background="Transparent"
         WindowStartupLocation="CenterScreen">
 
+    <!--Свойства для элементов-->
     <Window.Resources>
-        <FontFamily x:Key="CustomFont">/Fonts/DrukCyr-Bold.ttf</FontFamily>
+        <FontFamily x:Key="CustomFont">/Fonts/#Druk Wide Cyr</FontFamily>
         <Style x:Key="NoHoverButton" TargetType="Button">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderBrush" Value="Transparent"/>
@@ -28,8 +29,35 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <Style x:Key="ButtonWithShadow" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                      VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#000000" 
+                              Direction="300" 
+                              ShadowDepth="3" 
+                              Opacity="0.5" 
+                              BlurRadius="5"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </Window.Resources>
 
+    <!--Окно + верхняя часть-->
     <Border x:Name="Border_Main" 
             CornerRadius="15" 
             ClipToBounds="True" 
@@ -92,8 +120,187 @@
                 </Button>
             </StackPanel>
 
+
+
+            <!--Центр-->
+            <!--Правый сайд-->
+            <Border Background="#000000" Opacity="0.5" Height="305" Width="50"
+                  Grid.Row="1" Grid.Column="0" HorizontalAlignment="left" Margin="10" CornerRadius="15">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                    </Grid.RowDefinitions>
+
+                    <Button Background="#540797"
+                            Height="50"
+                            Width="50"
+                            Grid.Row="0"
+                            Cursor="Hand"
+                            x:Name="Button_Menu_Flip"
+                            Style="{StaticResource NoHoverButton}">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="15"></Setter>
+                            </Style>
+                        </Button.Resources>
+
+                        <Image Source="/Images/Scroll_Menu.png"
+                               Height="30" Width="30"
+                               RenderOptions.BitmapScalingMode="HighQuality"></Image>
+                    </Button>
+                    <Border Background="#540797" Grid.Row="0" Height="12" VerticalAlignment="Bottom"></Border>
+
+                    <Button Height="50"
+                            Width="50"
+                            Grid.Row="1"
+                            Cursor="Hand"
+                            x:Name="Button_Main_Menu_Swipe"
+                            Style="{StaticResource NoHoverButton}">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="15"></Setter>
+                            </Style>
+                        </Button.Resources>
+
+                        <Image Source="/Images/Main_Menu_Icon.png"
+                               Height="40" Width="40"
+                               RenderOptions.BitmapScalingMode="HighQuality">
+                        </Image>
+                    </Button>
+
+                    <Button Height="50"
+                            Width="50"
+                            Grid.Row="2"
+                            Cursor="Hand"
+                            x:Name="Button_Settings_Menu_Swipe"
+                            Style="{StaticResource NoHoverButton}">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="15"></Setter>
+                            </Style>
+                        </Button.Resources>
+
+                        <Image Source="/Images/Settings_Menu_Icon.png"
+                               Height="40" Width="40"
+                               RenderOptions.BitmapScalingMode="HighQuality">
+                        </Image>
+                    </Button>
+
+                    <Button Height="50"
+                            Width="50"
+                            Grid.Row="3"
+                            Cursor="Hand"
+                            x:Name="Button_Custom_Menu_Swipe"
+                            Style="{StaticResource NoHoverButton}">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="15"></Setter>
+                            </Style>
+                        </Button.Resources>
+
+                        <Image Source="/Images/Custom_Menu_Icon.png"
+                               Height="40" Width="40"
+                               RenderOptions.BitmapScalingMode="HighQuality">
+                        </Image>
+                    </Button>
+
+                    <Button Height="50"
+                            Width="50"
+                            Grid.Row="4"
+                            Cursor="Hand"
+                            x:Name="Network_Menu_Swipe"
+                            Style="{StaticResource NoHoverButton}">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="15"></Setter>
+                            </Style>
+                        </Button.Resources>
+
+                        <Image Source="/Images/Network_Menu_Icon.png"
+                               Height="40" Width="40"
+                               RenderOptions.BitmapScalingMode="HighQuality">
+                        </Image>
+                    </Button>
+
+                    <Button Height="50"
+                            Width="50"
+                            Grid.Row="5"
+                            Cursor="Hand"
+                            x:Name="Updates_Menu_Swipe"
+                            Style="{StaticResource NoHoverButton}">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="15"></Setter>
+                            </Style>
+                        </Button.Resources>
+
+                        <Image Source="/Images/Updates_Menu_Icon.png"
+                               Height="40" Width="40"
+                               RenderOptions.BitmapScalingMode="HighQuality">
+                        </Image>
+                    </Button>
+                </Grid>
+            </Border>
+
+
+            <!--По сути футтер-->
             <Image Source="/Images/Cloud_With_Socials.png" Height="85" HorizontalAlignment="Center"
-                    Grid.Column="1" Grid.Row="2" Margin="0,0,0,-10"></Image>
+                       Grid.Column="1" Grid.Row="1" Margin="-70,341,0,-6" Grid.RowSpan="2"></Image>
+
+            <Grid Width="150" Height="40" Grid.Column="1" Grid.Row="3" Margin="-60,25,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="50"></ColumnDefinition>
+                    <ColumnDefinition Width="50"></ColumnDefinition>
+                    <ColumnDefinition Width="50"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+
+                <Button x:Name="TelegramLinkButton" 
+                        Width="40" Height="40"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Click="TelegramLinkButton_Click"
+                        Cursor="Hand"
+                        Grid.Column="0"
+                        Style="{StaticResource ButtonWithShadow}">
+
+                    <Image Source="/Images/Telegram_Icon.png"
+                           Width="40" Height="40"
+                           RenderOptions.BitmapScalingMode="HighQuality"/>
+                </Button>
+
+                <Button x:Name="YoutubeLinkButton" 
+                        Width="40" Height="40"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Click="YoutubeLinkButton_Click"
+                        Cursor="Hand"
+                        Grid.Column="1"
+                        Style="{StaticResource ButtonWithShadow}">
+
+                    <Image Source="/Images/YouTube_Icon.png"
+                           Width="40" Height="40"
+                           RenderOptions.BitmapScalingMode="HighQuality"/>
+                </Button>
+
+                <Button x:Name="TiktokLinkButton" 
+                        Width="40" Height="40"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Click="TiktokLinkButton_Click"
+                        Cursor="Hand"
+                        Grid.Column="2"
+                        Style="{StaticResource ButtonWithShadow}">
+
+                    <Image Source="/Images/TikTok_Icon.png"
+                           Width="40" Height="40"
+                           RenderOptions.BitmapScalingMode="HighQuality"/>
+                </Button>
+            </Grid>
 
             <Button x:Name="AccountButton" 
                     Width="50" Height="50"
@@ -111,15 +318,13 @@
                            RenderOptions.BitmapScalingMode="HighQuality"/>
             </Button>
 
-            <!--Разобраться с шрифтами-->
             <Button Background="#540797"
                     Width="197"
                     Height="50"
                     Grid.Row="2"
                     Grid.Column="1" Grid.ColumnSpan="2" Margin="472,13,10,12"
-                    Content="Оптимизировать"
-                    FontSize="16"
-                    FontFamily="{StaticResource CustomFont}"
+                    Content="ОПТИМИЗИРОВАТЬ"
+                    FontFamily="Druk Cyr"
                     Foreground="White"
                     Cursor="Hand"
                     BorderBrush="Transparent"
@@ -129,6 +334,23 @@
                         <Setter Property="CornerRadius" Value="15"></Setter>
                     </Style>
                 </Button.Resources>
+            </Button>
+
+            <Button x:Name="AddProfileButton" 
+                    Width="50" Height="50"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Click="AddProfileButton_Click"
+                    Grid.Row="3"
+                    Grid.Column="1"
+                    HorizontalAlignment="Right"
+                    Cursor="Hand"
+                    Margin="0,0,100,0"
+                    Style="{StaticResource NoHoverButton}">
+
+                <Image Source="/Images/Button_Add_Profile.png" 
+                       Width="50" Height="50"
+                       RenderOptions.BitmapScalingMode="HighQuality"/>
             </Button>
         </Grid>
     </Border>

@@ -246,7 +246,7 @@
                     </Button>
                 </Grid>
             </Border>
-            
+
             <!--Основной контент (игры)-->
             <Border Background="#3B016E" Opacity="0.5" Width="507" Height="310"
                     Grid.Row="1" Grid.Column="1" Margin="162,10,10,10" Grid.ColumnSpan="2"
@@ -260,6 +260,7 @@
                         <ColumnDefinition Width="160"></ColumnDefinition>
                         <ColumnDefinition Width="160"></ColumnDefinition>
                         <ColumnDefinition Width="160"></ColumnDefinition>
+                        <ColumnDefinition Width="9"></ColumnDefinition>
                     </Grid.ColumnDefinitions>
 
                     <Button x:Name="ButtonGameCS"
@@ -356,8 +357,20 @@
                            Width="140" Height="140"
                            RenderOptions.BitmapScalingMode="HighQuality"/>
                     </Button>
+
+                    <Border Background="#6B00C9" Width="7" Height="140"
+                            Grid.Column="3"
+                            Grid.Row="0"
+                            Cursor="Hand"
+                            x:Name="Slider"
+                            MouseRightButtonDown="Slider_MouseLeftButtonDown">
+                    </Border>
                 </Grid>
             </Border>
+            <Image Source="/Images/Constellation.png" Height="307" Width="193"
+                   Grid.Row="1"
+                   HorizontalAlignment="Left"
+                   Margin="73,19,0,19" Grid.ColumnSpan="2"/>
 
 
             <!--По сути футтер-->

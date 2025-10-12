@@ -58,6 +58,14 @@ namespace Moonlight_Optimize
             }
         }
 
+        private void Slider_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (e.RightButton == MouseButtonState.Pressed)
+            {
+                Slider.PointToScreen(new Point(1, 1));
+            }
+        }
+
         private void AddProfileButton_Click(object sender, RoutedEventArgs e) { }
 
         private void YoutubeLinkButton_Click(object sender, RoutedEventArgs e)

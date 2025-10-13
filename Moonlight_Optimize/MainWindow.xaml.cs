@@ -1,11 +1,14 @@
 ﻿using System.Windows;
 using System.Windows.Input;
 using System.Diagnostics;
+using Moonlight_Optimize.Games;
 
 namespace Moonlight_Optimize
 {
     public partial class MainWindow : Window
     {
+        protected Game? choicedGame { get; set; }
+        protected OptimizeVariable optimizeVariable { get; set; } = OptimizeVariable.None;
         public MainWindow()
         {
             InitializeComponent();
@@ -25,38 +28,11 @@ namespace Moonlight_Optimize
             else Topmost = true;
         }
 
-        private void ScrollButton_Click(object sender, RoutedEventArgs e)
-        {
-            WindowState = WindowState.Minimized;
-        }
+        private void ScrollButton_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
+        private void CloseButton_Click(object sender, RoutedEventArgs e) => Close();
+        private void Border_MouseLeftButtonDown(object sender, MouseButtonEventArgs e) => DragMove();
 
-        private void CloseButton_Click(object sender, RoutedEventArgs e)
-        {
-            Close();
-        }
-
-        private void Border_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            DragMove();
-        }
-
-        private void AccountButton_Click(object sender, RoutedEventArgs e)
-        {
-            string fontPath = @"C:\Users\Stase\source\repos\Moonlight_Optimize\Moonlight_Optimize\Fonts\Druk Wide Cyr.ttf";
-
-            try
-            {
-                var collection = new System.Drawing.Text.PrivateFontCollection();
-                collection.AddFontFile(fontPath);
-
-                string fontName = collection.Families[0].Name;
-                System.Windows.MessageBox.Show($"Имя шрифта: {fontName}");
-            }
-            catch (Exception ex)
-            {
-                System.Windows.MessageBox.Show($"Ошибка: {ex.Message}");
-            }
-        }
+        private void AccountButton_Click(object sender, RoutedEventArgs e) { }
 
         private void Slider_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
@@ -69,48 +45,25 @@ namespace Moonlight_Optimize
         private void AddProfileButton_Click(object sender, RoutedEventArgs e) { }
 
         private void YoutubeLinkButton_Click(object sender, RoutedEventArgs e)
-        {
-            OpenURL("https://www.youtube.com/@escal3de");
-        }
+            => OpenURL("https://www.youtube.com/@escal3de");
 
         private void TiktokLinkButton_Click(object sender, RoutedEventArgs e)
-        {
-            OpenURL("https://www.tiktok.com/@escal3de?_t=ZS-8z4QmzUhDOc&_r=1");
-        }
+            => OpenURL("https://www.tiktok.com/@escal3de?_t=ZS-8z4QmzUhDOc&_r=1");
 
         private void TelegramLinkButton_Click(object sender, RoutedEventArgs e)
-        {
-            OpenURL("https://t.me/escal3deit");
-        }
+            => OpenURL("https://t.me/escal3deit");
 
-        private void ButtonGameCS_Click(object sender, RoutedEventArgs e)
-        {
-            MessageBox.Show("Выбрана игра CS");
-        }
+        private void ButtonGameCS_Click(object sender, RoutedEventArgs e) => choicedGame = new Game("CS", optimizeVariable);
+        private void ButtonGameFortnite_Click(object sender, RoutedEventArgs e) => choicedGame = new Game("Fortnite", optimizeVariable);
+        private void ButtonGameGta_Click(object sender, RoutedEventArgs e) => choicedGame = new Game("GTA", optimizeVariable);
+        private void ButtonGameValorant_Click(object sender, RoutedEventArgs e) => choicedGame = new Game("Valorant", optimizeVariable);
+        private void ButtonGameSquad_Click(object sender, RoutedEventArgs e) => choicedGame = new Game("Squad", optimizeVariable);
+        private void ButtonGameCyberpunk_Click(object sender, RoutedEventArgs e) => choicedGame = new Game("Cyberpunk", optimizeVariable);
 
-        private void ButtonGameFortnite_Click(object sender, RoutedEventArgs e)
+        private void OptimizeButton_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Выбрана игра Fortnite");
-        }
-
-        private void ButtonGameGta_Click(object sender, RoutedEventArgs e)
-        {
-            MessageBox.Show("Выбрана игра GTA");
-        }
-
-        private void ButtonGameValorant_Click(object sender, RoutedEventArgs e)
-        {
-            MessageBox.Show("Выбрана игра VALORANT");
-        }
-
-        private void ButtonGameSquad_Click(object sender, RoutedEventArgs e)
-        {
-            MessageBox.Show("Выбрана игра SQUAD");
-        }
-
-        private void ButtonGameCyberpunk_Click(object sender, RoutedEventArgs e)
-        {
-            MessageBox.Show("Выбрана игра CYBERPUNK");
+            ChoiceDialog choiceDialog = new ChoiceDialog();
+            choiceDialog.ShowDialog();
         }
     }
 }

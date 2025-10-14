@@ -3,6 +3,7 @@ using System.Windows.Input;
 using System.Diagnostics;
 using Moonlight_Optimize.Games;
 using Moonlight_Optimize.DialogBoxes;
+using Moonlight_Optimize.Tools;
 
 namespace Moonlight_Optimize
 {
@@ -12,8 +13,19 @@ namespace Moonlight_Optimize
         public static OptimizeVariable optimizeVariable { get; set; } = OptimizeVariable.None;
         public MainWindow()
         {
-            InitializeComponent();
+            Start();
             Opacity = 1; // сделать регулировку в настройках для прозрачности
+        }
+
+        private void Start()
+        {
+            if (!AdministatorModeCheck.IsRunningAsAdministrator())
+            {
+                AdministatorModeCheck.RequestAdministratorPrivileges();
+                return;
+            }
+
+            InitializeComponent();
         }
 
         private void OpenURL(string url)

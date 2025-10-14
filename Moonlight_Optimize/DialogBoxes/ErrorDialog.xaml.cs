@@ -12,11 +12,11 @@ namespace Moonlight_Optimize.DialogBoxes
         public ErrorDialog(string text)
         {
             InitializeComponent();
-            ProblemLabel.Content = $"Описание: {text}";
+            ProblemTextBlock.Text = $"Описание: {text}";
         }
 
         private void Border_MouseLeftButtonDown(object sender, MouseButtonEventArgs e) => DragMove();
 
-        private void CloseButton_Click(object sender, RoutedEventArgs e) => Hide();
+        private void CloseButton_Click(object sender, RoutedEventArgs e) => Close();
     }
 }

@@ -9,6 +9,9 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using Moonlight_Optimize.DialogBoxes;
+using Moonlight_Optimize.Games;
+using Moonlight_Optimize.Optimize;
 
 namespace Moonlight_Optimize
 {
@@ -35,7 +38,7 @@ namespace Moonlight_Optimize
         }
 
         private void Border_MouseLeftButtonDown(object sender, MouseButtonEventArgs e) => DragMove();
-
+        private void CloseButton_Click(object sender, RoutedEventArgs e) => Close();
         private void DropdownButton_Click(object sender, RoutedEventArgs e) => DropdownPopup.IsOpen = !DropdownPopup.IsOpen;
 
         private void DropdownList_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -64,6 +67,29 @@ namespace Moonlight_Optimize
             }
 
             DropdownPopup.IsOpen = false;
+        }
+
+        private void ClaimSettingsButton_Click(object sender, RoutedEventArgs e)
+        {
+            var graphics = new Graphics();
+            string @path = string.Empty;
+
+            switch (MainWindow.ChoicedGame.ToString(), MainWindow.optimizeVariable)
+            {
+                case ("Fortnite", OptimizeVariable.None):
+                    path = @"C:\Users\Stase\source\repos\Moonlight_Optimize\Moonlight_Optimize\Optimize\Configs\Fortnite\Fortnite.nip";
+                    break;
+
+                case ("Fortnite", OptimizeVariable.Speed):
+                    path = @"Optimize\Configs\Fortnite\Fortnite (optimize).nip";
+                    break;
+
+                case ("Fortnite", OptimizeVariable.Potato):
+                    path = @"Optimize\Configs\Fortnite\Fortnite (p).nip";
+                    break;
+            }
+
+            graphics.ApplyNipProfile(path, MainWindow.ChoicedGame.ToString());
         }
     }
 }

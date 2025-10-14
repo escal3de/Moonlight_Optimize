@@ -96,12 +96,16 @@
                 </Button>
             </Grid>
 
-            <Label Content="$problem"
-                   Grid.Row="1"
-                   FontFamily="Druk Cyr"
-                   FontSize="12"
-                   Foreground="#FFFFFF"
-                   x:Name="ProblemLabel"></Label>
+            <TextBlock Grid.Row="1"
+                       x:Name="ProblemTextBlock"
+                       Text="$problem"
+                       FontFamily="Druk Cyr"
+                       FontSize="12"
+                       Foreground="#FFFFFF"
+                       TextWrapping="Wrap"
+                       Margin="10,5,10,5"
+                       HorizontalAlignment="Stretch"
+                       VerticalAlignment="Top"/>
         </Grid>
     </Border>
 </Window>

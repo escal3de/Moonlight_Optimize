@@ -17,7 +17,7 @@ namespace Moonlight_Optimize.Games
 
         public override string ToString()
         {
-            return $"Игра: {gameName}";
+            return gameName;
         }
     }
 }

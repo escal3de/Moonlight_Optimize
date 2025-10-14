@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
+    <ApplicationIcon>Images\Moonlight-Logo-_1_.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
@@ -46,10 +47,18 @@
     <None Remove="Images\Settings_Menu_Icon.png" />
     <None Remove="Images\Settins_Menu_Icon.png" />
     <None Remove="Images\Star.png" />
+    <None Remove="Images\Star_Another.png" />
     <None Remove="Images\Telegram_Icon.png" />
     <None Remove="Images\TikTok_Icon.png" />
     <None Remove="Images\Updates_Menu_Icon.png" />
     <None Remove="Images\YouTube_Icon.png" />
+    <None Remove="Optimize\Component\graphicscomponent.exe" />
+    <None Remove="Optimize\Component\graphicscomponent.exe.config" />
+    <None Remove="Optimize\Configs\CS\Counter-strike 2 %28optimize%29.nip" />
+    <None Remove="Optimize\Configs\CS\Counter-strike 2.nip" />
+    <None Remove="Optimize\Configs\Fortnite\Fortnite %28optimize%29.nip" />
+    <None Remove="Optimize\Configs\Fortnite\Fortnite %28p%29.nip" />
+    <None Remove="Optimize\Configs\Fortnite\Fortnite.nip" />
   </ItemGroup>
 
   <ItemGroup>
@@ -134,6 +143,7 @@
     <Content Include="Images\Moonlight Logo (1).png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Images\Moonlight-Logo-_1_.ico" />
     <Content Include="Images\Moonlight_Logo_TaskPanel.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
@@ -158,6 +168,9 @@
     <Content Include="Images\Star.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Images\Star_Another.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Images\Telegram_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
@@ -170,10 +183,37 @@
     <Content Include="Images\YouTube_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Optimize\Component\graphicscomponent.exe">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Optimize\Component\graphicscomponent.exe.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Optimize\Configs\CS\Counter-strike 2 (optimize).nip">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Optimize\Configs\CS\Counter-strike 2.nip">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Optimize\Configs\Fortnite\Fortnite (optimize).nip">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Optimize\Configs\Fortnite\Fortnite (p).nip">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Optimize\Configs\Fortnite\Fortnite.nip">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="System.Drawing.Common" Version="9.0.9" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="DialogBoxes\InfoDialog.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
   </ItemGroup>
 
 </Project>

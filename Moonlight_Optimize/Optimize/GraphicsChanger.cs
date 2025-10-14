@@ -8,9 +8,9 @@ using Moonlight_Optimize.DialogBoxes;
 
 namespace Moonlight_Optimize.Optimize
 {
-    public class Graphics
+    public class GraphicsChanger
     {
-        private const string GraphicsComponent = @"C:\Users\Stase\source\repos\Moonlight_Optimize\Moonlight_Optimize\bin\Debug\net10.0-windows\Optimize\Component\graphicscomponent.exe";
+        private const string GraphicsComponent = @"\Optimize\Component\graphicscomponent.exe";
 
         public void ApplyNipProfile(string nipFilePath, string GameName)
         {
@@ -38,9 +38,9 @@ namespace Moonlight_Optimize.Optimize
 
                 using (Process process = Process.Start(psi))
                 {
-                    process.WaitForExit();
+                    process?.WaitForExit();
 
-                    if (process.ExitCode == 0)
+                    if (process?.ExitCode == 0)
                     {
                         new InfoDialog("Настройки игры успешно применены!").ShowDialog();
                     }
@@ -54,7 +54,7 @@ namespace Moonlight_Optimize.Optimize
 
             catch (Exception ex)
             {
-                new ErrorDialog("Критическая ошибка: {ex.Message}").ShowDialog();
+                new ErrorDialog($"Критическая ошибка: {ex.Message}").ShowDialog();
             }
         }
     }

@@ -48,19 +48,19 @@ namespace Moonlight_Optimize
                 switch (DropdownList.SelectedItem)
                 {
                     case "СБРОСИТЬ":
-                        MainWindow.optimizeVariable = Games.OptimizeVariable.None;
+                        MainWindow.OptimizeVariable = OptimizeVariable.None;
                         DropdownButton.Content = "СБРОСИТЬ";
                         break;
                     case "СКОРОСТЬ":
-                        MainWindow.optimizeVariable = Games.OptimizeVariable.Speed;
+                        MainWindow.OptimizeVariable = OptimizeVariable.Speed;
                         DropdownButton.Content = "СКОРОСТЬ";
                         break;
                     case "КАЧЕСТВО":
-                        MainWindow.optimizeVariable = Games.OptimizeVariable.Quality;
+                        MainWindow.OptimizeVariable = OptimizeVariable.Quality;
                         DropdownButton.Content = "КАЧЕСТВО";
                         break;
                     case "КАРТОШКА":
-                        MainWindow.optimizeVariable = Games.OptimizeVariable.Potato;
+                        MainWindow.OptimizeVariable = OptimizeVariable.Potato;
                         DropdownButton.Content = "КАРТОШКА";
                         break;
                 }
@@ -71,25 +71,8 @@ namespace Moonlight_Optimize
 
         private void ClaimSettingsButton_Click(object sender, RoutedEventArgs e)
         {
-            var graphics = new Graphics();
-            string @path = string.Empty;
-
-            switch (MainWindow.ChoicedGame.ToString(), MainWindow.optimizeVariable)
-            {
-                case ("Fortnite", OptimizeVariable.None):
-                    path = @"C:\Users\Stase\source\repos\Moonlight_Optimize\Moonlight_Optimize\Optimize\Configs\Fortnite\Fortnite.nip";
-                    break;
-
-                case ("Fortnite", OptimizeVariable.Speed):
-                    path = @"Optimize\Configs\Fortnite\Fortnite (optimize).nip";
-                    break;
-
-                case ("Fortnite", OptimizeVariable.Potato):
-                    path = @"Optimize\Configs\Fortnite\Fortnite (p).nip";
-                    break;
-            }
-
-            graphics.ApplyNipProfile(path, MainWindow.ChoicedGame.ToString());
+            var claimSettings = new ClaimSettings(MainWindow.ChoicedGame.ToString(), MainWindow.OptimizeVariable);
+            claimSettings.Claim();
         }
     }
 }

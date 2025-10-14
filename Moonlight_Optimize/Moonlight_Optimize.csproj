@@ -39,7 +39,10 @@
     <None Remove="Images\Moonlight Logo %281%29.png" />
     <None Remove="Images\Moonlight_Logo_TaskPanel.png" />
     <None Remove="Images\Network_Menu_Icon.png" />
+    <None Remove="Images\OK_Icon.png" />
+    <None Remove="Images\Problem_Icon.png" />
     <None Remove="Images\Scroll_Menu.png" />
+    <None Remove="Images\Scroll_Up_Icon.png" />
     <None Remove="Images\Settings_Menu_Icon.png" />
     <None Remove="Images\Settins_Menu_Icon.png" />
     <None Remove="Images\Star.png" />
@@ -137,7 +140,16 @@
     <Content Include="Images\Network_Menu_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Images\OK_Icon.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Problem_Icon.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Images\Scroll_Menu.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Scroll_Up_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Settings_Menu_Icon.png">

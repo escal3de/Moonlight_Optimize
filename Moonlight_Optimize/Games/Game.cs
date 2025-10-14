@@ -14,5 +14,10 @@ namespace Moonlight_Optimize.Games
             this.gameName = nameName;
             this.optimizeVariable = optimizeVariable;
         }
+
+        public override string ToString()
+        {
+            return $"Игра: {gameName}";
+        }
     }
 }

@@ -2,13 +2,14 @@
 using System.Windows.Input;
 using System.Diagnostics;
 using Moonlight_Optimize.Games;
+using Moonlight_Optimize.DialogBoxes;
 
 namespace Moonlight_Optimize
 {
     public partial class MainWindow : Window
     {
-        protected Game? choicedGame { get; set; }
-        protected OptimizeVariable optimizeVariable { get; set; } = OptimizeVariable.None;
+        public static Game? ChoicedGame { get; set; }
+        public static OptimizeVariable optimizeVariable { get; set; } = OptimizeVariable.None;
         public MainWindow()
         {
             InitializeComponent();
@@ -53,17 +54,26 @@ namespace Moonlight_Optimize
         private void TelegramLinkButton_Click(object sender, RoutedEventArgs e)
             => OpenURL("https://t.me/escal3deit");
 
-        private void ButtonGameCS_Click(object sender, RoutedEventArgs e) => choicedGame = new Game("CS", optimizeVariable);
-        private void ButtonGameFortnite_Click(object sender, RoutedEventArgs e) => choicedGame = new Game("Fortnite", optimizeVariable);
-        private void ButtonGameGta_Click(object sender, RoutedEventArgs e) => choicedGame = new Game("GTA", optimizeVariable);
-        private void ButtonGameValorant_Click(object sender, RoutedEventArgs e) => choicedGame = new Game("Valorant", optimizeVariable);
-        private void ButtonGameSquad_Click(object sender, RoutedEventArgs e) => choicedGame = new Game("Squad", optimizeVariable);
-        private void ButtonGameCyberpunk_Click(object sender, RoutedEventArgs e) => choicedGame = new Game("Cyberpunk", optimizeVariable);
+        private void ButtonGameCS_Click(object sender, RoutedEventArgs e) => ChoicedGame = new Game("CS", optimizeVariable);
+        private void ButtonGameFortnite_Click(object sender, RoutedEventArgs e) => ChoicedGame = new Game("Fortnite", optimizeVariable);
+        private void ButtonGameGta_Click(object sender, RoutedEventArgs e) => ChoicedGame = new Game("GTA", optimizeVariable);
+        private void ButtonGameValorant_Click(object sender, RoutedEventArgs e) => ChoicedGame = new Game("Valorant", optimizeVariable);
+        private void ButtonGameSquad_Click(object sender, RoutedEventArgs e) => ChoicedGame = new Game("Squad", optimizeVariable);
+        private void ButtonGameCyberpunk_Click(object sender, RoutedEventArgs e) => ChoicedGame = new Game("Cyberpunk", optimizeVariable);
 
         private void OptimizeButton_Click(object sender, RoutedEventArgs e)
         {
-            ChoiceDialog choiceDialog = new ChoiceDialog();
-            choiceDialog.ShowDialog();
+            if (ChoicedGame != null)
+            {
+                var choiceDialog = new ChoiceDialog();
+                choiceDialog.ShowDialog();
+            }
+
+            else
+            {
+                var errorDialog = new ErrorDialog("Выберите игру.");
+                errorDialog.ShowDialog();
+            }
         }
     }
 }

@@ -8,7 +8,7 @@ namespace Moonlight_Optimize.Games
     {
         None,
         Speed,
-        BestGraphics,
+        Quality,
         Potato
     }
 }

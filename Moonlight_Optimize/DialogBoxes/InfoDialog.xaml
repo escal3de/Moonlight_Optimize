@@ -8,8 +8,11 @@
         AllowsTransparency="True" Background="Transparent"
         Title="InfoDialog" Height="160" Width="300">
     <Window.Resources>
+        <Style TargetType="Button" x:Key="PlaySound">
+            <EventSetter Event="Click" Handler="PlayButtonSound"/>
+        </Style>
         <FontFamily x:Key="CustomFont">/Fonts/#Druk Wide Cyr</FontFamily>
-        <Style x:Key="NoHoverButton" TargetType="Button">
+        <Style x:Key="NoHoverButton" TargetType="Button" BasedOn="{StaticResource PlaySound}">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderBrush" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="0"/>
@@ -23,32 +26,6 @@
                                       VerticalAlignment="Center"/>
                         </Border>
                     </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <Style x:Key="ButtonWithShadow" TargetType="Button">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderBrush" Value="Transparent"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}"
-                    BorderBrush="{TemplateBinding BorderBrush}"
-                    BorderThickness="{TemplateBinding BorderThickness}">
-                            <ContentPresenter HorizontalAlignment="Center" 
-                                  VerticalAlignment="Center"/>
-                        </Border>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-            <Setter Property="Effect">
-                <Setter.Value>
-                    <DropShadowEffect Color="#000000" 
-                          Direction="300" 
-                          ShadowDepth="3" 
-                          Opacity="0.5" 
-                          BlurRadius="5"/>
                 </Setter.Value>
             </Setter>
         </Style>

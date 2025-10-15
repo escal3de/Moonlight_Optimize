@@ -10,7 +10,7 @@ namespace Moonlight_Optimize.Optimize
 {
     public class GraphicsChanger
     {
-        private const string GraphicsComponent = @"\Optimize\Component\graphicscomponent.exe";
+        private const string GraphicsComponent = @"Optimize\Component\graphicscomponent.exe";
 
         public void ApplyNipProfile(string nipFilePath, string GameName)
         {

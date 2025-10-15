@@ -24,7 +24,7 @@ namespace Moonlight_Optimize.Optimize
             switch (gameName, optimzieVariable)
             {
                 case ("Fortnite", OptimizeVariable.None):
-                    path = @"C:\Users\Stase\source\repos\Moonlight_Optimize\Moonlight_Optimize\Optimize\Configs\Fortnite\Fortnite.nip";
+                    path = @"Optimize\Configs\Fortnite\Fortnite.nip";
                     break;
 
                 case ("Fortnite", OptimizeVariable.Speed):

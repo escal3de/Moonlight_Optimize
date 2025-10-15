@@ -1,6 +1,7 @@
-﻿using System;
-using System.Windows.Input;
+﻿using Moonlight_Optimize.Tools;
+using System;
 using System.Windows;
+using System.Windows.Input;
 
 namespace Moonlight_Optimize.DialogBoxes
 {
@@ -18,5 +19,10 @@ namespace Moonlight_Optimize.DialogBoxes
         private void Border_MouseLeftButtonDown(object sender, MouseButtonEventArgs e) => DragMove();
 
         private void CloseButton_Click(object sender, RoutedEventArgs e) => Close();
+
+        private void PlayButtonSound(object sender, RoutedEventArgs e)
+        {
+            new PlayButtonSound(@"Sound\Click.wav").Play();
+        }
     }
 }

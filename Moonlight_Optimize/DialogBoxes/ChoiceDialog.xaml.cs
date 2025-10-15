@@ -1,4 +1,9 @@
-﻿using System;
+﻿using Moonlight_Optimize.DialogBoxes;
+using Moonlight_Optimize.Games;
+using Moonlight_Optimize.Optimize;
+using Moonlight_Optimize.Tools;
+using Moonlight_Optimize.Pages;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows;
@@ -9,9 +14,6 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
-using Moonlight_Optimize.DialogBoxes;
-using Moonlight_Optimize.Games;
-using Moonlight_Optimize.Optimize;
 
 namespace Moonlight_Optimize
 {
@@ -24,7 +26,7 @@ namespace Moonlight_Optimize
         {
             InitializeComponent();
 
-            GameChoicedLabel.Content = MainWindow.ChoicedGame;
+            GameChoicedLabel.Content = MainPage.ChoicedGame;
 
             var variable = new List<string>
             {
@@ -48,19 +50,19 @@ namespace Moonlight_Optimize
                 switch (DropdownList.SelectedItem)
                 {
                     case "СБРОСИТЬ":
-                        MainWindow.OptimizeVariable = OptimizeVariable.None;
+                        MainPage.OptimizeVariable = OptimizeVariable.None;
                         DropdownButton.Content = "СБРОСИТЬ";
                         break;
                     case "СКОРОСТЬ":
-                        MainWindow.OptimizeVariable = OptimizeVariable.Speed;
+                        MainPage.OptimizeVariable = OptimizeVariable.Speed;
                         DropdownButton.Content = "СКОРОСТЬ";
                         break;
                     case "КАЧЕСТВО":
-                        MainWindow.OptimizeVariable = OptimizeVariable.Quality;
+                        MainPage.OptimizeVariable = OptimizeVariable.Quality;
                         DropdownButton.Content = "КАЧЕСТВО";
                         break;
                     case "КАРТОШКА":
-                        MainWindow.OptimizeVariable = OptimizeVariable.Potato;
+                        MainPage.OptimizeVariable = OptimizeVariable.Potato;
                         DropdownButton.Content = "КАРТОШКА";
                         break;
                 }
@@ -71,8 +73,13 @@ namespace Moonlight_Optimize
 
         private void ClaimSettingsButton_Click(object sender, RoutedEventArgs e)
         {
-            var claimSettings = new ClaimSettings(MainWindow.ChoicedGame.ToString(), MainWindow.OptimizeVariable);
+            var claimSettings = new ClaimSettings(MainPage.ChoicedGame.ToString(), MainPage.OptimizeVariable);
             claimSettings.Claim();
+        }
+
+        private void PlayButtonSound(object sender, RoutedEventArgs e)
+        {
+            new PlayButtonSound(@"Sound\Click.wav").Play();
         }
     }
 }

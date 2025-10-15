@@ -55,6 +55,7 @@ namespace Moonlight_Optimize.Optimize
             catch (Exception ex)
             {
                 new ErrorDialog($"Критическая ошибка: {ex.Message}").ShowDialog();
+                MessageBox.Show(ex.Message);
             }
         }
     }

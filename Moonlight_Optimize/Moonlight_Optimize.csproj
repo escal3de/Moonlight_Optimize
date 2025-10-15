@@ -59,6 +59,7 @@
     <None Remove="Optimize\Configs\Fortnite\Fortnite %28optimize%29.nip" />
     <None Remove="Optimize\Configs\Fortnite\Fortnite %28p%29.nip" />
     <None Remove="Optimize\Configs\Fortnite\Fortnite.nip" />
+    <None Remove="Sound\Click.wav" />
   </ItemGroup>
 
   <ItemGroup>
@@ -202,6 +203,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Optimize\Configs\Fortnite\Fortnite.nip">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Sound\Click.wav">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

@@ -1,9 +1,11 @@
-﻿using System.Windows;
-using System.Windows.Input;
-using System.Diagnostics;
+﻿using Moonlight_Optimize.DialogBoxes;
 using Moonlight_Optimize.Games;
-using Moonlight_Optimize.DialogBoxes;
 using Moonlight_Optimize.Tools;
+using System.Diagnostics;
+using System.Media;
+using System.Numerics;
+using System.Windows;
+using System.Windows.Input;
 
 namespace Moonlight_Optimize
 {
@@ -14,7 +16,7 @@ namespace Moonlight_Optimize
         public MainWindow()
         {
             Start();
-            Opacity = 0.8; // сделать регулировку в настройках для прозрачности
+            Opacity = 1; // сделать регулировку в настройках для прозрачности
         }
 
         private void Start()
@@ -39,6 +41,15 @@ namespace Moonlight_Optimize
 
             if (!Topmost) Topmost = !Topmost;
             else Topmost = true;
+        }
+
+        private void PlayButtonSound(object sender, RoutedEventArgs e)
+        {
+            SoundPlayer player = new SoundPlayer
+            {
+                SoundLocation = "/Sound/Click.Wav"
+            };
+            player.Play();
         }
 
         private void ScrollButton_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;

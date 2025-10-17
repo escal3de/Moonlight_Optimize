@@ -17,7 +17,7 @@ namespace Moonlight_Optimize
         {
             InitializeComponent();
             MainFrame.Navigate(new MainPage());
-            Opacity = 1; // сделать регулировку в настройках для прозрачности
+            Opacity = AppState.WindowOpacity; // сделать регулировку в настройках для прозрачности
         }
 
         // АНИМКА ДЛЯ ПРОГИ, КОТОРАЯ АКТИВИРУЕТ МУНЛАЙТ

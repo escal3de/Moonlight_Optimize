@@ -26,7 +26,7 @@ namespace Moonlight_Optimize
         {
             InitializeComponent();
 
-            GameChoicedLabel.Content = MainPage.ChoicedGame;
+            GameChoicedLabel.Content = AppState.ChoicedGame;
 
             var variable = new List<string>
             {
@@ -50,19 +50,19 @@ namespace Moonlight_Optimize
                 switch (DropdownList.SelectedItem)
                 {
                     case "СБРОСИТЬ":
-                        MainPage.OptimizeVariable = OptimizeVariable.None;
+                        AppState.OptimizeVariable = OptimizeVariable.None;
                         DropdownButton.Content = "СБРОСИТЬ";
                         break;
                     case "СКОРОСТЬ":
-                        MainPage.OptimizeVariable = OptimizeVariable.Speed;
+                        AppState.OptimizeVariable = OptimizeVariable.Speed;
                         DropdownButton.Content = "СКОРОСТЬ";
                         break;
                     case "КАЧЕСТВО":
-                        MainPage.OptimizeVariable = OptimizeVariable.Quality;
+                        AppState.OptimizeVariable = OptimizeVariable.Quality;
                         DropdownButton.Content = "КАЧЕСТВО";
                         break;
                     case "КАРТОШКА":
-                        MainPage.OptimizeVariable = OptimizeVariable.Potato;
+                        AppState.OptimizeVariable = OptimizeVariable.Potato;
                         DropdownButton.Content = "КАРТОШКА";
                         break;
                 }
@@ -73,7 +73,7 @@ namespace Moonlight_Optimize
 
         private void ClaimSettingsButton_Click(object sender, RoutedEventArgs e)
         {
-            var claimSettings = new ClaimSettings(MainPage.ChoicedGame.ToString(), MainPage.OptimizeVariable);
+            var claimSettings = new ClaimSettings(AppState.ChoicedGame.ToString(), AppState.OptimizeVariable);
             claimSettings.Claim();
         }
 

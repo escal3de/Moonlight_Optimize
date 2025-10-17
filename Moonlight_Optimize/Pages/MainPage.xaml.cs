@@ -6,15 +6,13 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 
 namespace Moonlight_Optimize.Pages
 {
     public partial class MainPage : Page
     {
-        public static Game? ChoicedGame { get; set; }
-        public static OptimizeVariable OptimizeVariable { get; set; } = OptimizeVariable.None;
-
         public MainPage()
         {
             InitializeComponent();
@@ -78,16 +76,23 @@ namespace Moonlight_Optimize.Pages
         private void TelegramLinkButton_Click(object sender, RoutedEventArgs e)
             => OpenURL("https://t.me/escal3deit");
 
-        private void ButtonGameCS_Click(object sender, RoutedEventArgs e) => ChoicedGame = new Game("CS", OptimizeVariable);
-        private void ButtonGameFortnite_Click(object sender, RoutedEventArgs e) => ChoicedGame = new Game("Fortnite", OptimizeVariable);
-        private void ButtonGameGta_Click(object sender, RoutedEventArgs e) => ChoicedGame = new Game("GTA", OptimizeVariable);
-        private void ButtonGameValorant_Click(object sender, RoutedEventArgs e) => ChoicedGame = new Game("Valorant", OptimizeVariable);
-        private void ButtonGameSquad_Click(object sender, RoutedEventArgs e) => ChoicedGame = new Game("Squad", OptimizeVariable);
-        private void ButtonGameCyberpunk_Click(object sender, RoutedEventArgs e) => ChoicedGame = new Game("Cyberpunk", OptimizeVariable);
+        // сделать эту кнопку
+        private void ChoiceGame (Game game, Button button)
+        {
+            AppState.ChoicedGame = game;
+            AppState.GameID = int.Parse(button.Uid);
+        }
+
+        private void ButtonGameCS_Click(object sender, RoutedEventArgs e) => AppState.ChoicedGame = new Game("CS", AppState.OptimizeVariable);
+        private void ButtonGameFortnite_Click(object sender, RoutedEventArgs e) => AppState.ChoicedGame = new Game("Fortnite", AppState.OptimizeVariable);
+        private void ButtonGameGta_Click(object sender, RoutedEventArgs e) => AppState.ChoicedGame = new Game("GTA", AppState.OptimizeVariable);
+        private void ButtonGameValorant_Click(object sender, RoutedEventArgs e) => AppState.ChoicedGame = new Game("Valorant", AppState.OptimizeVariable);
+        private void ButtonGameSquad_Click(object sender, RoutedEventArgs e) => AppState.ChoicedGame = new Game("Squad", AppState.OptimizeVariable);
+        private void ButtonGameCyberpunk_Click(object sender, RoutedEventArgs e) => AppState.ChoicedGame = new Game("Cyberpunk", AppState.OptimizeVariable);
 
         private void OptimizeButton_Click(object sender, RoutedEventArgs e)
         {
-            if (ChoicedGame != null)
+            if (AppState.ChoicedGame != null)
             {
                 var choiceDialog = new ChoiceDialog();
                 choiceDialog.ShowDialog();
@@ -100,36 +105,166 @@ namespace Moonlight_Optimize.Pages
             }
         }
 
+        bool isFlipped = AppState.IsFlipped;
         private void Button_Settings_Menu_Swipe_Click(object sender, RoutedEventArgs e)
         {
             NavigationService.Navigate(new SettingsPage());
         }
 
-        bool isFlipped = false;
         private void Button_Menu_Flip_Button(object sender, RoutedEventArgs e)
         {
             if (isFlipped)
             {
-                CanvasClip.Rect = new Rect(0, 0, 50, 305);
-                LeftSide.Width = 50;
-                Button_Menu_Flip.Width = 50;
-                Constellation.Visibility = Visibility.Visible;
-                ScrollMenuButtonImage.Source = new BitmapImage(new Uri("pack://application:,,,/Images/Scroll_Menu.png"));
-                isFlipped = !isFlipped;
-
-                ScrollMenuButtonImage.Margin = new Thickness(0, 0, 0, 0);
+                FoldingAnimation();
             }
             else
             {
-                LeftSide.Width = 219;
-                CanvasClip.Rect = new Rect(0, 0, 219, 305);
-                Button_Menu_Flip.Width = 219;
-                Constellation.Visibility = Visibility.Hidden;
-                ScrollMenuButtonImage.Source = new BitmapImage(new Uri("pack://application:,,,/Images/Scroll_Menu_Back.png"));
-                isFlipped = !isFlipped;
-
-                ScrollMenuButtonImage.Margin = new Thickness(0,0,170,0);
+                OpeningAnimation();
             }
+        }
+
+        private void OpeningAnimation() 
+        {
+            Constellation.Visibility = Visibility.Hidden;
+            isFlipped = !isFlipped;
+            DoubleAnimation leftSideAnimtaion = new DoubleAnimation
+            {
+                From = 50,
+                To = 219,
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase {EasingMode = EasingMode.EaseOut }
+            };
+
+            DoubleAnimation buttonMenu = new DoubleAnimation
+            {
+                From = 50,
+                To = 219,
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            };
+
+            DoubleAnimation arrowAnimation = new DoubleAnimation
+            {
+                To = 180,
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            };
+
+            ThicknessAnimation imageAnimation = new ThicknessAnimation
+            {
+                From = new Thickness(0,0,0,0),
+                To = new Thickness(0, 0, 170, 0),
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            };
+
+            LeftSide.BeginAnimation(WidthProperty, leftSideAnimtaion);
+            Button_Menu_Flip.BeginAnimation(WidthProperty, buttonMenu);
+            ScrollMenuButtonImage.BeginAnimation(MarginProperty, imageAnimation);
+
+            if (ScrollMenuButtonImage.RenderTransform is RotateTransform rotateTransform)
+            {
+                rotateTransform.BeginAnimation(RotateTransform.AngleProperty, arrowAnimation);
+            }
+            else
+            {
+                rotateTransform = new RotateTransform();
+                ScrollMenuButtonImage.RenderTransform = rotateTransform;
+                ScrollMenuButtonImage.RenderTransformOrigin = new Point(0.5, 0.5);
+                rotateTransform.BeginAnimation(RotateTransform.AngleProperty, arrowAnimation);
+            }
+
+            CanvasAnimation(219);
+        }
+
+        private void FoldingAnimation() 
+        {
+            Constellation.Visibility = Visibility.Visible;
+            isFlipped = !isFlipped;
+            DoubleAnimation leftSideAnimtaion = new DoubleAnimation
+            {
+                From = 219,
+                To = 50,
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            };
+
+            DoubleAnimation buttonMenu = new DoubleAnimation
+            {
+                From = 219,
+                To = 50,
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            };
+
+            DoubleAnimation arrowAnimation = new DoubleAnimation
+            {
+                To = 0,
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            };
+
+            ThicknessAnimation imageAnimation = new ThicknessAnimation
+            {
+                From = new Thickness(0, 0, 170, 0),
+                To = new Thickness(0, 0, 0, 0),
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            };
+
+            LeftSide.BeginAnimation(WidthProperty, leftSideAnimtaion);
+            Button_Menu_Flip.BeginAnimation(WidthProperty, buttonMenu);
+            ScrollMenuButtonImage.BeginAnimation(MarginProperty, imageAnimation);
+
+            if (ScrollMenuButtonImage.RenderTransform is RotateTransform rotateTransform)
+            {
+                rotateTransform.BeginAnimation(RotateTransform.AngleProperty, arrowAnimation);
+            }
+            else
+            {
+                rotateTransform = new RotateTransform();
+                ScrollMenuButtonImage.RenderTransform = rotateTransform;
+                ScrollMenuButtonImage.RenderTransformOrigin = new Point(0.5, 0.5);
+                rotateTransform.BeginAnimation(RotateTransform.AngleProperty, arrowAnimation);
+            }
+
+            CanvasAnimation(50);
+        }
+
+        private void CanvasAnimation(double width)
+        {
+            RectAnimation rectAnimation = new RectAnimation
+            {
+                To = new Rect(0, 0, width, 305),
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            };
+
+            CanvasClip.BeginAnimation(RectangleGeometry.RectProperty, rectAnimation);
+        }
+
+        private void AccountButton_MouseEnter(object sender, MouseEventArgs e)
+        {
+            DoubleAnimation doubleAnimation = new DoubleAnimation
+            {
+                To = 177,
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase { EasingMode= EasingMode.EaseOut }
+            };
+
+            BorderForAccount.BeginAnimation(WidthProperty, doubleAnimation);
+        }
+
+        private void AccountButton_MouseLeave(object sender, MouseEventArgs e)
+        {
+            DoubleAnimation doubleAnimation = new DoubleAnimation
+            {
+                To = 50,
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            };
+
+            BorderForAccount.BeginAnimation(WidthProperty, doubleAnimation);
         }
     }
 }

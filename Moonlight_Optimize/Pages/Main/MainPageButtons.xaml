@@ -1,22 +1,27 @@
-﻿<Page x:Class="Moonlight_Optimize.Pages.Main.Buttons"
+﻿<Page x:Class="Moonlight_Optimize.Pages.Main.MainPageButtons"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:Moonlight_Optimize.Pages.Main"
       mc:Ignorable="d" 
-      d:DesignHeight="50" d:DesignWidth="260"
-      Title="Buttons">
+      d:DesignHeight="50" d:DesignWidth="260">
 
     <Grid>
         <Button x:Name="AddProfileButton" 
                 Width="50" Height="50"
-                Background="Transparent"
+                Background="#540797"
                 BorderThickness="0"
                 Click="AddProfileButton_Click"
                 HorizontalAlignment="Left"
                 Cursor="Hand"
                 Style="{StaticResource NoHoverButton}">
+
+            <Button.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="15"></Setter>
+                </Style>
+            </Button.Resources>
 
             <Button.ToolTip>
                 <ToolTip Content="Добавить профиль с настройками" 
@@ -26,8 +31,8 @@
                      BorderBrush="#540797"/>
             </Button.ToolTip>
 
-            <Image Source="/Images/Button_Add_Profile.png" 
-               Width="50" Height="50"
+            <Image Source="/Images/AddProfile_Icon.png" 
+               Width="40" Height="40"
                RenderOptions.BitmapScalingMode="HighQuality"/>
         </Button>
 
@@ -43,6 +48,7 @@
                 x:Name="OptimizeButton"
                 Style="{StaticResource NoHoverButton}" 
                 Click="OptimizeButton_Click">
+            
             <Button.Resources>
                 <Style TargetType="Border">
                     <Setter Property="CornerRadius" Value="15"></Setter>

@@ -15,11 +15,11 @@ using System.Windows.Shapes;
 namespace Moonlight_Optimize.Pages.Main
 {
     /// <summary>
-    /// Логика взаимодействия для Buttons.xaml
+    /// Логика взаимодействия для MainPageButtons.xaml
     /// </summary>
-    public partial class Buttons : Page
+    public partial class MainPageButtons : Page
     {
-        public Buttons()
+        public MainPageButtons()
         {
             InitializeComponent();
         }

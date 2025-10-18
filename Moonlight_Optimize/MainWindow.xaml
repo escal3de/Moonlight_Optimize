@@ -174,8 +174,7 @@
                                    Foreground="#FFFFFF"
                                    VerticalAlignment="Center"
                                    HorizontalAlignment="Center"
-                                   Grid.Column="1"
-                                   Opacity="0.5"></Label>
+                                   Grid.Column="1"></Label>
                         </Grid>
                     </Button>
 
@@ -207,8 +206,7 @@
                                    Foreground="#FFFFFF"
                                    VerticalAlignment="Center"
                                    HorizontalAlignment="Center"
-                                   Grid.Column="1"
-                                   Opacity="0.5"></Label>
+                                   Grid.Column="1"></Label>
                         </Grid>
                     </Button>
 
@@ -240,8 +238,7 @@
                                    Foreground="#FFFFFF"
                                    VerticalAlignment="Center"
                                    HorizontalAlignment="Center"
-                                   Grid.Column="1"
-                                   Opacity="0.5"></Label>
+                                   Grid.Column="1"></Label>
                         </Grid>
                     </Button>
 
@@ -274,14 +271,13 @@
                                    Foreground="#FFFFFF"
                                    VerticalAlignment="Center"
                                    HorizontalAlignment="Center"
-                                   Grid.Column="1"
-                                   Opacity="0.5"></Label>
+                                   Grid.Column="1"></Label>
                         </Grid>
                     </Button>
                 </Grid>
             </Canvas>
 
-            <!--Основной контент (игры)-->
+            <!--Основной контент (страницы)-->
             <Canvas Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
                     Width="507" Height="310" Margin="154,20,18,20">
                 <Frame x:Name="MainFrame"
@@ -289,11 +285,12 @@
                        Source="Pages/Main/MainPage.xaml"
                        Width="507" Height="310"/>
             </Canvas>
+            
             <Canvas Grid.Row="2" Grid.Column="1"
                     Width="260" Height="50" Margin="401,7,18,13" Grid.ColumnSpan="2">
                 <Frame x:Name="MainFrameButtons"
                        NavigationUIVisibility="Hidden"
-                       Source="Pages/Main/Buttons.xaml"
+                       Source="Pages/Main/MainPageButtons.xaml"
                        Width="260" Height="50"/>
             </Canvas>
 

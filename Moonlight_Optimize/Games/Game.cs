@@ -6,18 +6,18 @@ namespace Moonlight_Optimize.Games
 {
     public class Game
     {
-        private string gameName { get; set; }
-        private OptimizeVariable optimizeVariable { get; set; }
+        public string GameName { get; }
+        public OptimizeVariable OptimizeVariable { get; }
 
-        public Game(string nameName, OptimizeVariable optimizeVariable)
+        public Game(string gameName, OptimizeVariable optimizeVariable)
         {
-            this.gameName = nameName;
-            this.optimizeVariable = optimizeVariable;
+            GameName = gameName ?? string.Empty;
+            OptimizeVariable = optimizeVariable;
         }
 
         public override string ToString()
         {
-            return gameName;
+            return GameName;
         }
     }
 }

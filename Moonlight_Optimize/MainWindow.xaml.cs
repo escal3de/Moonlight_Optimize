@@ -1,14 +1,9 @@
-﻿using Moonlight_Optimize.DialogBoxes;
-using Moonlight_Optimize.Games;
-using Moonlight_Optimize.Pages;
-using Moonlight_Optimize.Tools;
+﻿using Moonlight_Optimize.Pages;
 using System.Diagnostics;
 using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
-using System.Windows.Navigation;
 
 namespace Moonlight_Optimize
 {
@@ -34,25 +29,75 @@ namespace Moonlight_Optimize
             //else Topmost = true;
         }
 
+        private void ChangeNavigationButtonsOpacity(string button)
+        {
+            switch (button)
+            {
+                case "Main":
+                    Button_Main_Menu_Swipe.Opacity = 1;
+                    Button_Settings_Menu_Swipe.Opacity = 0.5;
+                    Button_Custom_Menu_Swipe.Opacity = 0.5;
+                    Network_Menu_Swipe.Opacity = 0.5;
+                    Updates_Menu_Swipe.Opacity = 0.5;
+                    break; 
+                case "Settings":
+                    Button_Main_Menu_Swipe.Opacity = 0.5;
+                    Button_Settings_Menu_Swipe.Opacity = 1;
+                    Button_Custom_Menu_Swipe.Opacity = 0.5;
+                    Network_Menu_Swipe.Opacity = 0.5;
+                    Updates_Menu_Swipe.Opacity = 0.5;
+                    break;
+                case "Custom":
+                    Button_Main_Menu_Swipe.Opacity = 0.5;
+                    Button_Settings_Menu_Swipe.Opacity = 0.5;
+                    Button_Custom_Menu_Swipe.Opacity = 1;
+                    Network_Menu_Swipe.Opacity = 0.5;
+                    Updates_Menu_Swipe.Opacity = 0.5;
+                    break;
+                case "Network":
+                    Button_Main_Menu_Swipe.Opacity = 0.5;
+                    Button_Settings_Menu_Swipe.Opacity = 0.5;
+                    Button_Custom_Menu_Swipe.Opacity = 0.5;
+                    Network_Menu_Swipe.Opacity = 1;
+                    Updates_Menu_Swipe.Opacity = 0.5;
+                    break;
+                case "Updates":
+                    Button_Main_Menu_Swipe.Opacity = 0.5;
+                    Button_Settings_Menu_Swipe.Opacity = 0.5;
+                    Button_Custom_Menu_Swipe.Opacity = 0.5;
+                    Network_Menu_Swipe.Opacity = 0.5;
+                    Updates_Menu_Swipe.Opacity = 1;
+                    break;
+            }
+        }
+
         private void Button_Main_Menu_Swipe_Click(object sender, RoutedEventArgs e)
-            => MainFrame.Navigate(new MainPage());
+        {
+            MainFrame.Navigate(new MainPage());
+            MainFrameButtons.Source = new Uri("Pages/Main/MainPageButtons.xaml", UriKind.Relative);
+            ChangeNavigationButtonsOpacity("Main");
+        }
 
         private void Button_Settings_Menu_Swipe_Click(object sender, RoutedEventArgs e) 
-            => MainFrame.Navigate(new SettingsPage());
+        {
+            MainFrame.Navigate(new SettingsPage());
+            MainFrameButtons.Source = new Uri("Pages/Settings/SettingsPageButtons.xaml", UriKind.Relative);
+            ChangeNavigationButtonsOpacity("Settings");
+        }
 
         private void Button_Custom_Menu_Swipe_Click(object sender, RoutedEventArgs e)
         {
-
+            ChangeNavigationButtonsOpacity("Custom");
         }
 
         private void Network_Menu_Swipe_Click(object sender, RoutedEventArgs e)
         {
-
+            ChangeNavigationButtonsOpacity("Network");
         }
 
         private void Updates_Menu_Swipe_Click(object sender, RoutedEventArgs e)
         {
-
+            ChangeNavigationButtonsOpacity("Updates");
         }
 
         private void AddProfileButton_Click(object sender, RoutedEventArgs e) { }
@@ -81,9 +126,10 @@ namespace Moonlight_Optimize
 
         private void AccountButton_Click(object sender, RoutedEventArgs e) { }
 
+        bool isFlipped = false;
         private void Button_Menu_Flip_Button(object sender, RoutedEventArgs e)
         {
-            if (AppState.IsFlipped)
+            if (isFlipped)
             {
                 FoldingAnimation();
             }
@@ -96,7 +142,7 @@ namespace Moonlight_Optimize
         private void OpeningAnimation()
         {
             Constellation.Visibility = Visibility.Hidden;
-            AppState.IsFlipped = !AppState.IsFlipped;
+            isFlipped = !isFlipped;
             DoubleAnimation leftSideAnimtaion = new DoubleAnimation
             {
                 From = 50,
@@ -150,7 +196,7 @@ namespace Moonlight_Optimize
         private void FoldingAnimation()
         {
             Constellation.Visibility = Visibility.Visible;
-            AppState.IsFlipped = !AppState.IsFlipped;
+            isFlipped = !isFlipped;
             DoubleAnimation leftSideAnimtaion = new DoubleAnimation
             {
                 From = 219,

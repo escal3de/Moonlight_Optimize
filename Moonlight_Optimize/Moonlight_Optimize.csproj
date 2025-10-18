@@ -11,6 +11,8 @@
 
   <ItemGroup>
     <None Remove="Fonts\Druk Wide Cyr.ttf" />
+    <None Remove="Images\AddProfile_Icon.png" />
+    <None Remove="Images\Bad_Icon.png" />
     <None Remove="Images\Button_Account.png" />
     <None Remove="Images\Button_Add_Profile.png" />
     <None Remove="Images\Button_Close.png" />
@@ -19,6 +21,7 @@
     <None Remove="Images\Cloud_With_Socials.png" />
     <None Remove="Images\Constellation.png" />
     <None Remove="Images\Custom_Menu_Icon.png" />
+    <None Remove="Images\Export_Icon.png" />
     <None Remove="Images\Games\Counter-Strike %281%29.png" />
     <None Remove="Images\Games\Counter-Strike.png" />
     <None Remove="Images\Games\CS_GAME.png" />
@@ -51,6 +54,7 @@
     <None Remove="Images\Star_Another.png" />
     <None Remove="Images\Telegram_Icon.png" />
     <None Remove="Images\TikTok_Icon.png" />
+    <None Remove="Images\Translate_Icon.png" />
     <None Remove="Images\Updates_Menu_Icon.png" />
     <None Remove="Images\YouTube_Icon.png" />
     <None Remove="Optimize\Component\graphicscomponent.exe" />
@@ -67,10 +71,13 @@
     <Content Include="Fonts\Druk Wide Cyr.ttf">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Button_Account.png">
+    <Content Include="Images\AddProfile_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Button_Add_Profile.png">
+    <Content Include="Images\Bad_Icon.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Button_Account.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Button_Close.png">
@@ -89,6 +96,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Custom_Menu_Icon.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Export_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Games\Counter-Strike (1).png">
@@ -184,6 +194,9 @@
     <Content Include="Images\TikTok_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Images\Translate_Icon.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Images\Updates_Menu_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
@@ -214,10 +227,6 @@
     <Content Include="Sound\Click.wav">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-  </ItemGroup>
-
-  <ItemGroup>
-    <PackageReference Include="System.Drawing.Common" Version="9.0.9" />
   </ItemGroup>
 
   <ItemGroup>

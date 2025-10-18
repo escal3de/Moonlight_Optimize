@@ -6,7 +6,6 @@
         <Style TargetType="Button" x:Key="PlaySound">
             <EventSetter Event="Click" Handler="PlayButtonSound"/>
         </Style>
-
         <Style x:Key="NoHoverButton" TargetType="Button" BasedOn="{StaticResource PlaySound}">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderBrush" Value="Transparent"/>

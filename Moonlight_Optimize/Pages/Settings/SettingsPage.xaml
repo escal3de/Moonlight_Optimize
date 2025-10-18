@@ -6,12 +6,188 @@
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="auto"></ColumnDefinition>
-            <ColumnDefinition Width="auto"></ColumnDefinition>
+            <ColumnDefinition Width="234"></ColumnDefinition>
+            <ColumnDefinition Width="39"></ColumnDefinition>
+            <ColumnDefinition Width="234"></ColumnDefinition>
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
-            <RowDefinition Height="auto"></RowDefinition>
-            <RowDefinition Height="auto"></RowDefinition>
+            <RowDefinition Height="150"></RowDefinition>
+            <RowDefinition Height="17"></RowDefinition>
+            <RowDefinition Height="150"></RowDefinition>
         </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Grid.Column="0"
+              Width="234" Height="150">
+            <Border Width="219" Height="136"
+                    VerticalAlignment="Bottom"
+                    HorizontalAlignment="Right"
+                    Background="#540797"
+                    CornerRadius="15">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="20"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="30"></RowDefinition>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="50"></ColumnDefinition>
+                            <ColumnDefinition Width="*"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="SwitchSmartMode"
+                                Click="SwitchSmartMode_Click"
+                                Width="35" Height="20" 
+                                Grid.Column="0"
+                                HorizontalAlignment="Center"
+                                Background="#000000"
+                                Opacity="0.5"
+                                BorderBrush="Transparent"
+                                Style="{StaticResource NoHoverButton}"
+                                Cursor="Hand">
+                            <Border x:Name="SwitchSmartModeBorder"
+                                    Width="14" Height="13"
+                                    CornerRadius="3"
+                                    Background="#540797"
+                                    VerticalAlignment="Center"
+                                    HorizontalAlignment="Left" 
+                                    Margin="0,0,15,0"
+                                    Opacity="0.7">
+                            </Border>
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="5"></Setter>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+
+                        <Label x:Name="LabelSmartMode"
+                               FontFamily="Druk Cyr" 
+                               Grid.Column="1"
+                               FontSize="14"
+                               Foreground="#FFFFFF"
+                               Content="Смарт-режим"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Left"
+                               Opacity="0.5"></Label>
+                    </Grid>
+
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="50"></ColumnDefinition>
+                            <ColumnDefinition Width="*"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="SwitchFPSMode"
+                                Click="SwitchFPSMode_Click"
+                                Width="35" Height="20" 
+                                Grid.Column="0"
+                                HorizontalAlignment="Center"
+                                Background="#000000"
+                                Opacity="0.5"
+                                BorderBrush="Transparent"
+                                Style="{StaticResource NoHoverButton}"
+                                Cursor="Hand">
+                            <Border x:Name="SwitchFPSModeBorder"
+                                    Width="14" Height="13"
+                                    CornerRadius="3"
+                                    Background="#540797"
+                                    VerticalAlignment="Center"
+                                    HorizontalAlignment="Left" 
+                                    Margin="0,0,15,0"
+                                    Opacity="0.7">
+                            </Border>
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="5"></Setter>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+
+                        <Label x:Name="LabelFPSMode"
+                               FontFamily="Druk Cyr" 
+                               Grid.Column="1"
+                               FontSize="14"
+                               Foreground="#FFFFFF"
+                               Content="Огр.кадров"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Left"
+                               Opacity="0.5"></Label>
+                    </Grid>
+
+                    <Grid Grid.Row="3">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="50"></ColumnDefinition>
+                            <ColumnDefinition Width="*"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="SwitchBestGraph"
+                                Click="SwitchBestGraph_Click"
+                                Width="35" Height="20" 
+                                Grid.Column="0"
+                                HorizontalAlignment="Center"
+                                Background="#000000"
+                                Opacity="0.5"
+                                BorderBrush="Transparent"
+                                Style="{StaticResource NoHoverButton}"
+                                Cursor="Hand">
+                            <Border x:Name="SwitchBestGraphBorder"
+                                    Width="14" Height="13"
+                                    CornerRadius="3"
+                                    Background="#540797"
+                                    VerticalAlignment="Center"
+                                    HorizontalAlignment="Left" 
+                                    Margin="0,0,15,0"
+                                    Opacity="0.7">
+                            </Border>
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="5"></Setter>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+
+                        <Label x:Name="LabelBestGraph"
+                               FontFamily="Druk Cyr" 
+                               Grid.Column="1"
+                               FontSize="14"
+                               Foreground="#FFFFFF"
+                               Content="Улучш. графика"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Left"
+                               Opacity="0.5"></Label>
+                    </Grid>
+
+                </Grid>
+            </Border>
+
+            <Border CornerRadius="10" 
+                    Background="#540797"
+                    Width="180"
+                    Height="30"
+                    VerticalAlignment="Top"
+                    HorizontalAlignment="Left">
+                <Border.Effect>
+                    <DropShadowEffect Color="#000000"
+                                      Direction="320"
+                                      BlurRadius="15"
+                                      ShadowDepth="3"
+                                      Opacity="0.7"/>
+                </Border.Effect>
+                <Label FontFamily="Druk Cyr"
+                       FontSize="14"
+                       Foreground="#FFFFFF"
+                       Content="Переключатели"
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Center"></Label>
+            </Border>
+
+            <Canvas>
+                <Image Width="218"
+                       Source="/Images/HyrlyandInSwitch.png"
+                       RenderOptions.BitmapScalingMode="HighQuality"
+                       HorizontalAlignment="Center" Canvas.Left="16" Canvas.Top="129" VerticalAlignment="Top"/>
+            </Canvas>
+        </Grid>
     </Grid>
 </Page>

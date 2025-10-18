@@ -6,6 +6,7 @@ using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Navigation;
 
@@ -19,6 +20,225 @@ namespace Moonlight_Optimize
             MainFrame.Navigate(new MainPage());
             Opacity = AppState.WindowOpacity; // сделать регулировку в настройках для прозрачности
         }
+
+        private void OpenURL(string url)
+        {
+            ProcessStartInfo psi = new ProcessStartInfo()
+            {
+                FileName = @url,
+                UseShellExecute = true
+            };
+            Process.Start(psi);
+
+            //if (!Topmost) Topmost = !Topmost;
+            //else Topmost = true;
+        }
+
+        private void Button_Main_Menu_Swipe_Click(object sender, RoutedEventArgs e)
+            => MainFrame.Navigate(new MainPage());
+
+        private void Button_Settings_Menu_Swipe_Click(object sender, RoutedEventArgs e) 
+            => MainFrame.Navigate(new SettingsPage());
+
+        private void Button_Custom_Menu_Swipe_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void Network_Menu_Swipe_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void Updates_Menu_Swipe_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void AddProfileButton_Click(object sender, RoutedEventArgs e) { }
+
+        private void YoutubeLinkButton_Click(object sender, RoutedEventArgs e)
+            => OpenURL("https://www.youtube.com/@escal3de");
+
+        private void TiktokLinkButton_Click(object sender, RoutedEventArgs e)
+            => OpenURL("https://www.tiktok.com/@escal3de?_t=ZS-8z4QmzUhDOc&_r=1");
+
+        private void TelegramLinkButton_Click(object sender, RoutedEventArgs e)
+            => OpenURL("https://t.me/escal3deit");
+
+        private void ScrollButton_Click(object sender, RoutedEventArgs e)
+        {
+            WindowState = WindowState.Minimized;
+        }
+        private void CloseButton_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
+        private void Border_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            DragMove();
+        }
+
+        private void AccountButton_Click(object sender, RoutedEventArgs e) { }
+
+        private void Button_Menu_Flip_Button(object sender, RoutedEventArgs e)
+        {
+            if (AppState.IsFlipped)
+            {
+                FoldingAnimation();
+            }
+            else
+            {
+                OpeningAnimation();
+            }
+        }
+
+        private void OpeningAnimation()
+        {
+            Constellation.Visibility = Visibility.Hidden;
+            AppState.IsFlipped = !AppState.IsFlipped;
+            DoubleAnimation leftSideAnimtaion = new DoubleAnimation
+            {
+                From = 50,
+                To = 219,
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            };
+
+            DoubleAnimation buttonMenu = new DoubleAnimation
+            {
+                From = 50,
+                To = 219,
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            };
+
+            DoubleAnimation arrowAnimation = new DoubleAnimation
+            {
+                To = 180,
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            };
+
+            ThicknessAnimation imageAnimation = new ThicknessAnimation
+            {
+                From = new Thickness(0, 0, 0, 0),
+                To = new Thickness(0, 0, 170, 0),
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            };
+
+            LeftSide.BeginAnimation(WidthProperty, leftSideAnimtaion);
+            Button_Menu_Flip.BeginAnimation(WidthProperty, buttonMenu);
+            ScrollMenuButtonImage.BeginAnimation(MarginProperty, imageAnimation);
+
+            if (ScrollMenuButtonImage.RenderTransform is RotateTransform rotateTransform)
+            {
+                rotateTransform.BeginAnimation(RotateTransform.AngleProperty, arrowAnimation);
+            }
+            else
+            {
+                rotateTransform = new RotateTransform();
+                ScrollMenuButtonImage.RenderTransform = rotateTransform;
+                ScrollMenuButtonImage.RenderTransformOrigin = new Point(0.5, 0.5);
+                rotateTransform.BeginAnimation(RotateTransform.AngleProperty, arrowAnimation);
+            }
+
+            CanvasAnimation(219);
+        }
+
+        private void FoldingAnimation()
+        {
+            Constellation.Visibility = Visibility.Visible;
+            AppState.IsFlipped = !AppState.IsFlipped;
+            DoubleAnimation leftSideAnimtaion = new DoubleAnimation
+            {
+                From = 219,
+                To = 50,
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            };
+
+            DoubleAnimation buttonMenu = new DoubleAnimation
+            {
+                From = 219,
+                To = 50,
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            };
+
+            DoubleAnimation arrowAnimation = new DoubleAnimation
+            {
+                To = 0,
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            };
+
+            ThicknessAnimation imageAnimation = new ThicknessAnimation
+            {
+                From = new Thickness(0, 0, 170, 0),
+                To = new Thickness(0, 0, 0, 0),
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            };
+
+            LeftSide.BeginAnimation(WidthProperty, leftSideAnimtaion);
+            Button_Menu_Flip.BeginAnimation(WidthProperty, buttonMenu);
+            ScrollMenuButtonImage.BeginAnimation(MarginProperty, imageAnimation);
+
+            if (ScrollMenuButtonImage.RenderTransform is RotateTransform rotateTransform)
+            {
+                rotateTransform.BeginAnimation(RotateTransform.AngleProperty, arrowAnimation);
+            }
+            else
+            {
+                rotateTransform = new RotateTransform();
+                ScrollMenuButtonImage.RenderTransform = rotateTransform;
+                ScrollMenuButtonImage.RenderTransformOrigin = new Point(0.5, 0.5);
+                rotateTransform.BeginAnimation(RotateTransform.AngleProperty, arrowAnimation);
+            }
+
+            CanvasAnimation(50);
+        }
+
+        private void CanvasAnimation(double width)
+        {
+            RectAnimation rectAnimation = new RectAnimation
+            {
+                To = new Rect(0, 0, width, 305),
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            };
+
+            CanvasClip.BeginAnimation(RectangleGeometry.RectProperty, rectAnimation);
+        }
+
+        private void AccountButton_MouseEnter(object sender, MouseEventArgs e)
+        {
+            DoubleAnimation doubleAnimation = new DoubleAnimation
+            {
+                To = 177,
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            };
+
+            BorderForAccount.BeginAnimation(WidthProperty, doubleAnimation);
+        }
+
+        private void AccountButton_MouseLeave(object sender, MouseEventArgs e)
+        {
+            DoubleAnimation doubleAnimation = new DoubleAnimation
+            {
+                To = 50,
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            };
+
+            BorderForAccount.BeginAnimation(WidthProperty, doubleAnimation);
+        }
+
+
+
 
         // АНИМКА ДЛЯ ПРОГИ, КОТОРАЯ АКТИВИРУЕТ МУНЛАЙТ
 

@@ -7,30 +7,7 @@
         mc:Ignorable="d" ResizeMode="NoResize" WindowStyle="None" WindowStartupLocation="CenterScreen"
         AllowsTransparency="True" Background="Transparent"
         Title="InfoDialog" Height="160" Width="300">
-    <Window.Resources>
-        <Style TargetType="Button" x:Key="PlaySound">
-            <EventSetter Event="Click" Handler="PlayButtonSound"/>
-        </Style>
-        <FontFamily x:Key="CustomFont">/Fonts/#Druk Wide Cyr</FontFamily>
-        <Style x:Key="NoHoverButton" TargetType="Button" BasedOn="{StaticResource PlaySound}">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderBrush" Value="Transparent"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}"
-                        BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}">
-                            <ContentPresenter HorizontalAlignment="Center" 
-                                      VerticalAlignment="Center"/>
-                        </Border>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-    </Window.Resources>
-    
+
     <Border CornerRadius="15"
             BorderBrush="#540797"
             BorderThickness="3"

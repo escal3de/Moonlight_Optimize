@@ -26,6 +26,18 @@ namespace Moonlight_Optimize.Pages
         public SettingsPage()
         {
             InitializeComponent();
+
+            DropdownListVideoCard.ItemsSource = new List<string>
+            {
+                "NVIDIA"
+            };
+
+            DropdownListOptimizationLvl.ItemsSource = new List<string>
+            {
+                "ВЫСОКИЙ",
+                "СРЕДНИЙ",
+                "НИЗКИЙ"
+            };
         }
 
         private void SwitchAnimation(Border border, Label label, ref bool isOn)
@@ -91,6 +103,7 @@ namespace Moonlight_Optimize.Pages
             }
         }
 
+        // SWITCHES
         bool isOn1 = true;
         private void SwitchSmartMode_Click(object sender, RoutedEventArgs e)
         {
@@ -107,6 +120,69 @@ namespace Moonlight_Optimize.Pages
         private void SwitchBestGraph_Click(object sender, RoutedEventArgs e)
         {
             SwitchAnimation(SwitchBestGraphBorder, LabelBestGraph, ref isOn3);
+        }
+
+
+        // DROP-DOWN
+        private void DropdownButtonVideoCard_Click(object sender, RoutedEventArgs e)
+            => DropdownPopupVideoCard.IsOpen = !DropdownPopupVideoCard.IsOpen;
+
+        private void DropdownListVideoCard_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (DropdownListVideoCard.SelectedItem != null)
+            {
+                switch (DropdownListVideoCard.SelectedItem)
+                {
+                    case "NVIDIA": DropdownButtonOptimizationLvl.Content = "NVIDIA";
+                        break;
+                }
+
+                DropdownPopupVideoCard.IsOpen = false;
+            }
+        }
+
+        private void DropdownButtonOptimizationLvl_Click(object sender, RoutedEventArgs e)
+            => DropdownPopupOptimizationLvl.IsOpen = !DropdownPopupOptimizationLvl.IsOpen;
+
+        private void DropdownListOptimizationLvl_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (DropdownListOptimizationLvl != null)
+            {
+                switch (DropdownListOptimizationLvl.SelectedItem)
+                {
+                    case "ВЫСОКИЙ":
+                        DropdownButtonOptimizationLvl.Content = "ВЫСОКИЙ";
+                        break;
+                    case "СРЕДНИЙ":
+                        DropdownButtonOptimizationLvl.Content = "СРЕДНИЙ";
+                        break;
+                    case "НИЗКИЙ":
+                        DropdownButtonOptimizationLvl.Content = "НИЗКИЙ";
+                        break;
+                    default: new ErrorDialog("Такого уровня нет.").ShowDialog(); break;
+                }
+            }
+
+            DropdownPopupOptimizationLvl.IsOpen = false;
+        }
+
+        // SWITCHES 2
+        bool isOn4 = true;
+        private void SwitchShadow_Click(object sender, RoutedEventArgs e)
+        {
+            SwitchAnimation(SwitchShadowBorder, LabelShadow, ref isOn4);
+        }
+
+        bool isOn5 = true;
+        private void SwitchGrass_Click(object sender, RoutedEventArgs e)
+        {
+            SwitchAnimation(SwitchGrassBorder, LabelGrass, ref isOn5);
+        }
+
+        bool isOn6 = true;
+        private void SwitchParticles_Click(object sender, RoutedEventArgs e)
+        {
+            SwitchAnimation(SwitchParticlesBorder, LabelParticles, ref isOn6);
         }
     }
 }

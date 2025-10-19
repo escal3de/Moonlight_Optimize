@@ -18,9 +18,11 @@
     <None Remove="Images\Button_Close.png" />
     <None Remove="Images\Button_Scroll.png" />
     <None Remove="Images\Cloud.png" />
+    <None Remove="Images\Cloud_Block_3.png" />
     <None Remove="Images\Cloud_With_Socials.png" />
     <None Remove="Images\Constellation.png" />
     <None Remove="Images\Custom_Menu_Icon.png" />
+    <None Remove="Images\Decoration_Block_2.png" />
     <None Remove="Images\Export_Icon.png" />
     <None Remove="Images\Games\Counter-Strike %281%29.png" />
     <None Remove="Images\Games\Counter-Strike.png" />
@@ -90,6 +92,9 @@
     <Content Include="Images\Cloud.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Images\Cloud_Block_3.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Images\Cloud_With_Socials.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
@@ -97,6 +102,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Custom_Menu_Icon.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Decoration_Block_2.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Export_Icon.png">

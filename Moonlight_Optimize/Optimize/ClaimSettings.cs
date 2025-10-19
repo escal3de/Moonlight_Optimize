@@ -1,7 +1,5 @@
-﻿using Moonlight_Optimize.Games;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Moonlight_Optimize.DialogBoxes;
+using Moonlight_Optimize.Games;
 
 namespace Moonlight_Optimize.Optimize
 {
@@ -34,6 +32,9 @@ namespace Moonlight_Optimize.Optimize
                 case ("Fortnite", OptimizeVariable.Potato):
                     path = @"Optimize\Configs\Fortnite\Fortnite (p).nip";
                     break;
+                default: 
+                    new ErrorDialog("На эту игру нет оптимизации.").ShowDialog();
+                    return;
             }
 
             graphics.ApplyNipProfile(path, gameName);

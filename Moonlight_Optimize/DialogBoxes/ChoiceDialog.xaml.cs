@@ -76,10 +76,5 @@ namespace Moonlight_Optimize
             var claimSettings = new ClaimSettings(AppState.ChoicedGame.ToString(), AppState.OptimizeVariable);
             claimSettings.Claim();
         }
-
-        private void PlayButtonSound(object sender, RoutedEventArgs e)
-        {
-            new PlayButtonSound(@"Sound\Click.wav").Play();
-        }
     }
 }

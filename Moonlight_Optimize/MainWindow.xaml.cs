@@ -1,6 +1,7 @@
 ﻿using Moonlight_Optimize.Pages;
 using System.Diagnostics;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
@@ -29,44 +30,71 @@ namespace Moonlight_Optimize
             //else Topmost = true;
         }
 
+        private void NavigationButtonsOpacityAnimation(Button button, bool isActive)
+        {
+            if (isActive)
+            {
+                DoubleAnimation buttonAnimation = new DoubleAnimation
+                {
+                    To = 1,
+                    Duration = TimeSpan.FromSeconds(0.5),
+                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+                };
+
+                button.BeginAnimation(OpacityProperty, buttonAnimation);
+            }
+
+            else
+            {
+                DoubleAnimation buttonAnimation = new DoubleAnimation
+                {
+                    To = 0.5,
+                    Duration = TimeSpan.FromSeconds(0.5),
+                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+                };
+
+                button.BeginAnimation(OpacityProperty, buttonAnimation);
+            }
+        }
+
         private void ChangeNavigationButtonsOpacity(string button)
         {
             switch (button)
             {
                 case "Main":
-                    Button_Main_Menu_Swipe.Opacity = 1;
-                    Button_Settings_Menu_Swipe.Opacity = 0.5;
-                    Button_Custom_Menu_Swipe.Opacity = 0.5;
-                    Network_Menu_Swipe.Opacity = 0.5;
-                    Updates_Menu_Swipe.Opacity = 0.5;
+                    NavigationButtonsOpacityAnimation(Button_Main_Menu_Swipe, true);
+                    NavigationButtonsOpacityAnimation(Button_Settings_Menu_Swipe, false);
+                    NavigationButtonsOpacityAnimation(Button_Custom_Menu_Swipe, false);
+                    NavigationButtonsOpacityAnimation(Button_Network_Menu_Swipe, false);
+                    NavigationButtonsOpacityAnimation(Button_Updates_Menu_Swipe, false);
                     break; 
                 case "Settings":
-                    Button_Main_Menu_Swipe.Opacity = 0.5;
-                    Button_Settings_Menu_Swipe.Opacity = 1;
-                    Button_Custom_Menu_Swipe.Opacity = 0.5;
-                    Network_Menu_Swipe.Opacity = 0.5;
-                    Updates_Menu_Swipe.Opacity = 0.5;
+                    NavigationButtonsOpacityAnimation(Button_Main_Menu_Swipe, false);
+                    NavigationButtonsOpacityAnimation(Button_Settings_Menu_Swipe, true);
+                    NavigationButtonsOpacityAnimation(Button_Custom_Menu_Swipe, false);
+                    NavigationButtonsOpacityAnimation(Button_Network_Menu_Swipe, false);
+                    NavigationButtonsOpacityAnimation(Button_Updates_Menu_Swipe, false);
                     break;
                 case "Custom":
-                    Button_Main_Menu_Swipe.Opacity = 0.5;
-                    Button_Settings_Menu_Swipe.Opacity = 0.5;
-                    Button_Custom_Menu_Swipe.Opacity = 1;
-                    Network_Menu_Swipe.Opacity = 0.5;
-                    Updates_Menu_Swipe.Opacity = 0.5;
+                    NavigationButtonsOpacityAnimation(Button_Main_Menu_Swipe, false);
+                    NavigationButtonsOpacityAnimation(Button_Settings_Menu_Swipe, false);
+                    NavigationButtonsOpacityAnimation(Button_Custom_Menu_Swipe, true);
+                    NavigationButtonsOpacityAnimation(Button_Network_Menu_Swipe, false);
+                    NavigationButtonsOpacityAnimation(Button_Updates_Menu_Swipe, false);
                     break;
                 case "Network":
-                    Button_Main_Menu_Swipe.Opacity = 0.5;
-                    Button_Settings_Menu_Swipe.Opacity = 0.5;
-                    Button_Custom_Menu_Swipe.Opacity = 0.5;
-                    Network_Menu_Swipe.Opacity = 1;
-                    Updates_Menu_Swipe.Opacity = 0.5;
+                    NavigationButtonsOpacityAnimation(Button_Main_Menu_Swipe, false);
+                    NavigationButtonsOpacityAnimation(Button_Settings_Menu_Swipe, false);
+                    NavigationButtonsOpacityAnimation(Button_Custom_Menu_Swipe, false);
+                    NavigationButtonsOpacityAnimation(Button_Network_Menu_Swipe, true);
+                    NavigationButtonsOpacityAnimation(Button_Updates_Menu_Swipe, false);
                     break;
                 case "Updates":
-                    Button_Main_Menu_Swipe.Opacity = 0.5;
-                    Button_Settings_Menu_Swipe.Opacity = 0.5;
-                    Button_Custom_Menu_Swipe.Opacity = 0.5;
-                    Network_Menu_Swipe.Opacity = 0.5;
-                    Updates_Menu_Swipe.Opacity = 1;
+                    NavigationButtonsOpacityAnimation(Button_Main_Menu_Swipe, false);
+                    NavigationButtonsOpacityAnimation(Button_Settings_Menu_Swipe, false);
+                    NavigationButtonsOpacityAnimation(Button_Custom_Menu_Swipe, false);
+                    NavigationButtonsOpacityAnimation(Button_Network_Menu_Swipe, false);
+                    NavigationButtonsOpacityAnimation(Button_Updates_Menu_Swipe, true);
                     break;
             }
         }
@@ -90,12 +118,12 @@ namespace Moonlight_Optimize
             ChangeNavigationButtonsOpacity("Custom");
         }
 
-        private void Network_Menu_Swipe_Click(object sender, RoutedEventArgs e)
+        private void Button_Network_Menu_Swipe_Click(object sender, RoutedEventArgs e)
         {
             ChangeNavigationButtonsOpacity("Network");
         }
 
-        private void Updates_Menu_Swipe_Click(object sender, RoutedEventArgs e)
+        private void Button_Updates_Menu_Swipe_Click(object sender, RoutedEventArgs e)
         {
             ChangeNavigationButtonsOpacity("Updates");
         }

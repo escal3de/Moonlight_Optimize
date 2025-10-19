@@ -213,8 +213,8 @@
                     <Button Grid.Row="4"
                             Height="50"
                             Cursor="Hand"
-                            x:Name="Network_Menu_Swipe"
-                            Click="Network_Menu_Swipe_Click"
+                            x:Name="Button_Network_Menu_Swipe"
+                            Click="Button_Network_Menu_Swipe_Click"
                             HorizontalAlignment="Left"
                             Style="{StaticResource NoHoverButton}"
                             Opacity="0.5">
@@ -245,8 +245,8 @@
                     <Button Grid.Row="5" 
                             Height="50"
                             Cursor="Hand"
-                            x:Name="Updates_Menu_Swipe"
-                            Click="Updates_Menu_Swipe_Click"
+                            x:Name="Button_Updates_Menu_Swipe"
+                            Click="Button_Updates_Menu_Swipe_Click"
                             HorizontalAlignment="Left"
                             Style="{StaticResource NoHoverButton}"
                             Opacity="0.5">

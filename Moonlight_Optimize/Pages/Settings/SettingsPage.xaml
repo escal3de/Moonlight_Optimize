@@ -12,7 +12,7 @@
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
             <RowDefinition Height="150"></RowDefinition>
-            <RowDefinition Height="17"></RowDefinition>
+            <RowDefinition Height="10"></RowDefinition>
             <RowDefinition Height="150"></RowDefinition>
         </Grid.RowDefinitions>
 
@@ -187,6 +187,428 @@
                        Source="/Images/HyrlyandInSwitch.png"
                        RenderOptions.BitmapScalingMode="HighQuality"
                        HorizontalAlignment="Center" Canvas.Left="16" Canvas.Top="129" VerticalAlignment="Top"/>
+            </Canvas>
+        </Grid>
+
+
+        <Grid Grid.Row="2" Grid.Column="0">
+            <Border Width="219" Height="136"
+                    VerticalAlignment="Bottom"
+                    HorizontalAlignment="Right"
+                    Background="#540797"
+                    CornerRadius="15">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="20"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="20"></RowDefinition>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="1" Width="150" Height="50"
+                          HorizontalAlignment="Left" Margin="10,0,0,0">
+                        <Button x:Name="DropdownButtonVideoCard"
+                                Width="150" Height="37"
+                                Background="#3B016E"
+                                BorderBrush="Transparent"
+                                Click="DropdownButtonVideoCard_Click"
+                                Content="NVIDIA"
+                                Foreground="White"
+                                HorizontalContentAlignment="Left"
+                                VerticalAlignment="Center"
+                                Padding="10,0"
+                                FontFamily="Druk Cyr"
+                                FontSize="12"
+                                Cursor="Hand">
+
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource PlaySound}">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}"
+                                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                                        CornerRadius="10" Cursor="">
+                                                    <Grid>
+                                                        <TextBlock Text="{TemplateBinding Content}"
+                                                                   Foreground="{TemplateBinding Foreground}"
+                                                                   VerticalAlignment="Center"
+                                                                   Margin="10,0,30,0"
+                                                                   FontFamily="Druk Cyr"
+                                                                   FontSize="12"/>
+
+                                                        <Image Source="/Images/Scroll_Up_Icon.png"
+                                                               Width="20"
+                                                               Height="20"
+                                                               RenderOptions.BitmapScalingMode="HighQuality"
+                                                               HorizontalAlignment="Right"
+                                                               Margin="0,0,10,0"></Image>
+                                                    </Grid>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+
+                        <Popup x:Name="DropdownPopupVideoCard"
+                               PlacementTarget="{Binding ElementName=DropdownButton}"
+                               Placement="Bottom"
+                               StaysOpen="False"
+                               PopupAnimation="Slide"
+                               AllowsTransparency="True">
+
+                            <Border Background="#3B016E"
+                                    BorderBrush="#540797"
+                                    BorderThickness="2"
+                                    CornerRadius="5"
+                                    Width="{Binding ActualWidth, ElementName=DropdownButton}">
+
+                                <StackPanel>
+                                    <Border Background="#540797" CornerRadius="3,3,0,0" Padding="10,5">
+                                        <TextBlock Text="Видеокарта:" Foreground="White" FontWeight="Bold" FontFamily="Druk Cyr"/>
+                                    </Border>
+
+                                    <ListBox x:Name="DropdownListVideoCard"
+                                             Background="Transparent"
+                                             BorderThickness="0"
+                                             Foreground="White"
+                                             SelectionChanged="DropdownListVideoCard_SelectionChanged">
+
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Padding="10,8" Background="Transparent">
+                                                    <TextBlock Text="{Binding}" FontSize="12" FontFamily="Druk Cyr"/>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+
+                                        <ListBox.ItemContainerStyle>
+                                            <Style TargetType="ListBoxItem">
+                                                <Setter Property="Background" Value="Transparent"/>
+                                                <Setter Property="BorderThickness" Value="0"/>
+                                                <Style.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter Property="Background" Value="#540797"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsSelected" Value="True">
+                                                        <Setter Property="Background" Value="#7209B7"/>
+                                                    </Trigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ListBox.ItemContainerStyle>
+                                    </ListBox>
+                                </StackPanel>
+                            </Border>
+                        </Popup>
+                    </Grid>
+
+                    <Grid Grid.Row="2" Width="150" Height="50"
+                          HorizontalAlignment="Left" Margin="10,0,0,0">
+                        <Button x:Name="DropdownButtonOptimizationLvl"
+                                Width="150" Height="37"
+                                Background="#3B016E"
+                                BorderBrush="Transparent"
+                                Click="DropdownButtonOptimizationLvl_Click"
+                                Content="ВЫСОКИЙ"
+                                Foreground="White"
+                                HorizontalContentAlignment="Left"
+                                VerticalAlignment="Center"
+                                Padding="10,0"
+                                FontFamily="Druk Cyr"
+                                FontSize="12"
+                                Cursor="Hand">
+
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource PlaySound}">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}"
+                                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                                        CornerRadius="10" Cursor="">
+                                                    <Grid>
+                                                        <TextBlock Text="{TemplateBinding Content}"
+                                                                   Foreground="{TemplateBinding Foreground}"
+                                                                   VerticalAlignment="Center"
+                                                                   Margin="10,0,30,0"
+                                                                   FontFamily="Druk Cyr"
+                                                                   FontSize="12"/>
+
+                                                        <Image Source="/Images/Scroll_Up_Icon.png"
+                                                               Width="20"
+                                                               Height="20"
+                                                               RenderOptions.BitmapScalingMode="HighQuality"
+                                                               HorizontalAlignment="Right"
+                                                               Margin="0,0,10,0"></Image>
+                                                    </Grid>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+
+                        <Popup x:Name="DropdownPopupOptimizationLvl"
+                               PlacementTarget="{Binding ElementName=DropdownButton}"
+                               Placement="Bottom"
+                               StaysOpen="False"
+                               PopupAnimation="Slide"
+                               AllowsTransparency="True">
+
+                            <Border Background="#3B016E"
+                                    BorderBrush="#540797"
+                                    BorderThickness="2"
+                                    CornerRadius="5"
+                                    Width="{Binding ActualWidth, ElementName=DropdownButton}">
+
+                                <StackPanel>
+                                    <Border Background="#540797" CornerRadius="3,3,0,0" Padding="10,5">
+                                        <TextBlock Text="Уровень оптимизации:" Foreground="White" FontWeight="Bold" FontFamily="Druk Cyr"/>
+                                    </Border>
+
+                                    <ListBox x:Name="DropdownListOptimizationLvl"
+                                             Background="Transparent"
+                                             BorderThickness="0"
+                                             Foreground="White"
+                                             SelectionChanged="DropdownListOptimizationLvl_SelectionChanged">
+
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Padding="10,8" Background="Transparent">
+                                                    <TextBlock Text="{Binding}" FontSize="12" FontFamily="Druk Cyr"/>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+
+                                        <ListBox.ItemContainerStyle>
+                                            <Style TargetType="ListBoxItem">
+                                                <Setter Property="Background" Value="Transparent"/>
+                                                <Setter Property="BorderThickness" Value="0"/>
+                                                <Style.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter Property="Background" Value="#540797"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsSelected" Value="True">
+                                                        <Setter Property="Background" Value="#7209B7"/>
+                                                    </Trigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ListBox.ItemContainerStyle>
+                                    </ListBox>
+                                </StackPanel>
+                            </Border>
+                        </Popup>
+                    </Grid>
+
+                    <Canvas Width="74" Height="136" Margin="170,0,-25,0" Grid.RowSpan="4">
+                        <Image Source="/Images/Decoration_Block_2.png"
+                               Width="74"
+                               Height="136"
+                               RenderOptions.BitmapScalingMode="HighQuality"></Image>
+                    </Canvas>
+                </Grid>
+            </Border>
+
+
+            <Border CornerRadius="10" 
+                    Background="#540797"
+                    Width="180"
+                    Height="30"
+                    VerticalAlignment="Top"
+                    HorizontalAlignment="Left">
+                <Border.Effect>
+                    <DropShadowEffect Color="#000000"
+                                      Direction="320"
+                                      BlurRadius="15"
+                                      ShadowDepth="3"
+                                      Opacity="0.7"/>
+                </Border.Effect>
+                <Label FontFamily="Druk Cyr"
+                       FontSize="14"
+                       Foreground="#FFFFFF"
+                       Content="Drop-Down"
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Center"></Label>
+            </Border>
+        </Grid>
+
+
+        <Grid Grid.Row="0" Grid.Column="2"
+              Width="234" Height="150">
+            <Border Width="219" Height="136"
+                    VerticalAlignment="Bottom"
+                    HorizontalAlignment="Right"
+                    Background="#540797"
+                    CornerRadius="15">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="20"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="30"></RowDefinition>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="50"></ColumnDefinition>
+                            <ColumnDefinition Width="*"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="SwitchShadow"
+                                Click="SwitchShadow_Click"
+                                Width="35" Height="20" 
+                                Grid.Column="0"
+                                HorizontalAlignment="Center"
+                                Background="#000000"
+                                Opacity="0.5"
+                                BorderBrush="Transparent"
+                                Style="{StaticResource NoHoverButton}"
+                                Cursor="Hand">
+                            <Border x:Name="SwitchShadowBorder"
+                                    Width="14" Height="13"
+                                    CornerRadius="3"
+                                    Background="#540797"
+                                    VerticalAlignment="Center"
+                                    HorizontalAlignment="Left" 
+                                    Margin="0,0,15,0"
+                                    Opacity="0.7">
+                            </Border>
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="5"></Setter>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+
+                        <Label x:Name="LabelShadow"
+                               FontFamily="Druk Cyr" 
+                               Grid.Column="1"
+                               FontSize="14"
+                               Foreground="#FFFFFF"
+                               Content="Тени"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Left"
+                               Opacity="0.5"></Label>
+                    </Grid>
+
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="50"></ColumnDefinition>
+                            <ColumnDefinition Width="*"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="SwitchGrass"
+                                Click="SwitchGrass_Click"
+                                Width="35" Height="20" 
+                                Grid.Column="0"
+                                HorizontalAlignment="Center"
+                                Background="#000000"
+                                Opacity="0.5"
+                                BorderBrush="Transparent"
+                                Style="{StaticResource NoHoverButton}"
+                                Cursor="Hand">
+                            <Border x:Name="SwitchGrassBorder"
+                                    Width="14" Height="13"
+                                    CornerRadius="3"
+                                    Background="#540797"
+                                    VerticalAlignment="Center"
+                                    HorizontalAlignment="Left" 
+                                    Margin="0,0,15,0"
+                                    Opacity="0.7">
+                            </Border>
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="5"></Setter>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+
+                        <Label x:Name="LabelGrass"
+                               FontFamily="Druk Cyr" 
+                               Grid.Column="1"
+                               FontSize="14"
+                               Foreground="#FFFFFF"
+                               Content="Трава"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Left"
+                               Opacity="0.5"></Label>
+                    </Grid>
+
+                    <Grid Grid.Row="3">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="50"></ColumnDefinition>
+                            <ColumnDefinition Width="*"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="SwitchParticles"
+                                Click="SwitchParticles_Click"
+                                Width="35" Height="20" 
+                                Grid.Column="0"
+                                HorizontalAlignment="Center"
+                                Background="#000000"
+                                Opacity="0.5"
+                                BorderBrush="Transparent"
+                                Style="{StaticResource NoHoverButton}"
+                                Cursor="Hand">
+                            <Border x:Name="SwitchParticlesBorder"
+                                    Width="14" Height="13"
+                                    CornerRadius="3"
+                                    Background="#540797"
+                                    VerticalAlignment="Center"
+                                    HorizontalAlignment="Left" 
+                                    Margin="0,0,15,0"
+                                    Opacity="0.7">
+                            </Border>
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="5"></Setter>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+
+                        <Label x:Name="LabelParticles"
+                               FontFamily="Druk Cyr" 
+                               Grid.Column="1"
+                               FontSize="14"
+                               Foreground="#FFFFFF"
+                               Content="Частицы"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Left"
+                               Opacity="0.5"></Label>
+                    </Grid>
+
+                </Grid>
+            </Border>
+
+            <Border CornerRadius="10" 
+                    Background="#540797"
+                    Width="180"
+                    Height="30"
+                    VerticalAlignment="Top"
+                    HorizontalAlignment="Left">
+                <Border.Effect>
+                    <DropShadowEffect Color="#000000"
+                              Direction="320"
+                              BlurRadius="15"
+                              ShadowDepth="3"
+                              Opacity="0.7"/>
+                </Border.Effect>
+                <Label FontFamily="Druk Cyr"
+                       FontSize="14"
+                       Foreground="#FFFFFF"
+                       Content="Дополнительно"
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Center"></Label>
+            </Border>
+
+            <Canvas Width="219" Height="24" Margin="15,126,0,0">
+                <Image Source="/Images/Cloud_Block_3.png"
+                       Width="219"
+                       Height="24"
+                       RenderOptions.BitmapScalingMode="HighQuality"></Image>
             </Canvas>
         </Grid>
     </Grid>

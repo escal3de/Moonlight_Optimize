@@ -38,6 +38,7 @@
     <None Remove="Images\Games\SQUAD_GAME.png" />
     <None Remove="Images\Games\Valorant.png" />
     <None Remove="Images\Games\VALORANT_GAME.png" />
+    <None Remove="Images\Girlyanda.png" />
     <None Remove="Images\HyrlyandInSwitch.png" />
     <None Remove="Images\Info_Icon.png" />
     <None Remove="Images\logo.png" />
@@ -147,6 +148,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Games\VALORANT_GAME.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Girlyanda.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\HyrlyandInSwitch.png">

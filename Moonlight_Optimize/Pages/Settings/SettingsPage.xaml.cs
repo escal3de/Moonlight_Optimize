@@ -38,6 +38,14 @@ namespace Moonlight_Optimize.Pages
                 "СРЕДНИЙ",
                 "НИЗКИЙ"
             };
+
+            DropdownListReset.ItemsSource = new List<string>
+            {
+                "КОНФИГ",
+                "ПАРАМЕТР..",
+                "КАСТОМ",
+                "ВСЕ"
+            };
         }
 
         private void SwitchAnimation(Border border, Label label, ref bool isOn)
@@ -159,7 +167,6 @@ namespace Moonlight_Optimize.Pages
                     case "НИЗКИЙ":
                         DropdownButtonOptimizationLvl.Content = "НИЗКИЙ";
                         break;
-                    default: new ErrorDialog("Такого уровня нет.").ShowDialog(); break;
                 }
             }
 
@@ -183,6 +190,34 @@ namespace Moonlight_Optimize.Pages
         private void SwitchParticles_Click(object sender, RoutedEventArgs e)
         {
             SwitchAnimation(SwitchParticlesBorder, LabelParticles, ref isOn6);
+        }
+
+        // RESET
+        private void DropdownButtonReset_Click(object sender, RoutedEventArgs e)
+            => DropdownPopupReset.IsOpen = !DropdownPopupReset.IsOpen;
+
+        private void DropdownListReset_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (DropdownListReset != null)
+            {
+                switch (DropdownListReset.SelectedItem)
+                {
+                    case "КОНФИГ":
+                        DropdownButtonReset.Content = "КОНФИГ";
+                        break;
+                    case "ПАРАМЕТР..":
+                        DropdownButtonReset.Content = "ПАРАМЕТР..";
+                        break;
+                    case "КАСТОМ":
+                        DropdownButtonReset.Content = "КАСТОМ";
+                        break;
+                    case "ВСЕ":
+                        DropdownButtonReset.Content = "ВСЕ";
+                        break;
+                }
+            }
+
+            DropdownPopupReset.IsOpen = false;
         }
     }
 }

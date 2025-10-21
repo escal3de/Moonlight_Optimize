@@ -22,5 +22,7 @@ namespace Moonlight_Optimize.Pages.Account
         {
             InitializeComponent();
         }
+
+        private void UpdateDataButton_Click(object sender, RoutedEventArgs e) { }
     }
 }

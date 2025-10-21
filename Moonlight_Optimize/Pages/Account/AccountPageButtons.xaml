@@ -8,6 +8,25 @@
       d:DesignHeight="50" d:DesignWidth="260">
 
     <Grid>
-        
+        <Button Background="#540797"
+                Width="197"
+                Height="50"
+                Content="ОБНОВИТЬ"
+                FontFamily="Druk Cyr"
+                FontSize="14"
+                Foreground="White"
+                HorizontalAlignment="Right"
+                Cursor="Hand"
+                BorderBrush="Transparent"
+                x:Name="UpdateDataButton"
+                Style="{StaticResource NoHoverButton}" 
+                Click="UpdateDataButton_Click">
+
+            <Button.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="15"></Setter>
+                </Style>
+            </Button.Resources>
+        </Button>
     </Grid>
 </Page>

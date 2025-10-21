@@ -23,7 +23,7 @@ namespace Moonlight_Optimize.Pages.Settings
             InitializeComponent();
         }
 
-        private void ExprotProfileButton_Click(object sender, RoutedEventArgs e)
+        private void ExportProfileButton_Click(object sender, RoutedEventArgs e)
         {
 
         }

@@ -110,7 +110,7 @@
                                Grid.Column="1"
                                FontSize="14"
                                Foreground="#FFFFFF"
-                               Content="Огр.кадров"
+                               Content="Огр. кадров"
                                VerticalAlignment="Center"
                                HorizontalAlignment="Left"
                                Opacity="0.5"></Label>

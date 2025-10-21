@@ -13,6 +13,7 @@
     <None Remove="Fonts\Druk Wide Cyr.ttf" />
     <None Remove="Images\AddProfile_Icon.png" />
     <None Remove="Images\Bad_Icon.png" />
+    <None Remove="Images\BegginerAutumn.png" />
     <None Remove="Images\Button_Account.png" />
     <None Remove="Images\Button_Add_Profile.png" />
     <None Remove="Images\Button_Close.png" />
@@ -21,6 +22,7 @@
     <None Remove="Images\Cloud_Block_3.png" />
     <None Remove="Images\Cloud_With_Socials.png" />
     <None Remove="Images\Constellation.png" />
+    <None Remove="Images\Custom_Icon.png" />
     <None Remove="Images\Custom_Menu_Icon.png" />
     <None Remove="Images\Decoration_Block_2.png" />
     <None Remove="Images\Export_Icon.png" />
@@ -41,13 +43,17 @@
     <None Remove="Images\Girlyanda.png" />
     <None Remove="Images\HyrlyandInSwitch.png" />
     <None Remove="Images\Info_Icon.png" />
+    <None Remove="Images\LastWinter.png" />
     <None Remove="Images\logo.png" />
     <None Remove="Images\Main_Menu_Icon.png" />
     <None Remove="Images\Moon.png" />
     <None Remove="Images\Moonlight Logo %281%29.png" />
     <None Remove="Images\Moonlight_Logo_TaskPanel.png" />
     <None Remove="Images\Network_Menu_Icon.png" />
+    <None Remove="Images\NewSpring.png" />
+    <None Remove="Images\NightSummer.png" />
     <None Remove="Images\OK_Icon.png" />
+    <None Remove="Images\Plugins_Menu_Icon.png" />
     <None Remove="Images\Problem_Icon.png" />
     <None Remove="Images\Scroll_Menu.png" />
     <None Remove="Images\Scroll_Menu_Back.png" />
@@ -81,6 +87,9 @@
     <Content Include="Images\Bad_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Images\BegginerAutumn.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Images\Button_Account.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
@@ -100,6 +109,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Constellation.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Custom_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Custom_Menu_Icon.png">
@@ -159,6 +171,9 @@
     <Content Include="Images\Info_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Images\LastWinter.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Images\logo.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
@@ -180,7 +195,16 @@
     <Content Include="Images\Network_Menu_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Images\NewSpring.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\NightSummer.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Images\OK_Icon.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Plugins_Menu_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Problem_Icon.png">

@@ -22,5 +22,25 @@ namespace Moonlight_Optimize.Pages.Custom
         {
             InitializeComponent();
         }
+
+        private void BlockSummerButton_Click(object sender, RoutedEventArgs e)
+        {
+            BlockSummerButton.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#6FFF00"));
+        }
+
+        private void BlockAutumnButton_Click(object sender, RoutedEventArgs e)
+        {
+            BlockSummerButton.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#6FFF00"));
+        }
+
+        private void BlockSpringButton_Click(object sender, RoutedEventArgs e)
+        {
+            BlockSummerButton.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#6FFF00"));
+        }
+
+        private void BlockWinterButton_Click(object sender, RoutedEventArgs e)
+        {
+            BlockSummerButton.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#6FFF00"));
+        }
     }
 }

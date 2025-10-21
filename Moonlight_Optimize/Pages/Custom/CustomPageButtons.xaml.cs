@@ -22,5 +22,10 @@ namespace Moonlight_Optimize.Pages.Custom
         {
             InitializeComponent();
         }
+
+        private void CustomButton_Click(object sender, RoutedEventArgs e) { }
+        private void ExportProfileButton_Click(object sender, RoutedEventArgs e) { }
+        private void SettingsClaimButton_Click(object sender, RoutedEventArgs e) { }
+        private void SettingsUnclaimButton_Click(object sender, RoutedEventArgs e) { }
     }
 }

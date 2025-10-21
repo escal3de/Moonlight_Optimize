@@ -4,8 +4,7 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:Moonlight_Optimize.Pages.Settings"
-      Height="50" Width="260"
-      Title="SettingsPageButtons">
+      Height="50" Width="260">
 
     <Grid>
         <Grid.ColumnDefinitions>
@@ -14,12 +13,12 @@
             <ColumnDefinition Width="110"></ColumnDefinition>
         </Grid.ColumnDefinitions>
         <Grid Grid.Column="0">
-            <Button x:Name="ExprotProfileButton" 
-                    Click="ExprotProfileButton_Click"
+            <Button x:Name="ExportProfileButton" 
+                    Click="ExportProfileButton_Click"
                     Width="50" Height="50"
                     Background="#540797"
                     BorderThickness="0"
-                    HorizontalAlignment="Right"
+                    HorizontalAlignment="Left"
                     Cursor="Hand"
                     Style="{StaticResource NoHoverButton}">
 
@@ -37,7 +36,7 @@
                              BorderBrush="#540797"/>
                 </Button.ToolTip>
 
-                <Image Source="/Images/Translate_icon.png" 
+                <Image Source="/Images/Export_Icon.png" 
                        Width="40" Height="40"
                        RenderOptions.BitmapScalingMode="HighQuality"/>
             </Button>
@@ -47,7 +46,7 @@
                     Width="50" Height="50"
                     Background="#540797"
                     BorderThickness="0"
-                    HorizontalAlignment="Left"
+                    HorizontalAlignment="Right"
                     Cursor="Hand"
                     Style="{StaticResource NoHoverButton}">
 
@@ -65,7 +64,7 @@
                              BorderBrush="#540797"/>
                 </Button.ToolTip>
 
-                <Image Source="/Images/Export_icon.png" 
+                <Image Source="/Images/Translate_Icon.png" 
                        Width="40" Height="40"
                        RenderOptions.BitmapScalingMode="HighQuality"/>
             </Button>

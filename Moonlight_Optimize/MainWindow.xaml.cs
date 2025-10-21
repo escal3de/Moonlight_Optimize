@@ -1,4 +1,6 @@
 ﻿using Moonlight_Optimize.Pages;
+using Moonlight_Optimize.Pages.Account;
+using Moonlight_Optimize.Pages.Custom;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
@@ -57,6 +59,33 @@ namespace Moonlight_Optimize
             }
         }
 
+        private void AccountLabelOpacityAnimation(Label label, bool isActive)
+        {
+            if (isActive)
+            {
+                DoubleAnimation labelAnimation = new DoubleAnimation
+                {
+                    To = 1,
+                    Duration = TimeSpan.FromSeconds(0.5),
+                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+                };
+
+                label.BeginAnimation(OpacityProperty, labelAnimation);
+            }
+
+            else
+            {
+                DoubleAnimation labelAnimation = new DoubleAnimation
+                {
+                    To = 0.5,
+                    Duration = TimeSpan.FromSeconds(0.5),
+                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+                };
+
+                label.BeginAnimation(OpacityProperty, labelAnimation);
+            }
+        }
+
         private void ChangeNavigationButtonsOpacity(string button)
         {
             switch (button)
@@ -66,35 +95,48 @@ namespace Moonlight_Optimize
                     NavigationButtonsOpacityAnimation(Button_Settings_Menu_Swipe, false);
                     NavigationButtonsOpacityAnimation(Button_Custom_Menu_Swipe, false);
                     NavigationButtonsOpacityAnimation(Button_Network_Menu_Swipe, false);
-                    NavigationButtonsOpacityAnimation(Button_Updates_Menu_Swipe, false);
+                    NavigationButtonsOpacityAnimation(Button_Plugins_Menu_Swipe, false);
+                    AccountLabelOpacityAnimation(LabelAccount, false);
                     break; 
                 case "Settings":
                     NavigationButtonsOpacityAnimation(Button_Main_Menu_Swipe, false);
                     NavigationButtonsOpacityAnimation(Button_Settings_Menu_Swipe, true);
                     NavigationButtonsOpacityAnimation(Button_Custom_Menu_Swipe, false);
                     NavigationButtonsOpacityAnimation(Button_Network_Menu_Swipe, false);
-                    NavigationButtonsOpacityAnimation(Button_Updates_Menu_Swipe, false);
+                    NavigationButtonsOpacityAnimation(Button_Plugins_Menu_Swipe, false);
+                    AccountLabelOpacityAnimation(LabelAccount, false);
                     break;
                 case "Custom":
                     NavigationButtonsOpacityAnimation(Button_Main_Menu_Swipe, false);
                     NavigationButtonsOpacityAnimation(Button_Settings_Menu_Swipe, false);
                     NavigationButtonsOpacityAnimation(Button_Custom_Menu_Swipe, true);
                     NavigationButtonsOpacityAnimation(Button_Network_Menu_Swipe, false);
-                    NavigationButtonsOpacityAnimation(Button_Updates_Menu_Swipe, false);
+                    NavigationButtonsOpacityAnimation(Button_Plugins_Menu_Swipe, false);
+                    AccountLabelOpacityAnimation(LabelAccount, false);
                     break;
                 case "Network":
                     NavigationButtonsOpacityAnimation(Button_Main_Menu_Swipe, false);
                     NavigationButtonsOpacityAnimation(Button_Settings_Menu_Swipe, false);
                     NavigationButtonsOpacityAnimation(Button_Custom_Menu_Swipe, false);
                     NavigationButtonsOpacityAnimation(Button_Network_Menu_Swipe, true);
-                    NavigationButtonsOpacityAnimation(Button_Updates_Menu_Swipe, false);
+                    NavigationButtonsOpacityAnimation(Button_Plugins_Menu_Swipe, false);
+                    AccountLabelOpacityAnimation(LabelAccount, false);
                     break;
                 case "Updates":
                     NavigationButtonsOpacityAnimation(Button_Main_Menu_Swipe, false);
                     NavigationButtonsOpacityAnimation(Button_Settings_Menu_Swipe, false);
                     NavigationButtonsOpacityAnimation(Button_Custom_Menu_Swipe, false);
                     NavigationButtonsOpacityAnimation(Button_Network_Menu_Swipe, false);
-                    NavigationButtonsOpacityAnimation(Button_Updates_Menu_Swipe, true);
+                    NavigationButtonsOpacityAnimation(Button_Plugins_Menu_Swipe, true);
+                    AccountLabelOpacityAnimation(LabelAccount, false);
+                    break;
+                case "Account":
+                    NavigationButtonsOpacityAnimation(Button_Main_Menu_Swipe, false);
+                    NavigationButtonsOpacityAnimation(Button_Settings_Menu_Swipe, false);
+                    NavigationButtonsOpacityAnimation(Button_Custom_Menu_Swipe, false);
+                    NavigationButtonsOpacityAnimation(Button_Network_Menu_Swipe, false);
+                    NavigationButtonsOpacityAnimation(Button_Plugins_Menu_Swipe, false);
+                    AccountLabelOpacityAnimation(LabelAccount, true);
                     break;
             }
         }
@@ -115,6 +157,8 @@ namespace Moonlight_Optimize
 
         private void Button_Custom_Menu_Swipe_Click(object sender, RoutedEventArgs e)
         {
+            MainFrame.Navigate(new CustomPage());
+            MainFrameButtons.Source = new Uri("Pages/Custom/CustomPageButtons.xaml", UriKind.Relative);
             ChangeNavigationButtonsOpacity("Custom");
         }
 
@@ -123,12 +167,19 @@ namespace Moonlight_Optimize
             ChangeNavigationButtonsOpacity("Network");
         }
 
-        private void Button_Updates_Menu_Swipe_Click(object sender, RoutedEventArgs e)
+        private void Button_Plugins_Menu_Swipe_Click(object sender, RoutedEventArgs e)
         {
             ChangeNavigationButtonsOpacity("Updates");
         }
 
-        private void AddProfileButton_Click(object sender, RoutedEventArgs e) { }
+        private void AccountButton_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new AccountPage());
+            MainFrameButtons.Source = new Uri("Pages/Account/AccountPageButtons.xaml", UriKind.Relative);
+            ChangeNavigationButtonsOpacity("Account");
+        }
+
+
 
         private void YoutubeLinkButton_Click(object sender, RoutedEventArgs e)
             => OpenURL("https://www.youtube.com/@escal3de");
@@ -152,7 +203,7 @@ namespace Moonlight_Optimize
             DragMove();
         }
 
-        private void AccountButton_Click(object sender, RoutedEventArgs e) { }
+
 
         bool isFlipped = false;
         private void Button_Menu_Flip_Button(object sender, RoutedEventArgs e)

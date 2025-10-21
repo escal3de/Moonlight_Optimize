@@ -5,10 +5,129 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:Moonlight_Optimize.Pages.Custom"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="CustomPageButtons">
+      d:DesignHeight="50" d:DesignWidth="260">
 
     <Grid>
-        
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="110"></ColumnDefinition>
+            <ColumnDefinition Width="40"></ColumnDefinition>
+            <ColumnDefinition Width="110"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <Grid Grid.Column="0">
+            <Button x:Name="CustomButton" 
+                Click="CustomButton_Click"
+                Width="50" Height="50"
+                Background="#540797"
+                BorderThickness="0"
+                HorizontalAlignment="Right"
+                Cursor="Hand"
+                Style="{StaticResource NoHoverButton}">
+
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="15"></Setter>
+                    </Style>
+                </Button.Resources>
+
+                <Button.ToolTip>
+                    <ToolTip Content="Полнаця кастомизация" 
+                         Placement="Right"
+                         Background="#3B016E"
+                         Foreground="White"
+                         BorderBrush="#540797"/>
+                </Button.ToolTip>
+
+                <Image Source="/Images/Custom_Icon.png" 
+                   Width="40" Height="40"
+                   RenderOptions.BitmapScalingMode="HighQuality"/>
+            </Button>
+        </Grid>
+
+        <Button x:Name="ExportProfileButton" 
+                Click="ExportProfileButton_Click"
+                Width="50" Height="50"
+                Background="#540797"
+                BorderThickness="0"
+                HorizontalAlignment="Left"
+                Cursor="Hand"
+                Style="{StaticResource NoHoverButton}">
+
+            <Button.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="15"></Setter>
+                </Style>
+            </Button.Resources>
+
+            <Button.ToolTip>
+                <ToolTip Content="Экспортировать профиль с настройками" 
+                         Placement="Right"
+                         Background="#3B016E"
+                         Foreground="White"
+                         BorderBrush="#540797"/>
+            </Button.ToolTip>
+
+            <Image Source="/Images/Export_Icon.png" 
+                   Width="40" Height="40"
+                   RenderOptions.BitmapScalingMode="HighQuality"/>
+        </Button>
+
+
+        <Grid Grid.Column="2">
+            <Button x:Name="SettingsClaimButton" 
+                Click="SettingsClaimButton_Click"
+                Width="50" Height="50"
+                Background="#540797"
+                BorderThickness="0"
+                HorizontalAlignment="Left"
+                Cursor="Hand"
+                Style="{StaticResource NoHoverButton}">
+
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="15"></Setter>
+                    </Style>
+                </Button.Resources>
+
+                <Button.ToolTip>
+                    <ToolTip Content="Применить настройки" 
+                         Placement="Right"
+                         Background="#3B016E"
+                         Foreground="White"
+                         BorderBrush="#540797"/>
+                </Button.ToolTip>
+
+                <Image Source="/Images/OK_Icon.png" 
+                   Width="40" Height="40"
+                   RenderOptions.BitmapScalingMode="HighQuality"/>
+            </Button>
+
+            <Button x:Name="SettingsUnclaimButton" 
+                Click="SettingsUnclaimButton_Click"
+                Width="50" Height="50"
+                Background="#540797"
+                BorderThickness="0"
+                HorizontalAlignment="Right"
+                Cursor="Hand"
+                Style="{StaticResource NoHoverButton}">
+
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="15"></Setter>
+                    </Style>
+                </Button.Resources>
+
+                <Button.ToolTip>
+                    <ToolTip Content="Отменить настройки" 
+                         Placement="Right"
+                         Background="#3B016E"
+                         Foreground="White"
+                         BorderBrush="#540797"/>
+                </Button.ToolTip>
+
+                <Image Source="/Images/Bad_Icon.png" 
+                   Width="40" Height="40"
+                   RenderOptions.BitmapScalingMode="HighQuality"/>
+            </Button>
+        </Grid>
     </Grid>
 </Page>

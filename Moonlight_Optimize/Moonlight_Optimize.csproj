@@ -66,6 +66,7 @@
     <None Remove="Images\TikTok_Icon.png" />
     <None Remove="Images\Translate_Icon.png" />
     <None Remove="Images\Updates_Menu_Icon.png" />
+    <None Remove="Images\User_Icon.png" />
     <None Remove="Images\YouTube_Icon.png" />
     <None Remove="Optimize\Component\graphicscomponent.exe" />
     <None Remove="Optimize\Component\graphicscomponent.exe.config" />
@@ -238,6 +239,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Updates_Menu_Icon.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\User_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\YouTube_Icon.png">

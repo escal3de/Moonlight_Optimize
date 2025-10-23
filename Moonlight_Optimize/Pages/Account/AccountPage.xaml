@@ -18,7 +18,7 @@
                 <Grid Grid.Row="0" Margin="10">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="100"></ColumnDefinition>
-                        <ColumnDefinition Width="20"></ColumnDefinition>
+                        <ColumnDefinition Width="10"></ColumnDefinition>
                         <ColumnDefinition Width="*"></ColumnDefinition>
                     </Grid.ColumnDefinitions>
 
@@ -179,6 +179,43 @@
                             </Button>
                         </Grid>
                     </Grid>
+                </Grid>
+
+                <Grid Grid.Row="1" Margin="10"
+                      Width="341" Height="147">
+                    <Border Background="#000000"
+                            Opacity="0.2"
+                            CornerRadius="10"
+                            Width="332" Height="140"
+                            VerticalAlignment="Bottom"
+                            HorizontalAlignment="Right">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#000000"
+                                              BlurRadius="15"
+                                              ShadowDepth="0"
+                                              Opacity="0.5"/>
+                        </Border.Effect>
+                    </Border>
+
+                    <Border CornerRadius="5" 
+                            Background="#540797"
+                            Width="121"
+                            Height="13"
+                            VerticalAlignment="Top"
+                            HorizontalAlignment="Left">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#000000"
+                                              BlurRadius="7"
+                                              ShadowDepth="0"
+                                              Opacity="0.5"/>
+                        </Border.Effect>
+                        <Label FontFamily="Druk Cyr"
+                               FontSize="7"
+                               Foreground="#FFFFFF"
+                               Content="ДОПОЛНИТЕЛЬНО"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Center"></Label>
+                    </Border>
                 </Grid>
             </Grid>
         </Border>

@@ -184,7 +184,7 @@
 
             <Canvas>
                 <Image Width="218"
-                       Source="/Images/HyrlyandInSwitch.png"
+                       Source="/Images/Settings/HyrlyandInSwitch.png"
                        RenderOptions.BitmapScalingMode="HighQuality"
                        HorizontalAlignment="Center" Canvas.Left="16" Canvas.Top="129" VerticalAlignment="Top"/>
             </Canvas>
@@ -406,7 +406,7 @@
                     </Grid>
 
                     <Canvas Width="74" Height="136" Margin="170,0,-25,0" Grid.RowSpan="4">
-                        <Image Source="/Images/Decoration_Block_2.png"
+                        <Image Source="/Images/Settings/Decoration_Block_2.png"
                                Width="74"
                                Height="136"
                                RenderOptions.BitmapScalingMode="HighQuality"></Image>
@@ -604,7 +604,7 @@
             </Border>
 
             <Canvas Width="219" Height="24" Margin="15,126,0,0">
-                <Image Source="/Images/Cloud_Block_3.png"
+                <Image Source="/Images/Settings/Cloud_Block_3.png"
                        Width="219"
                        Height="24"
                        RenderOptions.BitmapScalingMode="HighQuality"></Image>
@@ -772,7 +772,7 @@
 
             <Canvas Width="15" Height="136" Margin="208,14,11,0">
                 <Image Width="15" Height="136"
-                       Source="/Images/Girlyanda.png"
+                       Source="/Images/Settings/Girlyanda.png"
                        RenderOptions.BitmapScalingMode="HighQuality"></Image>
             </Canvas>
         </Grid>

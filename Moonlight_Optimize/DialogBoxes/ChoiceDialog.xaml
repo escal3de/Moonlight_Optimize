@@ -18,7 +18,7 @@
                 <GradientStop Color="#000000" Offset="1"/>
             </LinearGradientBrush>
         </Border.Background>
-        <Grid Margin="10">
+        <Grid Margin="10" Cursor="">
             <Grid.RowDefinitions>
                 <RowDefinition Height="36"></RowDefinition>
                 <RowDefinition Height="*"></RowDefinition>
@@ -35,7 +35,7 @@
                     <ColumnDefinition Width="auto"></ColumnDefinition>
                 </Grid.ColumnDefinitions>
 
-                <Image Source="/Images/Info_Icon.png"
+                <Image Source="/Images/Icons/Info_Icon.png"
                        Width="20"
                        Height="20"
                        Grid.Column="0"
@@ -91,7 +91,7 @@
                                                            Margin="10,0,30,0"
                                                            FontFamily="Druk Cyr"
                                                            FontSize="14"/>
-                                                <Image Source="/Images/Scroll_Up_Icon.png"
+                                                <Image Source="/Images/Icons/Scroll_Up_Icon.png"
                                                        Width="20"
                                                        Height="20"
                                                        RenderOptions.BitmapScalingMode="HighQuality"
@@ -177,7 +177,7 @@
                     </Style>
                 </Button.Resources>
 
-                <Image Source="/Images/OK_Icon.png"
+                <Image Source="/Images/Icons/OK_Icon.png"
                        Width="40"
                        Height="40"
                        RenderOptions.BitmapScalingMode="HighQuality"></Image>
@@ -217,7 +217,7 @@
                                 Style="{StaticResource NoHoverButton}" Canvas.Left="-92" Canvas.Top="12"
                                 Opacity="1">
 
-                            <Image Source="/Images/Button_Close.png"
+                            <Image Source="/Images/Buttons/Button_Close.png"
                                Width="25" Height="25"
                                RenderOptions.BitmapScalingMode="HighQuality" Canvas.Left="-92" Canvas.Top="10"></Image>
                         </Button>

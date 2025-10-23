@@ -54,7 +54,7 @@
                     </Border.Background>
 
                     <Canvas Width="219" Height="136" Margin="13,0,-13,0">
-                        <Image Source="/Images/NightSummer.png"
+                        <Image Source="/Images/Custom/NightSummer.png"
                                Width="219" Height="136"
                                RenderOptions.BitmapScalingMode="HighQuality"/>
                     </Canvas>
@@ -130,7 +130,7 @@
                     </Border.Effect>
 
                     <Canvas Width="219" Height="136" Margin="13,0,-13,0">
-                        <Image Source="/Images/BegginerAutumn.png"
+                        <Image Source="/Images/Custom/BegginerAutumn.png"
                                Width="219" Height="136"
                                RenderOptions.BitmapScalingMode="HighQuality"/>
                     </Canvas>
@@ -208,7 +208,7 @@
                     </Border.Effect>
 
                     <Canvas Width="219" Height="136" Margin="13,0,-13,0">
-                        <Image Source="/Images/NewSpring.png"
+                        <Image Source="/Images/Custom/NewSpring.png"
                                Width="219" Height="136"
                                RenderOptions.BitmapScalingMode="HighQuality"/>
                     </Canvas>
@@ -284,7 +284,7 @@
                     </Border.Effect>
 
                     <Canvas Width="219" Height="136" Margin="13,0,-13,0">
-                        <Image Source="/Images/LastWinter.png"
+                        <Image Source="/Images/Custom/LastWinter.png"
                                Width="219" Height="136"
                                RenderOptions.BitmapScalingMode="HighQuality"/>
                     </Canvas>

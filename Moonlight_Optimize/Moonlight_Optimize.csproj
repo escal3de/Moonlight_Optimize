@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
-    <ApplicationIcon>Images\Moonlight-Logo-_1_.ico</ApplicationIcon>
+    <ApplicationIcon>Images\Decorations\Moonlight-Logo-_1_.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
@@ -25,6 +25,7 @@
     <None Remove="Images\Custom_Icon.png" />
     <None Remove="Images\Custom_Menu_Icon.png" />
     <None Remove="Images\Decoration_Block_2.png" />
+    <None Remove="Images\Edit_Icon.png" />
     <None Remove="Images\Export_Icon.png" />
     <None Remove="Images\Games\Counter-Strike %281%29.png" />
     <None Remove="Images\Games\Counter-Strike.png" />
@@ -56,10 +57,10 @@
     <None Remove="Images\Plugins_Menu_Icon.png" />
     <None Remove="Images\Problem_Icon.png" />
     <None Remove="Images\Scroll_Menu.png" />
-    <None Remove="Images\Scroll_Menu_Back.png" />
     <None Remove="Images\Scroll_Up_Icon.png" />
     <None Remove="Images\Settings_Menu_Icon.png" />
     <None Remove="Images\Settins_Menu_Icon.png" />
+    <None Remove="Images\ShowTG_Icon.png" />
     <None Remove="Images\Star.png" />
     <None Remove="Images\Star_Another.png" />
     <None Remove="Images\Telegram_Icon.png" />
@@ -82,46 +83,49 @@
     <Content Include="Fonts\Druk Wide Cyr.ttf">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\AddProfile_Icon.png">
+    <Content Include="Images\Icons\AddProfile_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Bad_Icon.png">
+    <Content Include="Images\Icons\Bad_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\BegginerAutumn.png">
+    <Content Include="Images\Custom\BegginerAutumn.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Button_Account.png">
+    <Content Include="Images\Buttons\Button_Account.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Button_Close.png">
+    <Content Include="Images\Buttons\Button_Close.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Button_Scroll.png">
+    <Content Include="Images\Buttons\Button_Scroll.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Cloud.png">
+    <Content Include="Images\Decorations\Cloud.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Cloud_Block_3.png">
+    <Content Include="Images\Settings\Cloud_Block_3.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Cloud_With_Socials.png">
+    <Content Include="Images\Decorations\Cloud_With_Socials.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Constellation.png">
+    <Content Include="Images\Decorations\Constellation.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Custom_Icon.png">
+    <Content Include="Images\Icons\Custom_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Custom_Menu_Icon.png">
+    <Content Include="Images\Icons\Custom_Menu_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Decoration_Block_2.png">
+    <Content Include="Images\Settings\Decoration_Block_2.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Export_Icon.png">
+    <Content Include="Images\Icons\Edit_Icon.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Icons\Export_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Games\Counter-Strike (1).png">
@@ -163,88 +167,88 @@
     <Content Include="Images\Games\VALORANT_GAME.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Girlyanda.png">
+    <Content Include="Images\Settings\Girlyanda.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\HyrlyandInSwitch.png">
+    <Content Include="Images\Settings\HyrlyandInSwitch.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Info_Icon.png">
+    <Content Include="Images\Icons\Info_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\LastWinter.png">
+    <Content Include="Images\Custom\LastWinter.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\logo.png">
+    <Content Include="Images\Decorations\logo.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Main_Menu_Icon.png">
+    <Content Include="Images\Icons\Main_Menu_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Moon.png">
+    <Content Include="Images\Decorations\Moon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Moonlight Logo (1).png">
+    <Content Include="Images\Decorations\Moonlight Logo %281%29.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Moonlight-Logo-_1_.ico">
+    <Content Include="Images\Decorations\Moonlight-Logo-_1_.ico">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Moonlight_Logo_TaskPanel.png">
+    <Content Include="Images\Decorations\Moonlight_Logo_TaskPanel.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Network_Menu_Icon.png">
+    <Content Include="Images\Icons\Network_Menu_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\NewSpring.png">
+    <Content Include="Images\Custom\NewSpring.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\NightSummer.png">
+    <Content Include="Images\Custom\NightSummer.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\OK_Icon.png">
+    <Content Include="Images\Icons\OK_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Plugins_Menu_Icon.png">
+    <Content Include="Images\Icons\Plugins_Menu_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Problem_Icon.png">
+    <Content Include="Images\Icons\Problem_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Scroll_Menu.png">
+    <Content Include="Images\Icons\Scroll_Menu.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Scroll_Menu_Back.png">
+    <Content Include="Images\Icons\Scroll_Up_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Scroll_Up_Icon.png">
+    <Content Include="Images\Icons\Settings_Menu_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Settings_Menu_Icon.png">
+    <Content Include="Images\Icons\ShowTG_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Star.png">
+    <Content Include="Images\Decorations\Star.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Star_Another.png">
+    <Content Include="Images\Decorations\Star_Another.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Telegram_Icon.png">
+    <Content Include="Images\Icons\Telegram_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\TikTok_Icon.png">
+    <Content Include="Images\Icons\TikTok_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Translate_Icon.png">
+    <Content Include="Images\Icons\Translate_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Updates_Menu_Icon.png">
+    <Content Include="Images\Icons\Updates_Menu_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\User_Icon.png">
+    <Content Include="Images\Icons\User_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\YouTube_Icon.png">
+    <Content Include="Images\Icons\YouTube_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Optimize\Component\graphicscomponent.exe">

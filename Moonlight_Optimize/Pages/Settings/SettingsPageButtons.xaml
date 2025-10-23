@@ -36,7 +36,7 @@
                              BorderBrush="#540797"/>
                 </Button.ToolTip>
 
-                <Image Source="/Images/Export_Icon.png" 
+                <Image Source="/Images/Icons/Export_Icon.png" 
                        Width="40" Height="40"
                        RenderOptions.BitmapScalingMode="HighQuality"/>
             </Button>
@@ -64,7 +64,7 @@
                              BorderBrush="#540797"/>
                 </Button.ToolTip>
 
-                <Image Source="/Images/Translate_Icon.png" 
+                <Image Source="/Images/Icons/Translate_Icon.png" 
                        Width="40" Height="40"
                        RenderOptions.BitmapScalingMode="HighQuality"/>
             </Button>
@@ -94,7 +94,7 @@
                              BorderBrush="#540797"/>
                 </Button.ToolTip>
 
-                <Image Source="/Images/OK_Icon.png" 
+                <Image Source="/Images/Icons/OK_Icon.png" 
                        Width="40" Height="40"
                        RenderOptions.BitmapScalingMode="HighQuality"/>
             </Button>
@@ -122,7 +122,7 @@
                              BorderBrush="#540797"/>
                 </Button.ToolTip>
 
-                <Image Source="/Images/Bad_Icon.png" 
+                <Image Source="/Images/Icons/Bad_Icon.png" 
                        Width="40" Height="40"
                        RenderOptions.BitmapScalingMode="HighQuality"/>
             </Button>

@@ -1,5 +1,3 @@
 <Solution>
-  <Project Path="Moonlight_Optimize/Moonlight_Optimize.csproj">
-    <BuildType Project="Debug" />
-  </Project>
+  <Project Path="Moonlight_Optimize/Moonlight_Optimize.csproj" />
 </Solution>

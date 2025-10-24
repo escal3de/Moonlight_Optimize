@@ -28,8 +28,8 @@ namespace Moonlight_Optimize
             };
             Process.Start(psi);
 
-            //if (!Topmost) Topmost = !Topmost;
-            //else Topmost = true;
+            if (!Topmost) Topmost = !Topmost;
+            else Topmost = true;
         }
 
         private void NavigationButtonsOpacityAnimation(Button button, bool isActive)

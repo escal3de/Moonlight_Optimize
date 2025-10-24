@@ -10,6 +10,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Diagnostics;
 
 namespace Moonlight_Optimize.Pages.Account
 {
@@ -21,6 +22,17 @@ namespace Moonlight_Optimize.Pages.Account
         public AccountPage()
         {
             InitializeComponent();
+        }
+
+        private void ButtonLinkToTelegram_Click(object sender, RoutedEventArgs e)
+        {
+            ProcessStartInfo psi = new ProcessStartInfo()
+            {
+                FileName = @"https://t.me/escal3deit",
+                UseShellExecute = true
+            };
+
+            Process.Start(psi);
         }
     }
 }

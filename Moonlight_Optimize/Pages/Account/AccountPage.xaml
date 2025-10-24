@@ -35,6 +35,14 @@
                         </Image>
                     </Border>
 
+                    <Canvas Width="22" Height="22"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top">
+                        <Image Width="22" Height="22"
+                               Source="/Images/Decorations/Star_light.png"
+                               RenderOptions.BitmapScalingMode="HighQuality" Canvas.Left="5" Canvas.Top="-6"></Image>
+                    </Canvas>
+
                     <Grid Grid.Column="2">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="*"></RowDefinition>
@@ -76,14 +84,14 @@
                                                           ShadowDepth="0"
                                                           Opacity="0.5"/>
                                     </Border.Effect>
-                                    <Label FontFamily="Druk Cyr"
-                                           FontSize="6"
-                                           Foreground="#FFFFFF"
-                                           Content="Логин"
-                                           VerticalAlignment="Center"
-                                           HorizontalAlignment="Center"
-                                           Width="38"
-                                           Height="8"></Label>
+                                    <TextBlock FontFamily="Druk Cyr"
+                                               FontSize="8"
+                                               Foreground="#FFFFFF"
+                                               VerticalAlignment="Center"
+                                               HorizontalAlignment="Center"
+                                               TextAlignment="Center">
+                                        <Run Language="ru-ru" Text="ЛОГИН"/>
+                                    </TextBlock>
                                 </Border>
                             </Grid>
 
@@ -145,14 +153,14 @@
                                                           ShadowDepth="0"
                                                           Opacity="0.5"/>
                                     </Border.Effect>
-                                    <Label FontFamily="Druk Cyr"
-                                           FontSize="6"
-                                           Foreground="#FFFFFF"
-                                           Content="Логин"
-                                           VerticalAlignment="Center"
-                                           HorizontalAlignment="Center"
-                                           Width="38"
-                                           Height="8"></Label>
+                                    <TextBlock FontFamily="Druk Cyr"
+                                               FontSize="8"
+                                               Foreground="#FFFFFF"
+                                               VerticalAlignment="Center"
+                                               HorizontalAlignment="Center"
+                                               TextAlignment="Center">
+                                        <Run Language="ru-ru" Text="TELEGRAM"/>
+                                    </TextBlock>
                                 </Border>
                             </Grid>
 
@@ -183,8 +191,8 @@
 
                 <Grid Grid.Row="1" Margin="10"
                       Width="341" Height="147">
-                    <Border Background="#000000"
-                            Opacity="0.2"
+                    <Border Background="#450082"
+                            Opacity="1"
                             CornerRadius="10"
                             Width="332" Height="140"
                             VerticalAlignment="Bottom"
@@ -195,6 +203,167 @@
                                               ShadowDepth="0"
                                               Opacity="0.5"/>
                         </Border.Effect>
+
+                        <Grid Margin="10">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"></RowDefinition>
+                                <RowDefinition Height="*"></RowDefinition>
+                            </Grid.RowDefinitions>
+
+                            <Grid Grid.Row="0"
+                                  Width="225" Height="41"
+                                  HorizontalAlignment="Left">
+                                <Grid Width="177" Height="41"
+                                      HorizontalAlignment="Left">
+                                    <Border Background="#540797"
+                                        Width="170" Height="35"
+                                        CornerRadius="10"
+                                        VerticalAlignment="Bottom"
+                                        HorizontalAlignment="Right">
+                                        <Border.Effect>
+                                            <DropShadowEffect Color="#000000"
+                                                          BlurRadius="7"
+                                                          ShadowDepth="0"
+                                                          Opacity="0.5"/>
+                                        </Border.Effect>
+
+                                        <Label HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           FontFamily="Druk Cyr"
+                                           FontSize="10"
+                                           Foreground="#FFFFFF"
+                                           Content="НАВСЕГДА"></Label>
+                                    </Border>
+
+                                    <Border CornerRadius="5" 
+                                        Background="#540797"
+                                        Width="80"
+                                        Height="13"
+                                        VerticalAlignment="Top"
+                                        HorizontalAlignment="Left">
+                                        <Border.Effect>
+                                            <DropShadowEffect Color="#000000"
+                                                          BlurRadius="7"
+                                                          ShadowDepth="0"
+                                                          Opacity="0.5"/>
+                                        </Border.Effect>
+                                        <TextBlock FontFamily="Druk Cyr"
+                                               FontSize="8"
+                                               Foreground="#FFFFFF"
+                                               VerticalAlignment="Center"
+                                               HorizontalAlignment="Center"
+                                               TextAlignment="Center">
+                                        <Run Language="ru-ru" Text="ПОДПИСКА"/>
+                                        </TextBlock>
+                                    </Border>
+                                </Grid>
+
+                                <Border Width="1"
+                                        Height="24"
+                                        Background="#540797" Margin="183,11,41,6"></Border>
+
+                                <Button Width="35"
+                                        Height="35"
+                                        HorizontalAlignment="Left"
+                                        Background="#540797"
+                                        BorderBrush="Transparent"
+                                        BorderThickness="0"
+                                        Style="{StaticResource NoHoverButton}"
+                                        Cursor="Hand" Margin="190,6,0,0">
+                                    <Button.Effect>
+                                        <DropShadowEffect Color="#000000"
+                                                          BlurRadius="7"
+                                                          ShadowDepth="0"
+                                                          Opacity="0.5"/>
+                                    </Button.Effect>
+                                    <Button.Resources>
+                                        <Style TargetType="Border">
+                                            <Setter Property="CornerRadius" Value="10"></Setter>
+                                        </Style>
+                                    </Button.Resources>
+                                    <Image Source="/Images/Icons/Up_Subcribe_Icon.png"
+                                           Width="27" Height="27"
+                                           RenderOptions.BitmapScalingMode="HighQuality"></Image>
+                                </Button>
+                            </Grid>
+
+                            <Grid Grid.Row="1"
+                                  Width="225" Height="41"
+                                  HorizontalAlignment="Left">
+                                <Grid Width="177" Height="41"
+                                      HorizontalAlignment="Left">
+                                    <Border Background="#540797"
+                                            Width="170" Height="35"
+                                            CornerRadius="10"
+                                            VerticalAlignment="Bottom"
+                                            HorizontalAlignment="Right">
+                                        <Border.Effect>
+                                            <DropShadowEffect Color="#000000"
+                                                              BlurRadius="7"
+                                                              ShadowDepth="0"
+                                                              Opacity="0.5"/>
+                                        </Border.Effect>
+
+                                        <Label HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               FontFamily="Druk Cyr"
+                                               FontSize="10"
+                                               Foreground="#FFFFFF"
+                                               Content="ВЛАДЕЛЕЦ"></Label>
+                                    </Border>
+
+                                    <Border CornerRadius="5" 
+                                            Background="#540797"
+                                            Width="80"
+                                            Height="13"
+                                            VerticalAlignment="Top"
+                                            HorizontalAlignment="Left">
+                                        <Border.Effect>
+                                            <DropShadowEffect Color="#000000"
+                                                              BlurRadius="7"
+                                                              ShadowDepth="0"
+                                                              Opacity="0.5"/>
+                                        </Border.Effect>
+                                        <TextBlock FontFamily="Druk Cyr"
+                                                   FontSize="8"
+                                                   Foreground="#FFFFFF"
+                                                   VerticalAlignment="Center"
+                                                   HorizontalAlignment="Center"
+                                                   TextAlignment="Center">
+                                            <Run Language="ru-ru" Text="СТАТУС"/>
+                                        </TextBlock>
+                                    </Border>
+                                </Grid>
+
+                                <Border Width="1"
+                                        Height="24"
+                                        Background="#540797" Margin="183,11,41,6"></Border>
+
+                                <Button Width="35"
+                                        Height="35"
+                                        HorizontalAlignment="Left"
+                                        Background="#540797"
+                                        BorderBrush="Transparent"
+                                        BorderThickness="0"
+                                        Style="{StaticResource NoHoverButton}"
+                                        Cursor="Hand" Margin="190,6,0,0">
+                                    <Button.Effect>
+                                        <DropShadowEffect Color="#000000"
+                                                          BlurRadius="7"
+                                                          ShadowDepth="0"
+                                                          Opacity="0.5"/>
+                                    </Button.Effect>
+                                    <Button.Resources>
+                                        <Style TargetType="Border">
+                                            <Setter Property="CornerRadius" Value="10"></Setter>
+                                        </Style>
+                                    </Button.Resources>
+                                    <Image Source="/Images/Icons/Question_Icon.png"
+                                           Width="27" Height="27"
+                                           RenderOptions.BitmapScalingMode="HighQuality"></Image>
+                                </Button>
+                            </Grid>
+                        </Grid>
                     </Border>
 
                     <Border CornerRadius="5" 
@@ -209,12 +378,14 @@
                                               ShadowDepth="0"
                                               Opacity="0.5"/>
                         </Border.Effect>
-                        <Label FontFamily="Druk Cyr"
-                               FontSize="7"
-                               Foreground="#FFFFFF"
-                               Content="ДОПОЛНИТЕЛЬНО"
-                               VerticalAlignment="Center"
-                               HorizontalAlignment="Center"></Label>
+                        <TextBlock FontFamily="Druk Cyr"
+                                   FontSize="7"
+                                   Foreground="#FFFFFF"
+                                   VerticalAlignment="Center"
+                                   HorizontalAlignment="Center"
+                                   TextAlignment="Center">
+                            <Run Language="ru-ru" Text="ДОПОЛНИТЕЛЬНО"/>
+                        </TextBlock>
                     </Border>
                 </Grid>
             </Grid>
@@ -224,7 +395,90 @@
                 Width="154" Height="300"
                 CornerRadius="15"
                 HorizontalAlignment="Right">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"></RowDefinition>
+                    <RowDefinition Height="*"></RowDefinition>
+                    <RowDefinition Height="auto"></RowDefinition>
+                </Grid.RowDefinitions>
 
+                <Image Grid.Row="0"
+                       Source="/Images/Decorations/Telegram_Logo.png"
+                       Width="104" Height="104"
+                       RenderOptions.BitmapScalingMode="HighQuality"
+                       VerticalAlignment="Top"></Image>
+
+                <Grid Grid.Row="1" Width="123" Height="108"
+                      VerticalAlignment="Center">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="10"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0"
+                               FontFamily="Druk Cyr"
+                               FontSize="15"
+                               Foreground="#FFFFFF"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Center"
+                               TextAlignment="Center"
+                               Width="123"
+                               Height="39"
+                               TextWrapping="Wrap">
+                        <Run Language="ru-ru" Text="Мы есть в Telegram!"/>
+                    </TextBlock>
+
+                    <Border Grid.Row="1"
+                            Width="80" Height="1"
+                            Background="#FFFFFF"
+                            HorizontalAlignment="Center"></Border>
+
+                    <TextBlock Grid.Row="2"
+                               FontFamily="Druk Cyr"
+                               FontSize="8"
+                               Foreground="#FFFFFF"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Center"
+                               TextAlignment="Center"
+                               Width="123"
+                               Height="52"
+                               TextWrapping="Wrap">
+                        <Run Language="ru-ru" Text="Подпишись, чтобы не пропускать новости, обновления и эвенты!"/>
+                    </TextBlock>
+                </Grid>
+
+                <Button Grid.Row="2"
+                        Width="134" Height="39"
+                        Background="#3B016E"
+                        VerticalAlignment="Bottom"
+                        BorderBrush="Transparent"
+                        BorderThickness="0"
+                        Style="{StaticResource NoHoverButton}"
+                        Cursor="Hand"
+                        x:Name="ButtonLinkToTelegram"
+                        Click="ButtonLinkToTelegram_Click">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="10"></Setter>
+                        </Style>
+                    </Button.Resources>
+
+                    <Grid Width="111" Height="20"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center">
+                        <TextBlock Text="ПЕРЕЙТИ"
+                                   FontFamily="Druk Cyr"
+                                   FontSize="12"
+                                   Foreground="#FFFFFF"
+                                   VerticalAlignment="Center"
+                                   HorizontalAlignment="Left"></TextBlock>
+                        <Image Source="/Images/Icons/Link_Icon.png"
+                               Width="20" Height="20"
+                               RenderOptions.BitmapScalingMode="HighQuality"
+                               HorizontalAlignment="Right"></Image>
+                    </Grid>
+                </Button>
+            </Grid>
         </Border>
     </Grid>
 </Page>

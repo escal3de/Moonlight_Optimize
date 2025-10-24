@@ -24,6 +24,8 @@
     <None Remove="Images\Constellation.png" />
     <None Remove="Images\Custom_Icon.png" />
     <None Remove="Images\Custom_Menu_Icon.png" />
+    <None Remove="Images\Decorations\Star_light.png" />
+    <None Remove="Images\Decorations\Telegram_Logo.png" />
     <None Remove="Images\Decoration_Block_2.png" />
     <None Remove="Images\Edit_Icon.png" />
     <None Remove="Images\Export_Icon.png" />
@@ -43,6 +45,9 @@
     <None Remove="Images\Games\VALORANT_GAME.png" />
     <None Remove="Images\Girlyanda.png" />
     <None Remove="Images\HyrlyandInSwitch.png" />
+    <None Remove="Images\Icons\Link_Icon.png" />
+    <None Remove="Images\Icons\Question_Icon.png" />
+    <None Remove="Images\Icons\Up_Subcribe_Icon.png" />
     <None Remove="Images\Info_Icon.png" />
     <None Remove="Images\LastWinter.png" />
     <None Remove="Images\logo.png" />
@@ -83,6 +88,12 @@
     <Content Include="Fonts\Druk Wide Cyr.ttf">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Images\Decorations\Star_light.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Decorations\Telegram_Logo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Images\Icons\AddProfile_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
@@ -102,6 +113,15 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Decorations\Cloud.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Icons\Link_Icon.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Icons\Question_Icon.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Icons\Up_Subcribe_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Settings\Cloud_Block_3.png">

@@ -238,7 +238,7 @@
                                                                    FontFamily="Druk Cyr"
                                                                    FontSize="12"/>
 
-                                                        <Image Source="/Images/Scroll_Up_Icon.png"
+                                                        <Image Source="/Images/Icons/Scroll_Up_Icon.png"
                                                                Width="20"
                                                                Height="20"
                                                                RenderOptions.BitmapScalingMode="HighQuality"
@@ -338,7 +338,7 @@
                                                                    FontFamily="Druk Cyr"
                                                                    FontSize="12"/>
 
-                                                        <Image Source="/Images/Scroll_Up_Icon.png"
+                                                        <Image Source="/Images/Icons/Scroll_Up_Icon.png"
                                                                Width="20"
                                                                Height="20"
                                                                RenderOptions.BitmapScalingMode="HighQuality"
@@ -661,7 +661,7 @@
                                                                    FontFamily="Druk Cyr"
                                                                    FontSize="12"/>
 
-                                                        <Image Source="/Images/Scroll_Up_Icon.png"
+                                                        <Image Source="/Images/Icons/Scroll_Up_Icon.png"
                                                                Width="20"
                                                                Height="20"
                                                                RenderOptions.BitmapScalingMode="HighQuality"

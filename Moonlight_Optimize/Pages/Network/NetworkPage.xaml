@@ -1,0 +1,14 @@
+﻿<Page x:Class="Moonlight_Optimize.Pages.Network.NetworkPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Moonlight Optimize | Нетворк" 
+      Width="535" Height="310">
+
+    <Border Background="#540797"
+            CornerRadius="15">
+        <Image Source="/Images/Icons/Question_Icon.png"
+               Width="100"
+               Height="100"
+               RenderOptions.BitmapScalingMode="HighQuality"></Image>
+    </Border>
+</Page>

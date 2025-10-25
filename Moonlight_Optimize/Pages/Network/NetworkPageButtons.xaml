@@ -1,0 +1,65 @@
+﻿<Page x:Class="Moonlight_Optimize.Pages.Network.NetworkPageButtons"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Moonlight_Optimize.Pages.Network"
+      mc:Ignorable="d" 
+      d:DesignHeight="50" d:DesignWidth="260">
+
+    <!--Тут вместо заглушек будут кнопки, как в мейне
+    то есть "добавить профиль" и "подключить" (или же как в мейне - оптимизировать)
+    пока что это временное решение-->
+    <Grid>
+        <Button x:Name="AddProfileButton" 
+                Width="50" Height="50"
+                Background="#540797"
+                BorderThickness="0"
+                Click="AddProfileButton_Click"
+                HorizontalAlignment="Left"
+                Cursor="Hand"
+                Style="{StaticResource NoHoverButton}">
+
+            <Button.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="15"></Setter>
+                </Style>
+            </Button.Resources>
+
+            <Button.ToolTip>
+                <ToolTip Content="Добавить профиль с настройками" 
+                         Placement="Right"
+                         Background="#3B016E"
+                         Foreground="White"
+                         BorderBrush="#540797"/>
+            </Button.ToolTip>
+
+            <Image Source="/Images/Icons/Question_Icon.png" 
+                   Width="40" Height="40"
+                   RenderOptions.BitmapScalingMode="HighQuality"/>
+        </Button>
+
+        <Button Background="#540797"
+                Width="197"
+                Height="50"
+                FontFamily="Druk Cyr"
+                Foreground="White"
+                HorizontalAlignment="Right"
+                Cursor="Hand"
+                BorderBrush="Transparent"
+                x:Name="ConnectButton"
+                Style="{StaticResource NoHoverButton}" 
+                Click="ConnectButton_Click">
+
+            <Button.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="15"></Setter>
+                </Style>
+            </Button.Resources>
+
+            <Image Source="/Images/Icons/Question_Icon.png" 
+                   Width="30" Height="30"
+                   RenderOptions.BitmapScalingMode="HighQuality"/>
+        </Button>
+    </Grid>
+</Page>

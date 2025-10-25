@@ -281,7 +281,8 @@
             
             <!--Основной контент (страницы)-->
             <Canvas Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
-                    Width="535" Height="310" Margin="129,20,15,20">
+                    Width="535" Height="310" Margin="129,20,15,20"
+                    x:Name="CanvasMainFrame">
                 <Frame x:Name="MainFrame"
                        NavigationUIVisibility="Hidden"
                        Source="Pages/Main/MainPage.xaml"
@@ -289,7 +290,8 @@
             </Canvas>
             
             <Canvas Grid.Row="2" Grid.Column="1"
-                    Width="260" Height="50" Margin="401,7,18,13" Grid.ColumnSpan="2">
+                    Width="260" Height="50" Margin="401,7,18,13" Grid.ColumnSpan="2"
+                    x:Name="CanvasMainFrameButtons">
                 <Frame x:Name="MainFrameButtons"
                        NavigationUIVisibility="Hidden"
                        Source="Pages/Main/MainPageButtons.xaml"

@@ -1,6 +1,7 @@
 ﻿using Moonlight_Optimize.Pages;
 using Moonlight_Optimize.Pages.Account;
 using Moonlight_Optimize.Pages.Custom;
+using Moonlight_Optimize.Pages.Network;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
@@ -30,6 +31,57 @@ namespace Moonlight_Optimize
 
             if (!Topmost) Topmost = !Topmost;
             else Topmost = true;
+        }
+
+        private void AnimationBetweenSwipe(string button)
+        {
+            ChangeNavigationButtonsOpacity(button);
+            FrameAnimation(CanvasMainFrame);
+            FrameAnimationForButtons(CanvasMainFrameButtons);
+        }
+
+        private void FrameAnimation(Canvas canvas)
+        {
+            ThicknessAnimation thicknessAnimation = new ThicknessAnimation
+            {
+                From = new Thickness(129, 40, 15, 0),
+                To = new Thickness(129, 20, 15, 20),
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
+            };
+
+            DoubleAnimation doubleAnimation = new DoubleAnimation
+            {
+                From = 0.1,
+                To = 1,
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
+            };
+
+            canvas.BeginAnimation(MarginProperty, thicknessAnimation);
+            canvas.BeginAnimation(OpacityProperty, doubleAnimation);
+        }
+
+        private void FrameAnimationForButtons(Canvas canvas)
+        {
+            ThicknessAnimation thicknessAnimation = new ThicknessAnimation
+            {
+                From = new Thickness(401, -7, 18, 3),
+                To = new Thickness(401, 7, 18, 13),
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
+            };
+
+            DoubleAnimation doubleAnimation = new DoubleAnimation
+            {
+                From = 0.1,
+                To = 1,
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
+            };
+
+            canvas.BeginAnimation(MarginProperty, thicknessAnimation);
+            canvas.BeginAnimation(OpacityProperty, doubleAnimation);
         }
 
         private void NavigationButtonsOpacityAnimation(Button button, bool isActive)
@@ -97,7 +149,7 @@ namespace Moonlight_Optimize
                     NavigationButtonsOpacityAnimation(Button_Network_Menu_Swipe, false);
                     NavigationButtonsOpacityAnimation(Button_Plugins_Menu_Swipe, false);
                     AccountLabelOpacityAnimation(LabelAccount, false);
-                    break; 
+                    break;
                 case "Settings":
                     NavigationButtonsOpacityAnimation(Button_Main_Menu_Swipe, false);
                     NavigationButtonsOpacityAnimation(Button_Settings_Menu_Swipe, true);
@@ -145,38 +197,43 @@ namespace Moonlight_Optimize
         {
             MainFrame.Navigate(new MainPage());
             MainFrameButtons.Source = new Uri("Pages/Main/MainPageButtons.xaml", UriKind.Relative);
-            ChangeNavigationButtonsOpacity("Main");
+            AnimationBetweenSwipe("Main");
         }
 
-        private void Button_Settings_Menu_Swipe_Click(object sender, RoutedEventArgs e) 
+        private void Button_Settings_Menu_Swipe_Click(object sender, RoutedEventArgs e)
         {
             MainFrame.Navigate(new SettingsPage());
             MainFrameButtons.Source = new Uri("Pages/Settings/SettingsPageButtons.xaml", UriKind.Relative);
-            ChangeNavigationButtonsOpacity("Settings");
+            AnimationBetweenSwipe("Settings");
         }
 
         private void Button_Custom_Menu_Swipe_Click(object sender, RoutedEventArgs e)
         {
             MainFrame.Navigate(new CustomPage());
             MainFrameButtons.Source = new Uri("Pages/Custom/CustomPageButtons.xaml", UriKind.Relative);
-            ChangeNavigationButtonsOpacity("Custom");
+            AnimationBetweenSwipe("Custom");
         }
 
         private void Button_Network_Menu_Swipe_Click(object sender, RoutedEventArgs e)
         {
-            ChangeNavigationButtonsOpacity("Network");
+            MainFrame.Navigate(new NetworkPage());
+            MainFrameButtons.Source = new Uri("Pages/Network/NetworkPageButtons.xaml", UriKind.Relative);
+            AnimationBetweenSwipe("Network");
         }
 
         private void Button_Plugins_Menu_Swipe_Click(object sender, RoutedEventArgs e)
         {
-            ChangeNavigationButtonsOpacity("Updates");
+            // временное решение, скоро сделаю плагины
+            MainFrame.Navigate(new NetworkPage());
+            MainFrameButtons.Source = new Uri("Pages/Network/NetworkPageButtons.xaml", UriKind.Relative);
+            AnimationBetweenSwipe("Updates");
         }
 
         private void AccountButton_Click(object sender, RoutedEventArgs e)
         {
             MainFrame.Navigate(new AccountPage());
             MainFrameButtons.Source = new Uri("Pages/Account/AccountPageButtons.xaml", UriKind.Relative);
-            ChangeNavigationButtonsOpacity("Account");
+            AnimationBetweenSwipe("Account");
         }
 
 

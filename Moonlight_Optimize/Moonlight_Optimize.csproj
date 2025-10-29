@@ -45,6 +45,7 @@
     <None Remove="Images\Games\VALORANT_GAME.png" />
     <None Remove="Images\Girlyanda.png" />
     <None Remove="Images\HyrlyandInSwitch.png" />
+    <None Remove="Images\Icons\Buy_Icon.png" />
     <None Remove="Images\Icons\Link_Icon.png" />
     <None Remove="Images\Icons\Question_Icon.png" />
     <None Remove="Images\Icons\Up_Subcribe_Icon.png" />
@@ -113,6 +114,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Decorations\Cloud.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Icons\Buy_Icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Icons\Link_Icon.png">

@@ -2,6 +2,7 @@
 using Moonlight_Optimize.Pages.Account;
 using Moonlight_Optimize.Pages.Custom;
 using Moonlight_Optimize.Pages.Network;
+using Moonlight_Optimize.Pages.Plugins;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
@@ -223,9 +224,8 @@ namespace Moonlight_Optimize
 
         private void Button_Plugins_Menu_Swipe_Click(object sender, RoutedEventArgs e)
         {
-            // временное решение, скоро сделаю плагины
-            MainFrame.Navigate(new NetworkPage());
-            MainFrameButtons.Source = new Uri("Pages/Network/NetworkPageButtons.xaml", UriKind.Relative);
+            MainFrame.Navigate(new PluginsPage());
+            MainFrameButtons.Source = new Uri("Pages/Plugins/PluginsPageButtons.xaml", UriKind.Relative);
             AnimationBetweenSwipe("Updates");
         }
 

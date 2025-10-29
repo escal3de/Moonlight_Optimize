@@ -10,11 +10,11 @@
         WindowStartupLocation="CenterScreen">
 
     <Border x:Name="Border_Main" 
-        CornerRadius="15" 
-        ClipToBounds="True" 
-        BorderThickness="3" 
-        BorderBrush="#540797"
-        MouseLeftButtonDown="Border_MouseLeftButtonDown">
+            CornerRadius="15" 
+            ClipToBounds="True" 
+            BorderThickness="3" 
+            BorderBrush="#540797"
+            MouseLeftButtonDown="Border_MouseLeftButtonDown">
         <Border.Background>
             <LinearGradientBrush EndPoint="1,1" StartPoint="0.2,0">
                 <GradientStop Color="#3B016E" Offset="0"/>
@@ -34,13 +34,13 @@
             </Grid.ColumnDefinitions>
 
             <Image Source="/Images/Decorations/logo.png" Height="50" HorizontalAlignment="Left" Margin="10"
-                Grid.Column="0" Grid.Row="0"></Image>
+                   Grid.Column="0" Grid.Row="0"></Image>
             <Image Source="/Images/Decorations/Cloud.png" Height="74" HorizontalAlignment="center"
-                Grid.Column="1" Grid.Row="0"></Image>
+                   Grid.Column="1" Grid.Row="0"></Image>
             <Image Source="/Images/Decorations/Star.png" Height="12" HorizontalAlignment="Right" VerticalAlignment="Bottom"
-                Grid.Column="1" Grid.Row="0" Margin="0,0,5,9"></Image>
+                   Grid.Column="1" Grid.Row="0" Margin="0,0,5,9"></Image>
             <Image Source="/Images/Decorations/Moon.png" Height="42" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0,0,10,0"
-                Grid.Column="2" Grid.Row="0"></Image>
+                   Grid.Column="2" Grid.Row="0"></Image>
 
             <StackPanel Grid.Column="2" Margin="10" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
                 <Button x:Name="ScrollButton"

@@ -17,6 +17,7 @@ namespace Moonlight_Optimize
         public MainWindow()
         {
             InitializeComponent();
+            AnimationMainWindowOpacity(true);
             MainFrame.Navigate(new MainPage());
             Opacity = AppState.WindowOpacity; // сделать регулировку в настройках для прозрачности
         }
@@ -251,8 +252,10 @@ namespace Moonlight_Optimize
         {
             WindowState = WindowState.Minimized;
         }
-        private void CloseButton_Click(object sender, RoutedEventArgs e)
+        private async void CloseButton_Click(object sender, RoutedEventArgs e)
         {
+            AnimationMainWindowOpacity(false);
+            await Task.Delay(500);
             Close();
         }
         private void Border_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
@@ -277,8 +280,16 @@ namespace Moonlight_Optimize
 
         private void OpeningAnimation()
         {
-            Constellation.Visibility = Visibility.Hidden;
             isFlipped = !isFlipped;
+
+            DoubleAnimation constellationAnimation = new DoubleAnimation
+            {
+                From = 1,
+                To = 0,
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            };
+
             DoubleAnimation leftSideAnimtaion = new DoubleAnimation
             {
                 From = 50,
@@ -310,6 +321,8 @@ namespace Moonlight_Optimize
                 EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
             };
 
+            Constellation.BeginAnimation(OpacityProperty, constellationAnimation);
+            Constellation.Visibility = Visibility.Hidden;
             LeftSide.BeginAnimation(WidthProperty, leftSideAnimtaion);
             Button_Menu_Flip.BeginAnimation(WidthProperty, buttonMenu);
             ScrollMenuButtonImage.BeginAnimation(MarginProperty, imageAnimation);
@@ -331,8 +344,16 @@ namespace Moonlight_Optimize
 
         private void FoldingAnimation()
         {
-            Constellation.Visibility = Visibility.Visible;
             isFlipped = !isFlipped;
+
+            DoubleAnimation constellationAnimation = new DoubleAnimation
+            {
+                From = 0,
+                To = 1,
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            };
+
             DoubleAnimation leftSideAnimtaion = new DoubleAnimation
             {
                 From = 219,
@@ -364,6 +385,8 @@ namespace Moonlight_Optimize
                 EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
             };
 
+            Constellation.BeginAnimation(OpacityProperty, constellationAnimation);
+            Constellation.Visibility = Visibility.Visible;
             LeftSide.BeginAnimation(WidthProperty, leftSideAnimtaion);
             Button_Menu_Flip.BeginAnimation(WidthProperty, buttonMenu);
             ScrollMenuButtonImage.BeginAnimation(MarginProperty, imageAnimation);
@@ -412,13 +435,43 @@ namespace Moonlight_Optimize
             DoubleAnimation doubleAnimation = new DoubleAnimation
             {
                 To = 50,
-                Duration = TimeSpan.FromSeconds(0.3),
+                Duration = TimeSpan.FromSeconds(0.5),
                 EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
             };
 
             BorderForAccount.BeginAnimation(WidthProperty, doubleAnimation);
         }
 
+
+
+        public void AnimationMainWindowOpacity(bool isOpen)
+        {
+            if (isOpen)
+            {
+                DoubleAnimation doubleAnimation = new DoubleAnimation
+                {
+                    From = 0,
+                    To = AppState.WindowOpacity,
+                    Duration = TimeSpan.FromSeconds(0.9),
+                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+                };
+
+                Border_Main.BeginAnimation(OpacityProperty, doubleAnimation);
+            }
+
+            else
+            {
+                DoubleAnimation doubleAnimation = new DoubleAnimation
+                {
+                    From = AppState.WindowOpacity,
+                    To = 0,
+                    Duration = TimeSpan.FromSeconds(0.5),
+                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+                };
+
+                Border_Main.BeginAnimation(OpacityProperty, doubleAnimation);
+            }
+        }
 
 
 

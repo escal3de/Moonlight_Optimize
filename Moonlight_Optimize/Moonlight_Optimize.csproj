@@ -60,6 +60,10 @@
     <None Remove="Images\NewSpring.png" />
     <None Remove="Images\NightSummer.png" />
     <None Remove="Images\OK_Icon.png" />
+    <None Remove="Images\Plugins\Crosshair.png" />
+    <None Remove="Images\Plugins\FPS.png" />
+    <None Remove="Images\Plugins\Perfomance.png" />
+    <None Remove="Images\Plugins\Time_In_Game.png" />
     <None Remove="Images\Plugins_Menu_Icon.png" />
     <None Remove="Images\Problem_Icon.png" />
     <None Remove="Images\Scroll_Menu.png" />
@@ -126,6 +130,18 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Icons\Up_Subcribe_Icon.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Plugins\Crosshair.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Plugins\FPS.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Plugins\Perfomance.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Plugins\Time_In_Game.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Settings\Cloud_Block_3.png">

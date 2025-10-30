@@ -29,7 +29,7 @@ namespace Moonlight_Optimize.Pages
         {
             InitializeComponent();
             LoadSettings();
-            ApplySwitchStates();
+            ApplyStates();
 
             DropdownListVideoCard.ItemsSource = new List<string>
             {
@@ -79,7 +79,7 @@ namespace Moonlight_Optimize.Pages
             }
         }
 
-        private void ApplySwitchStates()
+        private void ApplyStates()
         {
             SetSwitchState(SwitchSmartModeBorder, LabelSmartMode, AppState.SettingsSmartMode);
             SetSwitchState(SwitchFPSModeBorder, LabelFPSMode, AppState.SettingsFPSMode);
@@ -87,6 +87,36 @@ namespace Moonlight_Optimize.Pages
             SetSwitchState(SwitchShadowBorder, LabelShadow, AppState.SettingsShadow);
             SetSwitchState(SwitchGrassBorder, LabelGrass, AppState.SettingsGrass);
             SetSwitchState(SwitchParticlesBorder, LabelParticles, AppState.SettingsPartickles);
+
+            
+            switch (AppState.OptimizeLevel)
+            {
+                case OptimizeLevel.High:
+                    DropdownButtonOptimizationLvl.Content = "ВЫСОКИЙ";
+                    break;
+                case OptimizeLevel.Medium:
+                    DropdownButtonOptimizationLvl.Content = "СРЕДНИЙ";
+                    break;
+                case OptimizeLevel.Low:
+                    DropdownButtonOptimizationLvl.Content = "НИЗКИЙ";
+                    break;
+            }
+
+            switch (AppState.ResetVariable)
+            {
+                case Settings.SettingsResetVariable.Config:
+                    DropdownButtonReset.Content = "КОНФИГ";
+                    break;
+                case Settings.SettingsResetVariable.Options:
+                    DropdownButtonReset.Content = "ПАРАМЕТР..";
+                    break;
+                case Settings.SettingsResetVariable.Custom:
+                    DropdownButtonReset.Content = "КАСТОМ";
+                    break;
+                case Settings.SettingsResetVariable.All:
+                    DropdownButtonReset.Content = "ВСЕ";
+                    break;
+            }
         }
 
         private void SetSwitchState(Border border, Label label, bool isOn)
@@ -199,12 +229,13 @@ namespace Moonlight_Optimize.Pages
                 switch (DropdownListVideoCard.SelectedItem)
                 {
                     case "NVIDIA":
-                        DropdownButtonOptimizationLvl.Content = "NVIDIA";
+                        AppState.SettingsVideoCard = "NVIDIA";
                         break;
                 }
-
-                DropdownPopupVideoCard.IsOpen = false;
+                DropdownButtonOptimizationLvl.Content = AppState.SettingsVideoCard;
             }
+
+            DropdownPopupVideoCard.IsOpen = false;
         }
 
         private void DropdownButtonOptimizationLvl_Click(object sender, RoutedEventArgs e)
@@ -217,12 +248,15 @@ namespace Moonlight_Optimize.Pages
                 switch (DropdownListOptimizationLvl.SelectedItem)
                 {
                     case "ВЫСОКИЙ":
+                        AppState.OptimizeLevel = OptimizeLevel.High;
                         DropdownButtonOptimizationLvl.Content = "ВЫСОКИЙ";
                         break;
                     case "СРЕДНИЙ":
+                        AppState.OptimizeLevel = OptimizeLevel.Medium;
                         DropdownButtonOptimizationLvl.Content = "СРЕДНИЙ";
                         break;
                     case "НИЗКИЙ":
+                        AppState.OptimizeLevel = OptimizeLevel.Low;
                         DropdownButtonOptimizationLvl.Content = "НИЗКИЙ";
                         break;
                 }
@@ -261,15 +295,19 @@ namespace Moonlight_Optimize.Pages
                 switch (DropdownListReset.SelectedItem)
                 {
                     case "КОНФИГ":
+                        AppState.ResetVariable = Settings.SettingsResetVariable.Config;
                         DropdownButtonReset.Content = "КОНФИГ";
                         break;
                     case "ПАРАМЕТР..":
+                        AppState.ResetVariable = Settings.SettingsResetVariable.Options;
                         DropdownButtonReset.Content = "ПАРАМЕТР..";
                         break;
                     case "КАСТОМ":
+                        AppState.ResetVariable = Settings.SettingsResetVariable.Custom;
                         DropdownButtonReset.Content = "КАСТОМ";
                         break;
                     case "ВСЕ":
+                        AppState.ResetVariable = Settings.SettingsResetVariable.All;
                         DropdownButtonReset.Content = "ВСЕ";
                         break;
                 }

@@ -3,10 +3,13 @@
   "OptimizeVariable": 0,
   "WindowOpacity": 1,
   "GameID": 0,
-  "SettingsSmartMode": false,
+  "SettingsSmartMode": true,
   "SettingsFPSMode": true,
-  "SettingsBestGraphMode": false,
-  "SettingsShadow": false,
-  "SettingsGrass": false,
-  "SettingsPartickles": false
+  "SettingsBestGraphMode": true,
+  "SettingsShadow": true,
+  "SettingsGrass": true,
+  "SettingsPartickles": true,
+  "SettingsVideoCard": "NVIDIA",
+  "OptimizeLevel": 0,
+  "ResetVariable": 1
 }

@@ -81,13 +81,25 @@ namespace Moonlight_Optimize.Pages.Plugins
             }
         }
 
+        Button? activeButton = null;
         private void ButtonPluginCrossair_Click(object sender, RoutedEventArgs e)
         {
             ChangeInformationInBorderAdd(
                 @"/Images/Plugins/Crosshair.png", 
                 "Прицел", 
                 "Данный плагин позволяет вам сделать кастомный прицел, который не повлияет на производительность.\nПоверх окон.");
-            ActivateBorderAdd();
+
+            if (Application.Current.MainWindow is MainWindow mainWindow && mainWindow.Border_Add.Visibility == Visibility.Visible)
+            {
+                if (activeButton == ButtonPluginCrossair)
+                {
+                    ActivateBorderAdd();
+                }
+            }
+
+            else ActivateBorderAdd(); 
+
+            activeButton = ButtonPluginCrossair;
         }
 
         private void ButtonPluginTimeInGame_Click(object sender, RoutedEventArgs e)
@@ -96,7 +108,18 @@ namespace Moonlight_Optimize.Pages.Plugins
                 @"/Images/Plugins/Time_In_Game.png", 
                 "Время",
                 "Показывает количество времени, проведенной в игре.\nПоверх окон.");
-            ActivateBorderAdd();
+
+            if (Application.Current.MainWindow is MainWindow mainWindow && mainWindow.Border_Add.Visibility == Visibility.Visible)
+            {
+                if (activeButton == ButtonPluginTimeInGame)
+                {
+                    ActivateBorderAdd();
+                }
+            }
+
+            else ActivateBorderAdd();
+
+            activeButton = ButtonPluginTimeInGame;
         }
 
         private void ButtonPluginFPS_Click(object sender, RoutedEventArgs e)
@@ -105,7 +128,18 @@ namespace Moonlight_Optimize.Pages.Plugins
                 @"/Images/Plugins/FPS.png",
                 "FPS",
                 "Плагин, который показывает количество кадров в секунду (FPS).\nПоверх окон.");
-            ActivateBorderAdd();
+
+            if (Application.Current.MainWindow is MainWindow mainWindow && mainWindow.Border_Add.Visibility == Visibility.Visible)
+            {
+                if (activeButton == ButtonPluginFPS)
+                {
+                    ActivateBorderAdd();
+                }
+            }
+
+            else ActivateBorderAdd();
+
+            activeButton = ButtonPluginFPS;
         }
 
         private void ButtonPluginPerfomance_Click(object sender, RoutedEventArgs e)
@@ -114,7 +148,18 @@ namespace Moonlight_Optimize.Pages.Plugins
                 @"/Images/Plugins/Perfomance.png",
                 "Показатели",
                 "Плагин, показывающий нагрузку и показатели системы (CPU, GPU).\nПоверх окон.");
-            ActivateBorderAdd();
+
+            if (Application.Current.MainWindow is MainWindow mainWindow && mainWindow.Border_Add.Visibility == Visibility.Visible)
+            {
+                if (activeButton == ButtonPluginPerfomance)
+                {
+                    ActivateBorderAdd();
+                }
+            }
+
+            else ActivateBorderAdd();
+
+            activeButton = ButtonPluginPerfomance;
         }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using Moonlight_Optimize.Games;
+using Moonlight_Optimize.Pages.Settings;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -19,6 +20,9 @@ namespace Moonlight_Optimize
         public bool SettingsShadow { get; set; } = true;
         public bool SettingsGrass { get; set; } = true;
         public bool SettingsPartickles { get; set; } = true;
+        public string SettingsVideoCard { get; set; } = "NVIDIA";
+        public OptimizeLevel OptimizeLevel { get; set; } = OptimizeLevel.Low;
+        public SettingsResetVariable ResetVariable { get; set; } = SettingsResetVariable.Config;
     }
 
     public static class AppState
@@ -33,6 +37,9 @@ namespace Moonlight_Optimize
         public static bool SettingsShadow { get; set; } = true;
         public static bool SettingsGrass { get; set; } = true;
         public static bool SettingsPartickles { get; set; } = true;
+        public static string SettingsVideoCard { get; set; } = "NVIDIA";
+        public static OptimizeLevel OptimizeLevel { get; set; } = OptimizeLevel.Low;
+        public static SettingsResetVariable ResetVariable { get; set; } = SettingsResetVariable.Config;
 
         public static AppSettings ToSerializable()
         {
@@ -47,7 +54,10 @@ namespace Moonlight_Optimize
                 SettingsBestGraphMode = SettingsBestGraphMode,
                 SettingsShadow = SettingsShadow,
                 SettingsGrass = SettingsGrass,
-                SettingsPartickles = SettingsPartickles
+                SettingsPartickles = SettingsPartickles,
+                SettingsVideoCard = SettingsVideoCard,
+                OptimizeLevel = OptimizeLevel,
+                ResetVariable = ResetVariable
             };
         }
 
@@ -65,6 +75,9 @@ namespace Moonlight_Optimize
             SettingsShadow = settings.SettingsShadow;
             SettingsGrass = settings.SettingsGrass;
             SettingsPartickles = settings.SettingsPartickles;
+            SettingsVideoCard = settings.SettingsVideoCard;
+            OptimizeLevel = settings.OptimizeLevel;
+            ResetVariable = settings.ResetVariable;
         }
     }
 }

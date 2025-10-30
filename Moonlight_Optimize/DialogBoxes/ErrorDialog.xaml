@@ -8,7 +8,8 @@
         AllowsTransparency="True" Background="Transparent"
         Title="ErrorDialog" Height="160" Width="300">
 
-    <Border CornerRadius="15"
+    <Border x:Name="Border_Main"
+            CornerRadius="15"
             BorderBrush="#540797"
             BorderThickness="3"
             MouseLeftButtonDown="Border_MouseLeftButtonDown">

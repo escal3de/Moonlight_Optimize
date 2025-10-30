@@ -5,425 +5,512 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Moonlight_Optimize"
         mc:Ignorable="d"
-        Title="Moonlight Optimize" Height="500" Width="800" Icon="/Images/Decorations/Moonlight_Logo_TaskPanel.png"
+        Title="Moonlight Optimize" Height="500" Width="1050" Icon="/Images/Decorations/Moonlight_Logo_TaskPanel.png"
         WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True" Background="Transparent"
         WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Border x:Name="Border_Main" 
+                CornerRadius="15" 
+                ClipToBounds="True" 
+                BorderThickness="3" 
+                BorderBrush="#540797"
+                MouseLeftButtonDown="Border_MouseLeftButtonDown"
+                Width="800" Height="500"
+                HorizontalAlignment="Left">
+            <Border.Background>
+                <LinearGradientBrush EndPoint="1,1" StartPoint="0.2,0">
+                    <GradientStop Color="#3B016E" Offset="0"/>
+                    <GradientStop Color="#000000" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"></RowDefinition>
+                    <RowDefinition Height="*"></RowDefinition>
+                    <RowDefinition Height="auto"></RowDefinition>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="auto"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
 
-    <Border x:Name="Border_Main" 
-            CornerRadius="15" 
-            ClipToBounds="True" 
-            BorderThickness="3" 
-            BorderBrush="#540797"
-            MouseLeftButtonDown="Border_MouseLeftButtonDown">
-        <Border.Background>
-            <LinearGradientBrush EndPoint="1,1" StartPoint="0.2,0">
-                <GradientStop Color="#3B016E" Offset="0"/>
-                <GradientStop Color="#000000" Offset="1"/>
-            </LinearGradientBrush>
-        </Border.Background>
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="auto"></RowDefinition>
-                <RowDefinition Height="*"></RowDefinition>
-                <RowDefinition Height="auto"></RowDefinition>
-            </Grid.RowDefinitions>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"></ColumnDefinition>
-                <ColumnDefinition Width="auto"></ColumnDefinition>
-                <ColumnDefinition Width="*"></ColumnDefinition>
-            </Grid.ColumnDefinitions>
-
-            <Image Source="/Images/Decorations/logo.png" Height="50" HorizontalAlignment="Left" Margin="10"
+                <Image Source="/Images/Decorations/logo.png" Height="50" HorizontalAlignment="Left" Margin="10"
                    Grid.Column="0" Grid.Row="0"></Image>
-            <Image Source="/Images/Decorations/Cloud.png" Height="74" HorizontalAlignment="center"
+                <Image Source="/Images/Decorations/Cloud.png" Height="74" HorizontalAlignment="center"
                    Grid.Column="1" Grid.Row="0"></Image>
-            <Image Source="/Images/Decorations/Star.png" Height="12" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                <Image Source="/Images/Decorations/Star.png" Height="12" HorizontalAlignment="Right" VerticalAlignment="Bottom"
                    Grid.Column="1" Grid.Row="0" Margin="0,0,5,9"></Image>
-            <Image Source="/Images/Decorations/Moon.png" Height="42" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0,0,10,0"
+                <Image Source="/Images/Decorations/Moon.png" Height="42" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0,0,10,0"
                    Grid.Column="2" Grid.Row="0"></Image>
 
-            <StackPanel Grid.Column="2" Margin="10" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
-                <Button x:Name="ScrollButton"
-                        Width="23" Height="23"
+                <StackPanel Grid.Column="2" Margin="10" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                    <Button x:Name="ScrollButton"
+                            Width="23" Height="23"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Click="ScrollButton_Click"
+                            Margin="0,15,10,0"
+                            Cursor="Hand"
+                            Style="{StaticResource NoHoverButton}">
+
+                        <Image Source="/Images/Buttons/Button_Scroll.png"
+                               Width="23" Height="23"
+                               RenderOptions.BitmapScalingMode="HighQuality"></Image>
+                    </Button>
+
+                    <Button x:Name="CloseButton" 
+                            Width="25" Height="25"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Click="CloseButton_Click"
+                            Cursor="Hand"
+                            Style="{StaticResource NoHoverButton}">
+
+                        <Image Source="/Images/Buttons/Button_Close.png" 
+                               Width="25" Height="25"
+                               RenderOptions.BitmapScalingMode="HighQuality"/>
+                    </Button>
+                </StackPanel>
+
+
+
+                <!--Центр-->
+                <!--Левый сайд-->
+                <Canvas Background="#000000" Opacity="0.5" Height="305" Width="50"
+                        Grid.Row="1" Grid.Column="0" HorizontalAlignment="left" Margin="10"
+                        x:Name="LeftSide">
+                    <Canvas.Clip>
+                        <RectangleGeometry Rect="0,0,50,305" RadiusX="15" RadiusY="15"
+                                            x:Name="CanvasClip"/>
+                    </Canvas.Clip>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="auto"></RowDefinition>
+                            <RowDefinition Height="auto"></RowDefinition>
+                            <RowDefinition Height="auto"></RowDefinition>
+                            <RowDefinition Height="auto"></RowDefinition>
+                            <RowDefinition Height="auto"></RowDefinition>
+                            <RowDefinition Height="auto"></RowDefinition>
+                        </Grid.RowDefinitions>
+
+                        <Button Background="#540797"
+                                Height="50"
+                                Width="50"
+                                Grid.Row="0"
+                                Cursor="Hand"
+                                x:Name="Button_Menu_Flip"
+                                Click="Button_Menu_Flip_Button"
+                                HorizontalAlignment="Left"
+                                Style="{StaticResource NoHoverButton}">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="15"></Setter>
+                                </Style>
+                            </Button.Resources>
+
+                            <Image Source="/Images/Icons/Scroll_Menu.png"
+                                   Height="30" Width="30"
+                                   RenderOptions.BitmapScalingMode="HighQuality"
+                                   x:Name="ScrollMenuButtonImage"></Image>
+                        </Button>
+                        <Border Background="#540797" Grid.Row="0" Height="12" VerticalAlignment="Bottom"></Border>
+
+                        <Button Grid.Row="1"
+                                Height="50"
+                                Cursor="Hand"
+                                x:Name="Button_Main_Menu_Swipe"
+                                Click="Button_Main_Menu_Swipe_Click"
+                                HorizontalAlignment="Left"
+                                Style="{StaticResource NoHoverButton}"
+                                Opacity="1">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="15"></Setter>
+                                </Style>
+                            </Button.Resources>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="50"></ColumnDefinition>
+                                    <ColumnDefinition Width="169"></ColumnDefinition>
+                                </Grid.ColumnDefinitions>
+                                <Image Source="/Images/Icons/Main_Menu_Icon.png"
+                                       Height="40" Width="40"
+                                       RenderOptions.BitmapScalingMode="HighQuality">
+                                </Image>
+                                <Label Content="ОСНОВНОЕ"
+                                       FontSize="14"
+                                       FontFamily="Druk Cyr"
+                                       Foreground="#FFFFFF"
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Center"
+                                       Grid.Column="1"></Label>
+                            </Grid>
+                        </Button>
+
+                        <Button Grid.Row="2" 
+                                Height="50"
+                                Cursor="Hand"
+                                x:Name="Button_Settings_Menu_Swipe"
+                                Click="Button_Settings_Menu_Swipe_Click"
+                                HorizontalAlignment="Left"
+                                Style="{StaticResource NoHoverButton}"
+                                Opacity="0.5">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="15"></Setter>
+                                </Style>
+                            </Button.Resources>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="50"></ColumnDefinition>
+                                    <ColumnDefinition Width="169"></ColumnDefinition>
+                                </Grid.ColumnDefinitions>
+                                <Image Source="/Images/Icons/Settings_Menu_Icon.png"
+                                       Height="40" Width="40"
+                                       RenderOptions.BitmapScalingMode="HighQuality">
+                                </Image>
+                                <Label Content="ПАРАМЕТРЫ"
+                                       FontSize="14"
+                                       FontFamily="Druk Cyr"
+                                       Foreground="#FFFFFF"
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Center"
+                                       Grid.Column="1"></Label>
+                            </Grid>
+                        </Button>
+
+                        <Button Grid.Row="3" 
+                                Height="50"
+                                Cursor="Hand"
+                                x:Name="Button_Custom_Menu_Swipe"
+                                Click="Button_Custom_Menu_Swipe_Click"
+                                HorizontalAlignment="Left"
+                                Style="{StaticResource NoHoverButton}"
+                                Opacity="0.5">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="15"></Setter>
+                                </Style>
+                            </Button.Resources>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="50"></ColumnDefinition>
+                                    <ColumnDefinition Width="169"></ColumnDefinition>
+                                </Grid.ColumnDefinitions>
+                                <Image Source="/Images/Icons/Custom_Menu_Icon.png"
+                                       Height="40" Width="40"
+                                       RenderOptions.BitmapScalingMode="HighQuality">
+                                </Image>
+                                <Label Content="КАСТОМ"
+                                       FontSize="14"
+                                       FontFamily="Druk Cyr"
+                                       Foreground="#FFFFFF"
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Center"
+                                       Grid.Column="1"></Label>
+                            </Grid>
+                        </Button>
+
+                        <Button Grid.Row="4"
+                                Height="50"
+                                Cursor="Hand"
+                                x:Name="Button_Network_Menu_Swipe"
+                                Click="Button_Network_Menu_Swipe_Click"
+                                HorizontalAlignment="Left"
+                                Style="{StaticResource NoHoverButton}"
+                                Opacity="0.5">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="15"></Setter>
+                                </Style>
+                            </Button.Resources>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="50"></ColumnDefinition>
+                                    <ColumnDefinition Width="169"></ColumnDefinition>
+                                </Grid.ColumnDefinitions>
+                                <Image Source="/Images/Icons/Network_Menu_Icon.png"
+                                       Height="40" Width="40"
+                                       RenderOptions.BitmapScalingMode="HighQuality">
+                                </Image>
+                                <Label Content="СОЕДИНЕНИЕ"
+                                       FontSize="14"
+                                       FontFamily="Druk Cyr"
+                                       Foreground="#FFFFFF"
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Center"
+                                       Grid.Column="1"></Label>
+                            </Grid>
+                        </Button>
+
+                        <Button Grid.Row="5" 
+                                Height="50"
+                                Cursor="Hand"
+                                x:Name="Button_Plugins_Menu_Swipe"
+                                Click="Button_Plugins_Menu_Swipe_Click"
+                                HorizontalAlignment="Left"
+                                Style="{StaticResource NoHoverButton}"
+                                Opacity="0.5">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="15"></Setter>
+                                </Style>
+                            </Button.Resources>
+                            <Grid Grid.Row="5">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="50"></ColumnDefinition>
+                                    <ColumnDefinition Width="169"></ColumnDefinition>
+                                </Grid.ColumnDefinitions>
+
+                                <Image Source="/Images/Icons/Plugins_Menu_Icon.png"
+                                       Height="40" Width="40"
+                                       RenderOptions.BitmapScalingMode="HighQuality">
+                                </Image>
+                                <Label Content="ПЛАГИНЫ"
+                                       FontSize="14"
+                                       FontFamily="Druk Cyr"
+                                       Foreground="#FFFFFF"
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Center"
+                                       Grid.Column="1"></Label>
+                            </Grid>
+                        </Button>
+                    </Grid>
+                </Canvas>
+
+
+
+                <!--Основной контент (страницы)-->
+                <Canvas Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
+                        Width="535" Height="310" Margin="129,20,15,20"
+                        x:Name="CanvasMainFrame">
+                    <Frame x:Name="MainFrame"
+                           NavigationUIVisibility="Hidden"
+                           Source="Pages/Main/MainPage.xaml"
+                           Width="535" Height="310"/>
+                </Canvas>
+
+                <Canvas Grid.Row="2" Grid.Column="1"
+                        Width="260" Height="50" Margin="401,7,18,13" Grid.ColumnSpan="2"
+                        x:Name="CanvasMainFrameButtons">
+                    <Frame x:Name="MainFrameButtons"
+                           NavigationUIVisibility="Hidden"
+                           Source="Pages/Main/MainPageButtons.xaml"
+                           Width="260" Height="50"/>
+                </Canvas>
+
+                <Image Source="/Images/Decorations/Constellation.png" Height="260"
+                       Grid.Row="1"
+                       HorizontalAlignment="Left"
+                       Margin="66,46,0,44" Grid.ColumnSpan="2"
+                       x:Name="Constellation"/>
+
+
+
+                <!--По сути футтер-->
+                <Image Source="/Images/Decorations/Cloud_With_Socials.png" Height="85" HorizontalAlignment="Center"
+                    Grid.Column="1" Grid.Row="1" Margin="-70,341,0,-6" Grid.RowSpan="2"></Image>
+
+                <Grid Width="150" Height="40" Grid.Column="1" Grid.Row="3" Margin="-60,25,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="50"></ColumnDefinition>
+                        <ColumnDefinition Width="50"></ColumnDefinition>
+                        <ColumnDefinition Width="50"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+
+                    <Button x:Name="TelegramLinkButton" 
+                            Width="40" Height="40"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Click="TelegramLinkButton_Click"
+                            Cursor="Hand"
+                            Grid.Column="0"
+                            Style="{StaticResource ButtonWithShadow}">
+                        <Button.ToolTip>
+                            <ToolTip Content="Наш Telegram канал" 
+                                     Placement="Right"
+                                     Background="#3B016E"
+                                     Foreground="White"
+                                     BorderBrush="#540797"/>
+                        </Button.ToolTip>
+
+                        <Image Source="/Images/Icons/Telegram_Icon.png"
+                               Width="40" Height="40"
+                               RenderOptions.BitmapScalingMode="HighQuality"/>
+                    </Button>
+
+                    <Button x:Name="YoutubeLinkButton" 
+                            Width="40" Height="40"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Click="YoutubeLinkButton_Click"
+                            Cursor="Hand"
+                            Grid.Column="1"
+                            Style="{StaticResource ButtonWithShadow}">
+
+                        <Button.ToolTip>
+                            <ToolTip Content="YouTube канал разработчика" 
+                                     Placement="Right"
+                                     Background="#3B016E"
+                                     Foreground="White"
+                                     BorderBrush="#540797"/>
+                        </Button.ToolTip>
+
+                        <Image Source="/Images/Icons/YouTube_Icon.png"
+                               Width="40" Height="40"
+                               RenderOptions.BitmapScalingMode="HighQuality"/>
+                    </Button>
+
+                    <Button x:Name="TiktokLinkButton" 
+                            Width="40" Height="40"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Click="TiktokLinkButton_Click"
+                            Cursor="Hand"
+                            Grid.Column="2"
+                            Style="{StaticResource ButtonWithShadow}">
+
+                        <Button.ToolTip>
+                            <ToolTip Content="TikTok разработчика" 
+                                     Placement="Right"
+                                     Background="#3B016E"
+                                     Foreground="White"
+                                     BorderBrush="#540797"/>
+                        </Button.ToolTip>
+
+                        <Image Source="/Images/Icons/TikTok_Icon.png"
+                               Width="40" Height="40"
+                               RenderOptions.BitmapScalingMode="HighQuality"/>
+                    </Button>
+                </Grid>
+
+                <Button x:Name="AccountButton" 
+                        Width="50" Height="50"
                         Background="Transparent"
                         BorderThickness="0"
-                        Click="ScrollButton_Click"
-                        Margin="0,15,10,0"
+                        Click="AccountButton_Click"
+                        Grid.Row="3"
+                        HorizontalAlignment="Left"
+                        Margin="10"
                         Cursor="Hand"
-                        Style="{StaticResource NoHoverButton}">
+                        Style="{StaticResource NoHoverButton}"
+                        MouseEnter="AccountButton_MouseEnter"
+                        MouseLeave="AccountButton_MouseLeave">
 
-                    <Image Source="/Images/Buttons/Button_Scroll.png"
-                           Width="23" Height="23"
-                           RenderOptions.BitmapScalingMode="HighQuality"></Image>
+                    <Canvas Width="50" Height="50">
+                        <Grid>
+                            <Border Width="50" Height="50" 
+                                    Background="#000000" Opacity="0.5"
+                                    CornerRadius="15"
+                                    BorderBrush="Transparent" BorderThickness="0"
+                                    x:Name="BorderForAccount"
+                                    Grid.Column="0">
+
+                                <Label Content="АККАУНТ"
+                                       FontSize="12"
+                                       FontFamily="Druk Cyr"
+                                       Foreground="#FFFFFF"
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Right"
+                                       Margin="0,0,20,0"
+                                       Opacity="0.5"
+                                       x:Name="LabelAccount"
+                                       Grid.Column="1"></Label>
+                            </Border>
+                            <Image Source="/Images/Buttons/Button_Account.png" 
+                                   Width="50" Height="50"
+                                   RenderOptions.BitmapScalingMode="HighQuality"
+                                   HorizontalAlignment="Left"
+                                   x:Name="AccountButtonImage"/>
+                        </Grid>
+                    </Canvas>
                 </Button>
+            </Grid>
+        </Border>
 
-                <Button x:Name="CloseButton" 
-                        Width="25" Height="25"
-                        Background="Transparent"
-                        BorderThickness="0"
-                        Click="CloseButton_Click"
-                        Cursor="Hand"
-                        Style="{StaticResource NoHoverButton}">
+        <Canvas x:Name="Border_Add"
+                    HorizontalAlignment="Left"
+                    Width="230"
+                    Height="500" Margin="820,0,0,0">
+            <Border Width="230"
+                    Height="500"
+                    CornerRadius="15"
+                    ClipToBounds="True" 
+                    BorderThickness="3" 
+                    BorderBrush="#540797">
+                <Border.Background>
+                    <LinearGradientBrush EndPoint="1,1" StartPoint="0.2,0">
+                        <GradientStop Color="#3B016E" Offset="0"/>
+                        <GradientStop Color="#000000" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
 
-                    <Image Source="/Images/Buttons/Button_Close.png" 
-                           Width="25" Height="25"
-                           RenderOptions.BitmapScalingMode="HighQuality"/>
-                </Button>
-            </StackPanel>
-
-
-
-            <!--Центр-->
-            <!--Левый сайд-->
-            <Canvas Background="#000000" Opacity="0.5" Height="305" Width="50"
-              Grid.Row="1" Grid.Column="0" HorizontalAlignment="left" Margin="10"
-                x:Name="LeftSide">
-                <Canvas.Clip>
-                    <RectangleGeometry Rect="0,0,50,305" RadiusX="15" RadiusY="15"
-                                   x:Name="CanvasClip"/>
-                </Canvas.Clip>
-                <Grid>
+                <Grid Margin="10">
                     <Grid.RowDefinitions>
-                        <RowDefinition Height="auto"></RowDefinition>
-                        <RowDefinition Height="auto"></RowDefinition>
-                        <RowDefinition Height="auto"></RowDefinition>
-                        <RowDefinition Height="auto"></RowDefinition>
-                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="130"></RowDefinition>
+                        <RowDefinition Height="10"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
                         <RowDefinition Height="auto"></RowDefinition>
                     </Grid.RowDefinitions>
 
-                    <Button Background="#540797"
-                            Height="50"
-                            Width="50"
-                            Grid.Row="0"
-                            Cursor="Hand"
-                            x:Name="Button_Menu_Flip"
-                            Click="Button_Menu_Flip_Button"
-                            HorizontalAlignment="Left"
-                            Style="{StaticResource NoHoverButton}">
-                        <Button.Resources>
-                            <Style TargetType="Border">
-                                <Setter Property="CornerRadius" Value="15"></Setter>
-                            </Style>
-                        </Button.Resources>
+                    <Image x:Name="BorderAdd_Image"
+                           Grid.Row="0"
+                           Source="/Images/Plugins/Crosshair.png"
+                           Width="100" Height="100"
+                           RenderOptions.BitmapScalingMode="HighQuality"
+                           VerticalAlignment="Center"></Image>
+                    
+                    <Border Grid.Row="1"
+                            Width="130"
+                            Height="1"
+                            Background="#FFFFFF"
+                            HorizontalAlignment="Center"></Border>
 
-                        <Image Source="/Images/Icons/Scroll_Menu.png"
-                               Height="30" Width="30"
-                               RenderOptions.BitmapScalingMode="HighQuality"
-                               x:Name="ScrollMenuButtonImage"></Image>
-                    </Button>
-                    <Border Background="#540797" Grid.Row="0" Height="12" VerticalAlignment="Bottom"></Border>
+                    <Grid Grid.Row="2" Margin="0,10,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="45"></RowDefinition>
+                            <RowDefinition Height="*"></RowDefinition>
+                        </Grid.RowDefinitions>
 
-                    <Button Grid.Row="1"
-                            Height="50"
-                            Cursor="Hand"
-                            x:Name="Button_Main_Menu_Swipe"
-                            Click="Button_Main_Menu_Swipe_Click"
-                            HorizontalAlignment="Left"
-                            Style="{StaticResource NoHoverButton}"
-                            Opacity="1">
-                        <Button.Resources>
-                            <Style TargetType="Border">
-                                <Setter Property="CornerRadius" Value="15"></Setter>
-                            </Style>
-                        </Button.Resources>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="50"></ColumnDefinition>
-                                <ColumnDefinition Width="169"></ColumnDefinition>
-                            </Grid.ColumnDefinitions>
-                            <Image Source="/Images/Icons/Main_Menu_Icon.png"
-                                   Height="40" Width="40"
-                                   RenderOptions.BitmapScalingMode="HighQuality">
-                            </Image>
-                            <Label Content="ОСНОВНОЕ"
-                                   FontSize="14"
+                        <Label x:Name="BorderAdd_Label"
+                               Grid.Row="0"
+                               Content="Прицел"
+                               FontFamily="Druk Cyr"
+                               FontSize="18"
+                               Foreground="#FFFFFF"
+                               HorizontalAlignment="Center"></Label>
+
+                        <TextBlock x:Name="BorderAdd_TextBlock"
+                                   Grid.Row="1"
+                                   Text="ывлаждылвжадлывждалывджалждывлдаж
+                                   лол
+                                   хывхахывахывхаыва"
                                    FontFamily="Druk Cyr"
+                                   FontSize="12"
                                    Foreground="#FFFFFF"
-                                   VerticalAlignment="Center"
-                                   HorizontalAlignment="Center"
-                                   Grid.Column="1"></Label>
-                        </Grid>
-                    </Button>
+                                   TextWrapping="Wrap"
+                                   HorizontalAlignment="Left"
+                                   Opacity="0.7"></TextBlock>
+                    </Grid>
 
-                    <Button Grid.Row="2" 
+                    <Button Grid.Row="3"
                             Height="50"
-                            Cursor="Hand"
-                            x:Name="Button_Settings_Menu_Swipe"
-                            Click="Button_Settings_Menu_Swipe_Click"
-                            HorizontalAlignment="Left"
+                            Background="#540797"
                             Style="{StaticResource NoHoverButton}"
-                            Opacity="0.5">
+                            Cursor="Hand"
+                            Content="ИСПОЛЬЗОВАТЬ"
+                            FontFamily="Druk Cyr"
+                            FontSize="12"
+                            Foreground="#FFFFFF">
                         <Button.Resources>
                             <Style TargetType="Border">
                                 <Setter Property="CornerRadius" Value="15"></Setter>
                             </Style>
                         </Button.Resources>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="50"></ColumnDefinition>
-                                <ColumnDefinition Width="169"></ColumnDefinition>
-                            </Grid.ColumnDefinitions>
-                            <Image Source="/Images/Icons/Settings_Menu_Icon.png"
-                                   Height="40" Width="40"
-                                   RenderOptions.BitmapScalingMode="HighQuality">
-                            </Image>
-                            <Label Content="ПАРАМЕТРЫ"
-                                   FontSize="14"
-                                   FontFamily="Druk Cyr"
-                                   Foreground="#FFFFFF"
-                                   VerticalAlignment="Center"
-                                   HorizontalAlignment="Center"
-                                   Grid.Column="1"></Label>
-                        </Grid>
-                    </Button>
-
-                    <Button Grid.Row="3" 
-                            Height="50"
-                            Cursor="Hand"
-                            x:Name="Button_Custom_Menu_Swipe"
-                            Click="Button_Custom_Menu_Swipe_Click"
-                            HorizontalAlignment="Left"
-                            Style="{StaticResource NoHoverButton}"
-                            Opacity="0.5">
-                        <Button.Resources>
-                            <Style TargetType="Border">
-                                <Setter Property="CornerRadius" Value="15"></Setter>
-                            </Style>
-                        </Button.Resources>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="50"></ColumnDefinition>
-                                <ColumnDefinition Width="169"></ColumnDefinition>
-                            </Grid.ColumnDefinitions>
-                            <Image Source="/Images/Icons/Custom_Menu_Icon.png"
-                                   Height="40" Width="40"
-                                   RenderOptions.BitmapScalingMode="HighQuality">
-                            </Image>
-                            <Label Content="КАСТОМ"
-                                   FontSize="14"
-                                   FontFamily="Druk Cyr"
-                                   Foreground="#FFFFFF"
-                                   VerticalAlignment="Center"
-                                   HorizontalAlignment="Center"
-                                   Grid.Column="1"></Label>
-                        </Grid>
-                    </Button>
-
-                    <Button Grid.Row="4"
-                            Height="50"
-                            Cursor="Hand"
-                            x:Name="Button_Network_Menu_Swipe"
-                            Click="Button_Network_Menu_Swipe_Click"
-                            HorizontalAlignment="Left"
-                            Style="{StaticResource NoHoverButton}"
-                            Opacity="0.5">
-                        <Button.Resources>
-                            <Style TargetType="Border">
-                                <Setter Property="CornerRadius" Value="15"></Setter>
-                            </Style>
-                        </Button.Resources>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="50"></ColumnDefinition>
-                                <ColumnDefinition Width="169"></ColumnDefinition>
-                            </Grid.ColumnDefinitions>
-                            <Image Source="/Images/Icons/Network_Menu_Icon.png"
-                                   Height="40" Width="40"
-                                   RenderOptions.BitmapScalingMode="HighQuality">
-                            </Image>
-                            <Label Content="СОЕДИНЕНИЕ"
-                                   FontSize="14"
-                                   FontFamily="Druk Cyr"
-                                   Foreground="#FFFFFF"
-                                   VerticalAlignment="Center"
-                                   HorizontalAlignment="Center"
-                                   Grid.Column="1"></Label>
-                        </Grid>
-                    </Button>
-
-                    <Button Grid.Row="5" 
-                            Height="50"
-                            Cursor="Hand"
-                            x:Name="Button_Plugins_Menu_Swipe"
-                            Click="Button_Plugins_Menu_Swipe_Click"
-                            HorizontalAlignment="Left"
-                            Style="{StaticResource NoHoverButton}"
-                            Opacity="0.5">
-                        <Button.Resources>
-                            <Style TargetType="Border">
-                                <Setter Property="CornerRadius" Value="15"></Setter>
-                            </Style>
-                        </Button.Resources>
-                        <Grid Grid.Row="5">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="50"></ColumnDefinition>
-                                <ColumnDefinition Width="169"></ColumnDefinition>
-                            </Grid.ColumnDefinitions>
-
-                            <Image Source="/Images/Icons/Plugins_Menu_Icon.png"
-                                   Height="40" Width="40"
-                                   RenderOptions.BitmapScalingMode="HighQuality">
-                            </Image>
-                            <Label Content="ПЛАГИНЫ"
-                                   FontSize="14"
-                                   FontFamily="Druk Cyr"
-                                   Foreground="#FFFFFF"
-                                   VerticalAlignment="Center"
-                                   HorizontalAlignment="Center"
-                                   Grid.Column="1"></Label>
-                        </Grid>
                     </Button>
                 </Grid>
-            </Canvas>
-            
-            
-            
-            <!--Основной контент (страницы)-->
-            <Canvas Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
-                    Width="535" Height="310" Margin="129,20,15,20"
-                    x:Name="CanvasMainFrame">
-                <Frame x:Name="MainFrame"
-                       NavigationUIVisibility="Hidden"
-                       Source="Pages/Main/MainPage.xaml"
-                       Width="535" Height="310"/>
-            </Canvas>
-            
-            <Canvas Grid.Row="2" Grid.Column="1"
-                    Width="260" Height="50" Margin="401,7,18,13" Grid.ColumnSpan="2"
-                    x:Name="CanvasMainFrameButtons">
-                <Frame x:Name="MainFrameButtons"
-                       NavigationUIVisibility="Hidden"
-                       Source="Pages/Main/MainPageButtons.xaml"
-                       Width="260" Height="50"/>
-            </Canvas>
-
-            <Image Source="/Images/Decorations/Constellation.png" Height="260"
-                   Grid.Row="1"
-                   HorizontalAlignment="Left"
-                   Margin="66,46,0,44" Grid.ColumnSpan="2"
-                   x:Name="Constellation"/>
-
-            
-
-            <!--По сути футтер-->
-            <Image Source="/Images/Decorations/Cloud_With_Socials.png" Height="85" HorizontalAlignment="Center"
-                   Grid.Column="1" Grid.Row="1" Margin="-70,341,0,-6" Grid.RowSpan="2"></Image>
-
-            <Grid Width="150" Height="40" Grid.Column="1" Grid.Row="3" Margin="-60,25,0,0">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="50"></ColumnDefinition>
-                    <ColumnDefinition Width="50"></ColumnDefinition>
-                    <ColumnDefinition Width="50"></ColumnDefinition>
-                </Grid.ColumnDefinitions>
-
-                <Button x:Name="TelegramLinkButton" 
-                        Width="40" Height="40"
-                        Background="Transparent"
-                        BorderThickness="0"
-                        Click="TelegramLinkButton_Click"
-                        Cursor="Hand"
-                        Grid.Column="0"
-                        Style="{StaticResource ButtonWithShadow}">
-                    <Button.ToolTip>
-                        <ToolTip Content="Наш Telegram канал" 
-                             Placement="Right"
-                             Background="#3B016E"
-                             Foreground="White"
-                             BorderBrush="#540797"/>
-                    </Button.ToolTip>
-
-                    <Image Source="/Images/Icons/Telegram_Icon.png"
-                           Width="40" Height="40"
-                           RenderOptions.BitmapScalingMode="HighQuality"/>
-                </Button>
-
-                <Button x:Name="YoutubeLinkButton" 
-                        Width="40" Height="40"
-                        Background="Transparent"
-                        BorderThickness="0"
-                        Click="YoutubeLinkButton_Click"
-                        Cursor="Hand"
-                        Grid.Column="1"
-                        Style="{StaticResource ButtonWithShadow}">
-
-                    <Button.ToolTip>
-                        <ToolTip Content="YouTube канал разработчика" 
-                                 Placement="Right"
-                                 Background="#3B016E"
-                                 Foreground="White"
-                                 BorderBrush="#540797"/>
-                    </Button.ToolTip>
-
-                    <Image Source="/Images/Icons/YouTube_Icon.png"
-                           Width="40" Height="40"
-                           RenderOptions.BitmapScalingMode="HighQuality"/>
-                </Button>
-
-                <Button x:Name="TiktokLinkButton" 
-                        Width="40" Height="40"
-                        Background="Transparent"
-                        BorderThickness="0"
-                        Click="TiktokLinkButton_Click"
-                        Cursor="Hand"
-                        Grid.Column="2"
-                        Style="{StaticResource ButtonWithShadow}">
-
-                    <Button.ToolTip>
-                        <ToolTip Content="TikTok разработчика" 
-                                 Placement="Right"
-                                 Background="#3B016E"
-                                 Foreground="White"
-                                 BorderBrush="#540797"/>
-                    </Button.ToolTip>
-
-                    <Image Source="/Images/Icons/TikTok_Icon.png"
-                           Width="40" Height="40"
-                           RenderOptions.BitmapScalingMode="HighQuality"/>
-                </Button>
-            </Grid>
-
-            <Button x:Name="AccountButton" 
-                    Width="50" Height="50"
-                    Background="Transparent"
-                    BorderThickness="0"
-                    Click="AccountButton_Click"
-                    Grid.Row="3"
-                    HorizontalAlignment="Left"
-                    Margin="10"
-                    Cursor="Hand"
-                    Style="{StaticResource NoHoverButton}"
-                    MouseEnter="AccountButton_MouseEnter"
-                    MouseLeave="AccountButton_MouseLeave">
-
-                <Canvas Width="50" Height="50">
-                    <Grid>
-                        <Border Width="50" Height="50" 
-                                Background="#000000" Opacity="0.5"
-                                CornerRadius="15"
-                                BorderBrush="Transparent" BorderThickness="0"
-                                x:Name="BorderForAccount"
-                                Grid.Column="0">
-
-                            <Label Content="АККАУНТ"
-                                   FontSize="12"
-                                   FontFamily="Druk Cyr"
-                                   Foreground="#FFFFFF"
-                                   VerticalAlignment="Center"
-                                   HorizontalAlignment="Right"
-                                   Margin="0,0,20,0"
-                                   Opacity="0.5"
-                                   x:Name="LabelAccount"
-                                   Grid.Column="1"></Label>
-                        </Border>
-                        <Image Source="/Images/Buttons/Button_Account.png" 
-                               Width="50" Height="50"
-                               RenderOptions.BitmapScalingMode="HighQuality"
-                               HorizontalAlignment="Left"
-                               x:Name="AccountButtonImage"/>
-                    </Grid>
-                </Canvas>
-            </Button>
-        </Grid>
-    </Border>
+            </Border>
+        </Canvas>
+    </Grid>
 </Window>

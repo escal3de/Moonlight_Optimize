@@ -36,7 +36,9 @@
                     <ColumnDefinition Width="*"></ColumnDefinition>
                 </Grid.ColumnDefinitions>
 
-                <Button Grid.Row="0" Grid.Column="0"
+                <Button x:Name="ButtonPluginCrossair"
+                        Click="ButtonPluginCrossair_Click"
+                        Grid.Row="0" Grid.Column="0"
                         Background="#450082"
                         Style="{StaticResource NoHoverButton}"
                         Cursor="Hand"
@@ -101,6 +103,8 @@
 
 
                 <Button Grid.Row="0" Grid.Column="2"
+                        x:Name="ButtonPluginTimeInGame"
+                        Click="ButtonPluginTimeInGame_Click"
                         Background="#450082"
                         Style="{StaticResource NoHoverButton}"
                         Cursor="Hand"
@@ -164,7 +168,9 @@
 
 
 
-                <Button Grid.Row="2" Grid.Column="0"
+                <Button x:Name="ButtonPluginFPS"
+                        Click="ButtonPluginFPS_Click"
+                        Grid.Row="2" Grid.Column="0"
                         Background="#450082"
                         Style="{StaticResource NoHoverButton}"
                         Cursor="Hand"
@@ -227,7 +233,9 @@
 
 
 
-                <Button Grid.Row="2" Grid.Column="2"
+                <Button x:Name="ButtonPluginPerfomance"
+                        Click="ButtonPluginPerfomance_Click"
+                        Grid.Row="2" Grid.Column="2"
                         Background="#450082"
                         Style="{StaticResource NoHoverButton}"
                         Cursor="Hand"

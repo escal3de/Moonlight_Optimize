@@ -4,11 +4,13 @@ using Moonlight_Optimize.Pages.Custom;
 using Moonlight_Optimize.Pages.Network;
 using Moonlight_Optimize.Pages.Plugins;
 using System.Diagnostics;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using System.Windows.Navigation;
 
 namespace Moonlight_Optimize
 {
@@ -18,8 +20,36 @@ namespace Moonlight_Optimize
         {
             InitializeComponent();
             AnimationMainWindowOpacity(true);
+            MainFrame.Navigated += ScrollBorderAddEvent;
+            Border_Add.Visibility = Visibility.Hidden;
             MainFrame.Navigate(new MainPage());
             Opacity = AppState.WindowOpacity; // сделать регулировку в настройках для прозрачности
+        }
+
+        private async void ScrollBorderAddEvent(object sender, NavigationEventArgs e)
+        {
+            ThicknessAnimation thicknessAnimation = new ThicknessAnimation
+            {
+                From = new Thickness(820, 0, 0, 0),
+                To = new Thickness(570, 0, 0, 0),
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
+            };
+
+            DoubleAnimation doubleAnimation = new DoubleAnimation
+            {
+                From = 1,
+                To = 0,
+                Duration = TimeSpan.FromSeconds(0.5),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
+            };
+
+            Border_Add.BeginAnimation(MarginProperty, thicknessAnimation);
+            Border_Add.BeginAnimation(OpacityProperty, doubleAnimation);
+
+            await Task.Delay(500);
+
+            Border_Add.Visibility = Visibility.Collapsed;
         }
 
         private void OpenURL(string url)
@@ -457,6 +487,7 @@ namespace Moonlight_Optimize
                 };
 
                 Border_Main.BeginAnimation(OpacityProperty, doubleAnimation);
+                Border_Add.BeginAnimation(OpacityProperty, doubleAnimation);
             }
 
             else
@@ -470,6 +501,7 @@ namespace Moonlight_Optimize
                 };
 
                 Border_Main.BeginAnimation(OpacityProperty, doubleAnimation);
+                Border_Add.BeginAnimation(OpacityProperty, doubleAnimation);
             }
         }
 

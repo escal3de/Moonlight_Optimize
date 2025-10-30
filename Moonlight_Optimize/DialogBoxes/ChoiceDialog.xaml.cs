@@ -1,17 +1,19 @@
 ﻿using Moonlight_Optimize.DialogBoxes;
 using Moonlight_Optimize.Games;
 using Moonlight_Optimize.Optimize;
-using Moonlight_Optimize.Tools;
 using Moonlight_Optimize.Pages;
+using Moonlight_Optimize.Tools;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
@@ -25,6 +27,7 @@ namespace Moonlight_Optimize
         public ChoiceDialog()
         {
             InitializeComponent();
+            AnimationMainWindowOpacity(true);
 
             GameChoicedLabel.Content = AppState.ChoicedGame;
 
@@ -40,7 +43,12 @@ namespace Moonlight_Optimize
         }
 
         private void Border_MouseLeftButtonDown(object sender, MouseButtonEventArgs e) => DragMove();
-        private void CloseButton_Click(object sender, RoutedEventArgs e) => Close();
+        private async void CloseButton_Click(object sender, RoutedEventArgs e)
+        {
+            AnimationMainWindowOpacity(false);
+            await Task.Delay(300);
+            Close();
+        }
         private void DropdownButton_Click(object sender, RoutedEventArgs e) => DropdownPopup.IsOpen = !DropdownPopup.IsOpen;
 
         private void DropdownList_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -75,6 +83,35 @@ namespace Moonlight_Optimize
         {
             var claimSettings = new ClaimSettings(AppState.ChoicedGame.ToString(), AppState.OptimizeVariable);
             claimSettings.Claim();
+        }
+
+        public void AnimationMainWindowOpacity(bool isOpen)
+        {
+            if (isOpen)
+            {
+                DoubleAnimation doubleAnimation = new DoubleAnimation
+                {
+                    From = 0,
+                    To = AppState.WindowOpacity,
+                    Duration = TimeSpan.FromSeconds(0.3),
+                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+                };
+
+                Border_Main.BeginAnimation(OpacityProperty, doubleAnimation);
+            }
+
+            else
+            {
+                DoubleAnimation doubleAnimation = new DoubleAnimation
+                {
+                    From = AppState.WindowOpacity,
+                    To = 0,
+                    Duration = TimeSpan.FromSeconds(0.3),
+                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+                };
+
+                Border_Main.BeginAnimation(OpacityProperty, doubleAnimation);
+            }
         }
     }
 }

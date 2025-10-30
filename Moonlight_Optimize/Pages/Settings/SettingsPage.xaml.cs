@@ -15,6 +15,8 @@ using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.IO;
+using System.Text.Json;
 
 namespace Moonlight_Optimize.Pages
 {
@@ -26,6 +28,8 @@ namespace Moonlight_Optimize.Pages
         public SettingsPage()
         {
             InitializeComponent();
+            LoadSettings();
+            ApplySwitchStates();
 
             DropdownListVideoCard.ItemsSource = new List<string>
             {
@@ -48,7 +52,60 @@ namespace Moonlight_Optimize.Pages
             };
         }
 
-        private void SwitchAnimation(Border border, Label label, ref bool isOn)
+        private void LoadSettings()
+        {
+            string path = @"Saves\Settings.json";
+
+            if (!File.Exists(path))
+            {
+                new ErrorDialog("Файл сохранения \"Settings.json\" не был обнаружен").ShowDialog();
+                return;
+            }
+
+            try
+            {
+                string json = File.ReadAllText(path);
+                var settings = JsonSerializer.Deserialize<AppSettings>(json);
+
+                if (settings != null)
+                {
+                    AppState.LoadFrom(settings);
+                }
+            }
+
+            catch (Exception ex)
+            {
+                new ErrorDialog($"Непредвиденная ошибка во время загрузки: {ex.Message}").ShowDialog();
+            }
+        }
+
+        private void ApplySwitchStates()
+        {
+            SetSwitchState(SwitchSmartModeBorder, LabelSmartMode, AppState.SettingsSmartMode);
+            SetSwitchState(SwitchFPSModeBorder, LabelFPSMode, AppState.SettingsFPSMode);
+            SetSwitchState(SwitchBestGraphBorder, LabelBestGraph, AppState.SettingsBestGraphMode);
+            SetSwitchState(SwitchShadowBorder, LabelShadow, AppState.SettingsShadow);
+            SetSwitchState(SwitchGrassBorder, LabelGrass, AppState.SettingsGrass);
+            SetSwitchState(SwitchParticlesBorder, LabelParticles, AppState.SettingsPartickles);
+        }
+
+        private void SetSwitchState(Border border, Label label, bool isOn)
+        {
+            if (isOn)
+            {
+                border.Margin = new Thickness(15, 0, 0, 0);
+                border.Opacity = 1;
+                label.Opacity = 1;
+            }
+            else
+            {
+                border.Margin = new Thickness(0, 0, 15, 0);
+                border.Opacity = 0.7;
+                label.Opacity = 0.5;
+            }
+        }
+
+        private void SwitchAnimation(Border border, Label label, bool isOn)
         {
             if (isOn)
             {
@@ -112,22 +169,22 @@ namespace Moonlight_Optimize.Pages
         }
 
         // SWITCHES
-        bool isOn1 = true;
         private void SwitchSmartMode_Click(object sender, RoutedEventArgs e)
         {
-            SwitchAnimation(SwitchSmartModeBorder, LabelSmartMode, ref isOn1);
+            AppState.SettingsSmartMode = !AppState.SettingsSmartMode;
+            SwitchAnimation(SwitchSmartModeBorder, LabelSmartMode, AppState.SettingsSmartMode);
         }
 
-        bool isOn2 = true;
         private void SwitchFPSMode_Click(object sender, RoutedEventArgs e)
         {
-            SwitchAnimation(SwitchFPSModeBorder, LabelFPSMode, ref isOn2);
+            AppState.SettingsFPSMode = !AppState.SettingsFPSMode;
+            SwitchAnimation(SwitchFPSModeBorder, LabelFPSMode, AppState.SettingsFPSMode);
         }
 
-        bool isOn3 = true;
         private void SwitchBestGraph_Click(object sender, RoutedEventArgs e)
         {
-            SwitchAnimation(SwitchBestGraphBorder, LabelBestGraph, ref isOn3);
+            AppState.SettingsBestGraphMode = !AppState.SettingsBestGraphMode;
+            SwitchAnimation(SwitchBestGraphBorder, LabelBestGraph, AppState.SettingsBestGraphMode);
         }
 
 
@@ -141,7 +198,8 @@ namespace Moonlight_Optimize.Pages
             {
                 switch (DropdownListVideoCard.SelectedItem)
                 {
-                    case "NVIDIA": DropdownButtonOptimizationLvl.Content = "NVIDIA";
+                    case "NVIDIA":
+                        DropdownButtonOptimizationLvl.Content = "NVIDIA";
                         break;
                 }
 
@@ -174,22 +232,22 @@ namespace Moonlight_Optimize.Pages
         }
 
         // SWITCHES 2
-        bool isOn4 = true;
         private void SwitchShadow_Click(object sender, RoutedEventArgs e)
         {
-            SwitchAnimation(SwitchShadowBorder, LabelShadow, ref isOn4);
+            AppState.SettingsShadow = !AppState.SettingsShadow;
+            SwitchAnimation(SwitchShadowBorder, LabelShadow, AppState.SettingsShadow);
         }
 
-        bool isOn5 = true;
         private void SwitchGrass_Click(object sender, RoutedEventArgs e)
         {
-            SwitchAnimation(SwitchGrassBorder, LabelGrass, ref isOn5);
+            AppState.SettingsGrass = !AppState.SettingsGrass;
+            SwitchAnimation(SwitchGrassBorder, LabelGrass, AppState.SettingsGrass);
         }
 
-        bool isOn6 = true;
         private void SwitchParticles_Click(object sender, RoutedEventArgs e)
         {
-            SwitchAnimation(SwitchParticlesBorder, LabelParticles, ref isOn6);
+            AppState.SettingsPartickles = !AppState.SettingsPartickles;
+            SwitchAnimation(SwitchParticlesBorder, LabelParticles, AppState.SettingsPartickles);
         }
 
         // RESET

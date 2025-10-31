@@ -4,13 +4,17 @@ using Moonlight_Optimize.Pages.Account;
 using Moonlight_Optimize.Pages.Custom;
 using Moonlight_Optimize.Pages.Network;
 using Moonlight_Optimize.Pages.Plugins;
+using Moonlight_Optimize.Pages.Settings;
 using System.Diagnostics;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Navigation;
+using System.IO;
+using System.Threading.Tasks;
 
 namespace Moonlight_Optimize
 {
@@ -21,6 +25,8 @@ namespace Moonlight_Optimize
             InitializeComponent();
             AnimationMainWindowOpacity(true);
             MainFrame.Navigated += ScrollBorderAddEvent;
+            MainFrame.Navigated += ShowSwitchButtonForSettings;
+            MainFrame.Navigated += SaveActualSettingsPage;
             Border_Add.Visibility = Visibility.Hidden;
             MainFrame.Navigate(new MainPage());
             Opacity = AppState.WindowOpacity; // сделать регулировку в настройках для прозрачности
@@ -50,6 +56,55 @@ namespace Moonlight_Optimize
             await Task.Delay(500);
 
             Border_Add.Visibility = Visibility.Collapsed;
+        }
+
+        private Type? _previousPageType;
+        private void ShowSwitchButtonForSettings(object sender, NavigationEventArgs e)
+        {
+            if (MainFrame.Content is SettingsPage || MainFrame.Content is SettingsPageAdd)
+            {
+                ThicknessAnimation thicknessAnimation = new ThicknessAnimation
+                {
+                    From = new Thickness(0, 0, 146, 0),
+                    To = new Thickness(0, 0, 146, 20),
+                    Duration = TimeSpan.FromSeconds(0.3),
+                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
+                };
+
+                DoubleAnimation doubleAnimation = new DoubleAnimation
+                {
+                    From = 0.1,
+                    To = 1,
+                    Duration = TimeSpan.FromSeconds(0.3),
+                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
+                };
+
+                SwitchButtonForSettings.Visibility = Visibility.Visible;
+
+                if (!(_previousPageType == typeof(SettingsPage) || _previousPageType == typeof(SettingsPageAdd)))
+                    CanvasForButtonsForSettings.BeginAnimation(MarginProperty, thicknessAnimation);
+
+                CanvasForButtonsForSettings.BeginAnimation(OpacityProperty, doubleAnimation);
+            }
+
+            else SwitchButtonForSettings.Visibility = Visibility.Hidden;
+
+            _previousPageType = MainFrame.Content?.GetType();
+        }
+
+        private void SaveActualSettingsPage(object sender, NavigationEventArgs e)
+        {
+            if (e.Content is SettingsPage)
+            {
+                AppState.SettingsActivePage = "SettingsPage";
+            }
+
+            if (e.Content is SettingsPageAdd)
+            {
+                AppState.SettingsActivePage = "SettingsPageAdd";
+            }
+
+            Save();
         }
 
         private void OpenURL(string url)
@@ -92,6 +147,32 @@ namespace Moonlight_Optimize
 
             canvas.BeginAnimation(MarginProperty, thicknessAnimation);
             canvas.BeginAnimation(OpacityProperty, doubleAnimation);
+        }
+
+        private void CircleAnimation(Border border, double from, double to)
+        {
+            DoubleAnimation doubleAnimation = new DoubleAnimation
+            {
+                From = from,
+                To = to,
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
+            };
+
+            border.BeginAnimation(OpacityProperty, doubleAnimation);
+        }
+
+        private void FrameAnimationSettings(Frame frame)
+        {
+            DoubleAnimation opacityAnimation = new DoubleAnimation
+            {
+                From = 0,
+                To = 1,
+                Duration = TimeSpan.FromSeconds(0.7),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
+            };
+
+            frame.BeginAnimation(OpacityProperty, opacityAnimation);
         }
 
         private void FrameAnimationForButtons(Canvas canvas)
@@ -234,7 +315,9 @@ namespace Moonlight_Optimize
 
         private void Button_Settings_Menu_Swipe_Click(object sender, RoutedEventArgs e)
         {
-            MainFrame.Navigate(new SettingsPage());
+            if (AppState.SettingsActivePage == "SettingsPage") MainFrame.Navigate(new SettingsPage());
+            else MainFrame.Navigate(new SettingsPageAdd());
+
             MainFrameButtons.Source = new Uri("Pages/Settings/SettingsPageButtons.xaml", UriKind.Relative);
             AnimationBetweenSwipe("Settings");
         }
@@ -502,6 +585,54 @@ namespace Moonlight_Optimize
 
                 Border_Main.BeginAnimation(OpacityProperty, doubleAnimation);
                 Border_Add.BeginAnimation(OpacityProperty, doubleAnimation);
+            }
+        }
+
+        private async void SwitchButtonForSettings_Click(object sender, RoutedEventArgs e)
+        {
+            if (MainFrame.Content is SettingsPage)
+            {
+                CircleAnimation(CircleSettingsPage, 1, 0.5);
+                FrameAnimationSettings(MainFrame);
+                CircleAnimation(CircleSettingsPageAdd, 0.5, 1);
+
+                MainFrame.Navigate(new SettingsPageAdd());
+            }
+
+            else
+            {
+                CircleAnimation(CircleSettingsPage, 0.5, 1);
+                FrameAnimationSettings(MainFrame);
+                CircleAnimation(CircleSettingsPageAdd, 1, 0.5);
+
+                MainFrame.Navigate(new SettingsPage());
+            }
+        }
+
+        private void Save()
+        {
+            string path = @"Saves\Settings.json";
+
+            if (!File.Exists(path))
+            {
+                new ErrorDialog("Файл сохранения \"Settings.json\" не был обнаружен").ShowDialog();
+                return;
+            }
+
+            try
+            {
+                var settings = AppState.ToSerializable();
+                string json = JsonSerializer.Serialize(settings, new JsonSerializerOptions
+                {
+                    WriteIndented = true,
+                });
+
+                File.WriteAllText(path, json);
+            }
+
+            catch (Exception ex)
+            {
+                new ErrorDialog($"Непредвиденная ошибка во время сохранения: {ex.Message}").ShowDialog();
             }
         }
 

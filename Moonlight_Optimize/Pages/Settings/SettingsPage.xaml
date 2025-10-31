@@ -778,49 +778,5 @@
                        RenderOptions.BitmapScalingMode="HighQuality"></Image>
             </Canvas>
         </Grid>
-
-        <Button Grid.Row="2" Grid.Column="1" Margin="13,134,0,0"
-                Background="#80000000"
-                Width="26" Height="16"
-                BorderThickness="1"
-                BorderBrush="#540797"
-                Style="{StaticResource NoHoverButton}"
-                Cursor="Hand">
-            <Button.Resources>
-                <Style TargetType="Border">
-                    <Setter Property="CornerRadius" Value="5"></Setter>
-                </Style>
-            </Button.Resources>
-            <Grid Margin="1">
-                <Button Background="#FFFFFF"
-                        Width="5" Height="5"
-                        BorderThickness="0"
-                        Cursor="Hand"
-                        Style="{StaticResource NoHoverButton}"
-                        VerticalAlignment="Bottom"
-                        HorizontalAlignment="Left">
-                    <Button.Resources>
-                        <Style TargetType="Border">
-                            <Setter Property="CornerRadius" Value="15"></Setter>
-                        </Style>
-                    </Button.Resources>
-                </Button>
-
-                <Button Background="#FFFFFF"
-                        Width="5" Height="5"
-                        BorderThickness="0"
-                        Cursor="Hand"
-                        Style="{StaticResource NoHoverButton}"
-                        VerticalAlignment="Center"
-                        HorizontalAlignment="Left"
-                        Opacity="0.5" Margin="10,0,0,0">
-                    <Button.Resources>
-                        <Style TargetType="Border">
-                            <Setter Property="CornerRadius" Value="15"></Setter>
-                        </Style>
-                    </Button.Resources>
-                </Button>
-            </Grid>
-        </Button>
     </Grid>
 </Page>

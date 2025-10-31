@@ -306,6 +306,49 @@
                        Margin="66,46,0,44" Grid.ColumnSpan="2"
                        x:Name="Constellation"/>
 
+                <Canvas Grid.Column="1" Grid.Row="1"
+                        Width="26" Height="16"
+                        VerticalAlignment="Bottom"
+                        HorizontalAlignment="Right" Margin="0,0,146,20"
+                        x:Name="CanvasForButtonsForSettings">
+                    <Button x:Name="SwitchButtonForSettings"
+                            Click="SwitchButtonForSettings_Click"
+                            Background="#80000000"
+                            Width="26" Height="16"
+                            BorderThickness="1"
+                            BorderBrush="#540797"
+                            Style="{StaticResource NoHoverButton}"
+                            Cursor="Hand">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="5"></Setter>
+                            </Style>
+                        </Button.Resources>
+                        
+                        <Grid Margin="1">
+                            <Border x:Name="CircleSettingsPage"
+                                    Background="#FFFFFF"
+                                    Width="5" Height="5"
+                                    BorderThickness="0"
+                                    VerticalAlignment="Bottom"
+                                    HorizontalAlignment="Left"
+                                    CornerRadius="15">
+                            </Border>
+
+                            <Border x:Name="CircleSettingsPageAdd"
+                                    Background="#FFFFFF"
+                                    Width="5" Height="5"
+                                    BorderThickness="0"
+                                    VerticalAlignment="Center"
+                                    HorizontalAlignment="Left"
+                                    Opacity="0.5" Margin="10,0,0,0"
+                                    CornerRadius="15">
+                            </Border>
+                        </Grid>
+                    </Button>
+                </Canvas>
+
+
 
 
                 <!--По сути футтер-->

@@ -1,10 +1,12 @@
 ﻿using Moonlight_Optimize.Games;
+using Moonlight_Optimize.Pages;
 using Moonlight_Optimize.Pages.Settings;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Text;
 using System.Windows;
+using System.Windows.Controls;
 
 namespace Moonlight_Optimize
 {
@@ -23,6 +25,7 @@ namespace Moonlight_Optimize
         public string SettingsVideoCard { get; set; } = "NVIDIA";
         public OptimizeLevel OptimizeLevel { get; set; } = OptimizeLevel.Low;
         public SettingsResetVariable ResetVariable { get; set; } = SettingsResetVariable.Config;
+        public string SettingsActivePage { get; set; } = "SettingsPage";
     }
 
     public static class AppState
@@ -40,6 +43,7 @@ namespace Moonlight_Optimize
         public static string SettingsVideoCard { get; set; } = "NVIDIA";
         public static OptimizeLevel OptimizeLevel { get; set; } = OptimizeLevel.Low;
         public static SettingsResetVariable ResetVariable { get; set; } = SettingsResetVariable.Config;
+        public static string SettingsActivePage { get; set; } = "SettingsPage";
 
         public static AppSettings ToSerializable()
         {
@@ -57,7 +61,8 @@ namespace Moonlight_Optimize
                 SettingsPartickles = SettingsPartickles,
                 SettingsVideoCard = SettingsVideoCard,
                 OptimizeLevel = OptimizeLevel,
-                ResetVariable = ResetVariable
+                ResetVariable = ResetVariable,
+                SettingsActivePage = SettingsActivePage
             };
         }
 
@@ -77,7 +82,8 @@ namespace Moonlight_Optimize
                 SettingsPartickles = false,
                 SettingsVideoCard = "NVIDIA",
                 OptimizeLevel = OptimizeLevel.Low,
-                ResetVariable = SettingsResetVariable.Config
+                ResetVariable = SettingsResetVariable.Config,
+                SettingsActivePage = SettingsActivePage
             };
         }
 
@@ -98,6 +104,7 @@ namespace Moonlight_Optimize
             SettingsVideoCard = settings.SettingsVideoCard;
             OptimizeLevel = settings.OptimizeLevel;
             ResetVariable = settings.ResetVariable;
+            SettingsActivePage = settings.SettingsActivePage;
         }
     }
 }

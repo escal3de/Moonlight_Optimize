@@ -728,7 +728,9 @@
                         </Popup>
                     </Grid>
 
-                    <Button Grid.Row="3" 
+                    <Button x:Name="ResetButton"
+                            Click="ResetButton_Click"
+                            Grid.Row="3" 
                             HorizontalAlignment="Left"
                             Width="145" Height="38"
                             Background="#540797"

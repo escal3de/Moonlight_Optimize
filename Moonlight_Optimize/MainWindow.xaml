@@ -77,7 +77,7 @@
 
                 <!--Центр-->
                 <!--Левый сайд-->
-                <Canvas Background="#000000" Opacity="0.5" Height="305" Width="50"
+                <Canvas Background="#80000000" Height="305" Width="50"
                         Grid.Row="1" Grid.Column="0" HorizontalAlignment="left" Margin="10"
                         x:Name="LeftSide">
                     <Canvas.Clip>

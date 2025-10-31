@@ -315,5 +315,39 @@ namespace Moonlight_Optimize.Pages
 
             DropdownPopupReset.IsOpen = false;
         }
+
+        private void ResetButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (AppState.ResetVariable == Settings.SettingsResetVariable.Options) ResetData();
+        }
+
+        private void ResetData()
+        {
+            string path = @"Saves\Settings.json";
+
+            if (!File.Exists(path))
+            {
+                new ErrorDialog("Файл сохранения \"Settings.json\" не был обнаружен").ShowDialog();
+                return;
+            }
+
+            try
+            {
+                var settings = AppState.ToReset();
+                string json = JsonSerializer.Serialize(settings, new JsonSerializerOptions
+                {
+                    WriteIndented = true,
+                });
+
+
+                File.WriteAllText(path, json);
+                new InfoDialog("Успешно! Данные записаны в \"Settings.json\"").ShowDialog();
+            }
+
+            catch (Exception ex)
+            {
+                new ErrorDialog($"Непредвиденная ошибка во время сброса: {ex.Message}").ShowDialog();
+            }
+        }
     }
 }

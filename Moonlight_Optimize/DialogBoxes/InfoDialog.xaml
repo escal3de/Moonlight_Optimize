@@ -52,6 +52,7 @@
             </Grid>
 
             <TextBlock Grid.Row="1"
+                       Opacity="0.7"
                        x:Name="InfoTextBlock"
                        Text="$problem"
                        FontFamily="Druk Cyr"

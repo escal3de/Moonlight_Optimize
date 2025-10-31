@@ -5,15 +5,12 @@ using Moonlight_Optimize.Pages.Custom;
 using Moonlight_Optimize.Pages.Network;
 using Moonlight_Optimize.Pages.Plugins;
 using System.Diagnostics;
-using System.Text.Json;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Navigation;
-using System.IO;
 
 namespace Moonlight_Optimize
 {

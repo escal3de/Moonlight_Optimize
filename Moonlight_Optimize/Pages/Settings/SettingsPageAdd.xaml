@@ -17,120 +17,214 @@
         </Grid.RowDefinitions>
 
         <Grid Grid.Row="0" Grid.Column="0"
-          Width="234" Height="150">
+              Width="234" Height="150">
             <Border Width="219" Height="136"
-                VerticalAlignment="Bottom"
-                HorizontalAlignment="Right"
-                Background="#540797"
-                CornerRadius="15">
-                
+                    VerticalAlignment="Bottom"
+                    HorizontalAlignment="Right"
+                    Background="#540797"
+                    CornerRadius="15">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="20"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="30"></RowDefinition>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="50"></ColumnDefinition>
+                            <ColumnDefinition Width="*"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="SwitchAnimationMode"
+                                Click="SwitchAnimationMode_Click"
+                                Width="35" Height="20" 
+                                Grid.Column="0"
+                                HorizontalAlignment="Center"
+                                Background="#000000"
+                                Opacity="0.5"
+                                BorderBrush="Transparent"
+                                Style="{StaticResource NoHoverButton}"
+                                Cursor="Hand">
+                            <Border x:Name="SwitchAnimationModeBorder"
+                                    Width="14" Height="13"
+                                    CornerRadius="3"
+                                    Background="#540797"
+                                    VerticalAlignment="Center"
+                                    HorizontalAlignment="Left" 
+                                    Margin="0,0,15,0"
+                                    Opacity="0.7">
+                            </Border>
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="5"></Setter>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+
+                        <Label x:Name="LabelAnimationMode"
+                               FontFamily="Druk Cyr" 
+                               Grid.Column="1"
+                               FontSize="14"
+                               Foreground="#FFFFFF"
+                               Content="Анимации"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Left"
+                               Opacity="0.5"></Label>
+                    </Grid>
+
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="50"></ColumnDefinition>
+                            <ColumnDefinition Width="*"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="SwitchSoundMode"
+                                Click="SwitchSoundMode_Click"
+                                Width="35" Height="20" 
+                                Grid.Column="0"
+                                HorizontalAlignment="Center"
+                                Background="#000000"
+                                Opacity="0.5"
+                                BorderBrush="Transparent"
+                                Style="{StaticResource NoHoverButton}"
+                                Cursor="Hand">
+                            <Border x:Name="SwitchSoundModeBorder"
+                                    Width="14" Height="13"
+                                    CornerRadius="3"
+                                    Background="#540797"
+                                    VerticalAlignment="Center"
+                                    HorizontalAlignment="Left" 
+                                    Margin="0,0,15,0"
+                                    Opacity="0.7">
+                            </Border>
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="5"></Setter>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+
+                        <Label x:Name="LabelSoundMode"
+                               FontFamily="Druk Cyr" 
+                               Grid.Column="1"
+                               FontSize="14"
+                               Foreground="#FFFFFF"
+                               Content="Звуки"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Left"
+                               Opacity="0.5"></Label>
+                    </Grid>
+
+                    <Grid Grid.Row="3">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="50"></ColumnDefinition>
+                            <ColumnDefinition Width="*"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="SwitchX"
+                                Width="35" Height="20" 
+                                Grid.Column="0"
+                                HorizontalAlignment="Center"
+                                Background="#000000"
+                                Opacity="0.5"
+                                BorderBrush="Transparent"
+                                Style="{StaticResource NoHoverButton}"
+                                Cursor="Hand">
+                            <Border x:Name="SwitchXBorder"
+                                    Width="14" Height="13"
+                                    CornerRadius="3"
+                                    Background="#540797"
+                                    VerticalAlignment="Center"
+                                    HorizontalAlignment="Left" 
+                                    Margin="0,0,15,0"
+                                    Opacity="0.7">
+                            </Border>
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="5"></Setter>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+
+                        <Label x:Name="LabelX"
+                               FontFamily="Druk Cyr" 
+                               Grid.Column="1"
+                               FontSize="14"
+                               Foreground="#FFFFFF"
+                               Content="Не придумал"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Left"
+                               Opacity="0.5"></Label>
+                    </Grid>
+
+                </Grid>
             </Border>
 
             <Border CornerRadius="10" 
-                Background="#540797"
-                Width="180"
-                Height="30"
-                VerticalAlignment="Top"
-                HorizontalAlignment="Left">
+            Background="#540797"
+            Width="180"
+            Height="30"
+            VerticalAlignment="Top"
+            HorizontalAlignment="Left">
                 <Border.Effect>
                     <DropShadowEffect Color="#000000"
-                                  Direction="320"
-                                  BlurRadius="15"
-                                  ShadowDepth="3"
-                                  Opacity="0.7"/>
+                              Direction="320"
+                              BlurRadius="15"
+                              ShadowDepth="3"
+                              Opacity="0.7"/>
                 </Border.Effect>
                 <Label FontFamily="Druk Cyr"
-                   FontSize="14"
-                   Foreground="#FFFFFF"
-                   Content="Переключатели"
-                   VerticalAlignment="Center"
-                   HorizontalAlignment="Center"></Label>
+               FontSize="14"
+               Foreground="#FFFFFF"
+               Content="Переключатели"
+               VerticalAlignment="Center"
+               HorizontalAlignment="Center"></Label>
             </Border>
 
             <Canvas>
                 <Image Width="218"
-                   Source="/Images/Settings/HyrlyandInSwitch.png"
-                   RenderOptions.BitmapScalingMode="HighQuality"
-                   HorizontalAlignment="Center" Canvas.Left="16" Canvas.Top="129" VerticalAlignment="Top"/>
+               Source="/Images/Settings/HyrlyandInSwitch.png"
+               RenderOptions.BitmapScalingMode="HighQuality"
+               HorizontalAlignment="Center" Canvas.Left="16" Canvas.Top="129" VerticalAlignment="Top"/>
             </Canvas>
         </Grid>
 
 
         <Grid Grid.Row="2" Grid.Column="0">
             <Border Width="219" Height="136"
-                VerticalAlignment="Bottom"
-                HorizontalAlignment="Right"
-                Background="#540797"
-                CornerRadius="15">
+                    VerticalAlignment="Bottom"
+                    HorizontalAlignment="Right"
+                    Background="#540797"
+                    CornerRadius="15">
                 
             </Border>
 
 
             <Border CornerRadius="10" 
-                Background="#540797"
-                Width="180"
-                Height="30"
-                VerticalAlignment="Top"
-                HorizontalAlignment="Left">
+                    Background="#540797"
+                    Width="180"
+                    Height="30"
+                    VerticalAlignment="Top"
+                    HorizontalAlignment="Left">
                 <Border.Effect>
                     <DropShadowEffect Color="#000000"
-                                  Direction="320"
-                                  BlurRadius="15"
-                                  ShadowDepth="3"
-                                  Opacity="0.7"/>
+                                      Direction="320"
+                                      BlurRadius="15"
+                                      ShadowDepth="3"
+                                      Opacity="0.7"/>
                 </Border.Effect>
                 <Label FontFamily="Druk Cyr"
-                   FontSize="14"
-                   Foreground="#FFFFFF"
-                   Content="Drop-Down"
-                   VerticalAlignment="Center"
-                   HorizontalAlignment="Center"></Label>
+                       FontSize="14"
+                       Foreground="#FFFFFF"
+                       Content="Drop-Down"
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Center"></Label>
             </Border>
         </Grid>
 
 
         <Grid Grid.Row="0" Grid.Column="2"
-          Width="234" Height="150">
-            <Border Width="219" Height="136"
-                VerticalAlignment="Bottom"
-                HorizontalAlignment="Right"
-                Background="#540797"
-                CornerRadius="15">
-                
-            </Border>
-
-            <Border CornerRadius="10" 
-                Background="#540797"
-                Width="180"
-                Height="30"
-                VerticalAlignment="Top"
-                HorizontalAlignment="Left">
-                <Border.Effect>
-                    <DropShadowEffect Color="#000000"
-                          Direction="320"
-                          BlurRadius="15"
-                          ShadowDepth="3"
-                          Opacity="0.7"/>
-                </Border.Effect>
-                <Label FontFamily="Druk Cyr"
-                   FontSize="14"
-                   Foreground="#FFFFFF"
-                   Content="Дополнительно"
-                   VerticalAlignment="Center"
-                   HorizontalAlignment="Center"></Label>
-            </Border>
-
-            <Canvas Width="219" Height="24" Margin="15,126,0,0">
-                <Image Source="/Images/Settings/Cloud_Block_3.png"
-                   Width="219"
-                   Height="24"
-                   RenderOptions.BitmapScalingMode="HighQuality"></Image>
-            </Canvas>
-        </Grid>
-
-
-        <Grid Grid.Row="2" Grid.Column="2"
-            Width="234" Height="150">
+              Width="234" Height="150">
             <Border Width="219" Height="136"
                     VerticalAlignment="Bottom"
                     HorizontalAlignment="Right"
@@ -140,30 +234,70 @@
             </Border>
 
             <Border CornerRadius="10" 
-                Background="#540797"
-                Width="180"
-                Height="30"
-                VerticalAlignment="Top"
-                HorizontalAlignment="Left">
+                    Background="#540797"
+                    Width="180"
+                    Height="30"
+                    VerticalAlignment="Top"
+                    HorizontalAlignment="Left">
                 <Border.Effect>
                     <DropShadowEffect Color="#000000"
-                                  Direction="320"
-                                  BlurRadius="15"
-                                  ShadowDepth="3"
-                                  Opacity="0.7"/>
+                              Direction="320"
+                              BlurRadius="15"
+                              ShadowDepth="3"
+                              Opacity="0.7"/>
                 </Border.Effect>
                 <Label FontFamily="Druk Cyr"
-                   FontSize="14"
-                   Foreground="#FFFFFF"
-                   Content="Сброс"
-                   VerticalAlignment="Center"
-                   HorizontalAlignment="Center"></Label>
+                       FontSize="14"
+                       Foreground="#FFFFFF"
+                       Content="Дополнительно"
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Center"></Label>
+            </Border>
+
+            <Canvas Width="219" Height="24" Margin="15,126,0,0">
+                <Image Source="/Images/Settings/Cloud_Block_3.png"
+                       Width="219"
+                       Height="24"
+                       RenderOptions.BitmapScalingMode="HighQuality"></Image>
+            </Canvas>
+        </Grid>
+
+
+        <Grid Grid.Row="2" Grid.Column="2"
+              Width="234" Height="150">
+            <Border Width="219" Height="136"
+                    VerticalAlignment="Bottom"
+                    HorizontalAlignment="Right"
+                    Background="#540797"
+                    CornerRadius="15">
+                
+            </Border>
+
+            <Border CornerRadius="10" 
+                    Background="#540797"
+                    Width="180"
+                    Height="30"
+                    VerticalAlignment="Top"
+                    HorizontalAlignment="Left">
+                <Border.Effect>
+                    <DropShadowEffect Color="#000000"
+                                      Direction="320"
+                                      BlurRadius="15"
+                                      ShadowDepth="3"
+                                      Opacity="0.7"/>
+                </Border.Effect>
+                <Label FontFamily="Druk Cyr"
+                       FontSize="14"
+                       Foreground="#FFFFFF"
+                       Content="Сброс"
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Center"></Label>
             </Border>
 
             <Canvas Width="15" Height="136" Margin="208,14,11,0">
                 <Image Width="15" Height="136"
-                   Source="/Images/Settings/Girlyanda.png"
-                   RenderOptions.BitmapScalingMode="HighQuality"></Image>
+                       Source="/Images/Settings/Girlyanda.png"
+                       RenderOptions.BitmapScalingMode="HighQuality"></Image>
             </Canvas>
         </Grid>
     </Grid>

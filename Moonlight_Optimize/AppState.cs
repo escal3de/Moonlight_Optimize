@@ -26,6 +26,8 @@ namespace Moonlight_Optimize
         public OptimizeLevel OptimizeLevel { get; set; } = OptimizeLevel.Low;
         public SettingsResetVariable ResetVariable { get; set; } = SettingsResetVariable.Config;
         public string SettingsActivePage { get; set; } = "SettingsPage";
+        public bool SettingsAnimationMode { get; set; } = false;
+        public bool SettingsSoundMode { get; set; } = false;
     }
 
     public static class AppState
@@ -44,6 +46,8 @@ namespace Moonlight_Optimize
         public static OptimizeLevel OptimizeLevel { get; set; } = OptimizeLevel.Low;
         public static SettingsResetVariable ResetVariable { get; set; } = SettingsResetVariable.Config;
         public static string SettingsActivePage { get; set; } = "SettingsPage";
+        public static bool SettingsAnimationMode { get; set; } = false;
+        public static bool SettingsSoundMode { get; set; } = false;
 
         public static AppSettings ToSerializable()
         {
@@ -62,7 +66,9 @@ namespace Moonlight_Optimize
                 SettingsVideoCard = SettingsVideoCard,
                 OptimizeLevel = OptimizeLevel,
                 ResetVariable = ResetVariable,
-                SettingsActivePage = SettingsActivePage
+                SettingsActivePage = SettingsActivePage,
+                SettingsAnimationMode = SettingsAnimationMode,
+                SettingsSoundMode = SettingsSoundMode,
             };
         }
 
@@ -83,7 +89,9 @@ namespace Moonlight_Optimize
                 SettingsVideoCard = "NVIDIA",
                 OptimizeLevel = OptimizeLevel.Low,
                 ResetVariable = SettingsResetVariable.Config,
-                SettingsActivePage = SettingsActivePage
+                SettingsActivePage = SettingsActivePage,
+                SettingsAnimationMode = SettingsAnimationMode,
+                SettingsSoundMode = SettingsSoundMode,
             };
         }
 
@@ -105,6 +113,8 @@ namespace Moonlight_Optimize
             OptimizeLevel = settings.OptimizeLevel;
             ResetVariable = settings.ResetVariable;
             SettingsActivePage = settings.SettingsActivePage;
+            SettingsAnimationMode = settings.SettingsAnimationMode;
+            SettingsSoundMode = settings.SettingsSoundMode;
         }
     }
 }

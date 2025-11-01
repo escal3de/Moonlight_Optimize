@@ -14,7 +14,6 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Navigation;
 using System.IO;
-using System.Threading.Tasks;
 
 namespace Moonlight_Optimize
 {
@@ -29,7 +28,7 @@ namespace Moonlight_Optimize
             MainFrame.Navigated += SaveActualSettingsPage;
             Border_Add.Visibility = Visibility.Hidden;
             MainFrame.Navigate(new MainPage());
-            Opacity = AppState.WindowOpacity; // сделать регулировку в настройках для прозрачности
+            Opacity = AppState.WindowOpacity;
         }
 
         private async void ScrollBorderAddEvent(object sender, NavigationEventArgs e)

@@ -353,11 +353,21 @@
                                                           ShadowDepth="0"
                                                           Opacity="0.5"/>
                                     </Button.Effect>
+                                    
                                     <Button.Resources>
                                         <Style TargetType="Border">
                                             <Setter Property="CornerRadius" Value="10"></Setter>
                                         </Style>
                                     </Button.Resources>
+
+                                    <Button.ToolTip>
+                                        <ToolTip Content="Определенный статус можно получить, выполнив событие. Например: протестировал проект - получил статус “Тестер”." 
+                                                 Placement="Right"
+                                                 Background="#3B016E"
+                                                 Foreground="White"
+                                                 BorderBrush="#540797"/>
+                                    </Button.ToolTip>
+
                                     <Image Source="/Images/Icons/Question_Icon.png"
                                            Width="27" Height="27"
                                            RenderOptions.BitmapScalingMode="HighQuality"></Image>

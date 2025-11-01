@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Moonlight_Optimize.DialogBoxes;
+using Moonlight_Optimize.Pages.Plugins.PluginsExtension;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows;
@@ -22,6 +24,12 @@ namespace Moonlight_Optimize.Pages.Plugins
         public PluginsPage()
         {
             InitializeComponent();
+
+            if (Application.Current.MainWindow is MainWindow mainWindow)
+            {
+                mainWindow.BorderAdd_Button.Click -= BorderAddButton_Handler;
+                mainWindow.BorderAdd_Button.Click += BorderAddButton_Handler;
+            }
         }
 
         private async void AnimationBorderAdd(int fromMargin, int toMargin, int fromOpacity, int toOpacity)
@@ -85,8 +93,8 @@ namespace Moonlight_Optimize.Pages.Plugins
         private void ButtonPluginCrossair_Click(object sender, RoutedEventArgs e)
         {
             ChangeInformationInBorderAdd(
-                @"/Images/Plugins/Crosshair.png", 
-                "Прицел", 
+                @"/Images/Plugins/Crosshair.png",
+                "Прицел",
                 "Данный плагин позволяет вам сделать кастомный прицел, который не повлияет на производительность.\nПоверх окон.");
 
             if (Application.Current.MainWindow is MainWindow mainWindow && mainWindow.Border_Add.Visibility == Visibility.Visible)
@@ -97,7 +105,7 @@ namespace Moonlight_Optimize.Pages.Plugins
                 }
             }
 
-            else ActivateBorderAdd(); 
+            else ActivateBorderAdd();
 
             activeButton = ButtonPluginCrossair;
         }
@@ -105,7 +113,7 @@ namespace Moonlight_Optimize.Pages.Plugins
         private void ButtonPluginTimeInGame_Click(object sender, RoutedEventArgs e)
         {
             ChangeInformationInBorderAdd(
-                @"/Images/Plugins/Time_In_Game.png", 
+                @"/Images/Plugins/Time_In_Game.png",
                 "Время",
                 "Показывает количество времени, проведенной в игре.\nПоверх окон.");
 
@@ -160,6 +168,34 @@ namespace Moonlight_Optimize.Pages.Plugins
             else ActivateBorderAdd();
 
             activeButton = ButtonPluginPerfomance;
+        }
+
+        bool pluginIsActive = false;
+        private void BorderAddButton_Handler(object sender, RoutedEventArgs e)
+        {
+            if (Application.Current.MainWindow is MainWindow mainWindow)
+            {
+                if (activeButton == ButtonPluginCrossair)
+                {
+                    using (var crossair = new Crossair())
+                    {
+                        if (!pluginIsActive)
+                        {
+                            crossair.Show();
+                        }
+
+                        else crossair.Close();
+                    }
+                }
+
+                else
+                {
+                    new ErrorDialog("Такой кнопки нетку").ShowDialog();
+                }
+
+                mainWindow.BorderAdd_Button.Content = "ОТКЛЮЧИТЬ";
+                pluginIsActive = !pluginIsActive;
+            }
         }
     }
 }

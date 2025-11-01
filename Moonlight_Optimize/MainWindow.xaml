@@ -537,7 +537,8 @@
                                    Opacity="0.7"></TextBlock>
                     </Grid>
 
-                    <Button Grid.Row="3"
+                    <Button x:Name="BorderAdd_Button"
+                            Grid.Row="3"
                             Height="50"
                             Background="#540797"
                             Style="{StaticResource NoHoverButton}"

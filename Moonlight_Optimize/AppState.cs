@@ -1,5 +1,6 @@
 ﻿using Moonlight_Optimize.Games;
 using Moonlight_Optimize.Pages;
+using Moonlight_Optimize.Pages.Plugins.PluginsExtension;
 using Moonlight_Optimize.Pages.Settings;
 using System;
 using System.Collections.Generic;
@@ -7,6 +8,7 @@ using System.Configuration;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 
 namespace Moonlight_Optimize
 {
@@ -48,6 +50,11 @@ namespace Moonlight_Optimize
         public static string SettingsActivePage { get; set; } = "SettingsPage";
         public static bool SettingsAnimationMode { get; set; } = false;
         public static bool SettingsSoundMode { get; set; } = false;
+        public static string? PluginsButtonTurnContent { get; set; } 
+        public static Crossair? CrossairInstance { get; set; }
+        public static FPS? FpsInstance { get; set; }
+        public static bool CrossairIsActive { get; set; } = false;
+        public static bool FpsIsActive { get; set; } = false;
 
         public static AppSettings ToSerializable()
         {
@@ -115,6 +122,49 @@ namespace Moonlight_Optimize
             SettingsActivePage = settings.SettingsActivePage;
             SettingsAnimationMode = settings.SettingsAnimationMode;
             SettingsSoundMode = settings.SettingsSoundMode;
+        }
+    }
+
+    public class AppColors
+    {
+        public SolidColorBrush MainColor { get; set; } = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#540797"));
+        public SolidColorBrush MainDarkColor { get; set; } = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#3B016E"));
+        public SolidColorBrush DarkPurple { get; set; } = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#6A1E9E"));
+    }
+
+    public static class AppStateColors
+    {
+        public static SolidColorBrush MainColor { get; set; } = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#540797"));
+        public static SolidColorBrush MainDarkColor { get; set; } = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#3B016E"));
+        public static SolidColorBrush DarkPurple { get; set; } = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#6A1E9E"));
+
+        public static AppColors ToSerializable()
+        {
+            return new AppColors
+            {
+                MainColor = MainColor,
+                MainDarkColor = MainDarkColor,
+                DarkPurple = DarkPurple
+            };
+        }
+
+        public static AppColors ToReset()
+        {
+            return new AppColors
+            {
+                MainColor = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#540797")),
+                MainDarkColor = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#3B016E")),
+                DarkPurple = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#6A1E9E"))
+            };
+        }
+
+        public static void LoadFrom(AppColors colors)
+        {
+            if (colors == null) return;
+
+            MainColor = colors.MainColor;
+            MainDarkColor = colors.MainDarkColor;
+            DarkPurple = colors.DarkPurple;
         }
     }
 }

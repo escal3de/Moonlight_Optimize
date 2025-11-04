@@ -16,22 +16,60 @@ using System.Windows.Shapes;
 
 namespace Moonlight_Optimize.Pages.Plugins
 {
+    public class SetContetButtonsArgs : EventArgs
+    {
+        private string newContent { get; set; }
+
+        public SetContetButtonsArgs(string newContent)
+        {
+            this.newContent = newContent;
+        }
+    }
+
     /// <summary>
     /// Логика взаимодействия для PluginsPage.xaml
     /// </summary>
     public partial class PluginsPage : Page
     {
+        public event EventHandler<SetContetButtonsArgs> ContentHandler;
+
         public PluginsPage()
         {
             InitializeComponent();
 
             if (Application.Current.MainWindow is MainWindow mainWindow)
             {
-                mainWindow.BorderAdd_Button.Click -= BorderAddButton_Handler;
-                mainWindow.BorderAdd_Button.Click += BorderAddButton_Handler;
+                mainWindow.BorderAdd_ButtonTurn.Click -= BorderAddButton_Handler;
+                mainWindow.BorderAdd_ButtonTurn.Click += BorderAddButton_Handler;
+            }
+
+            ContentHandler += SetContentButtons;
+        }
+
+        private void SetContentButtons(object sender, SetContetButtonsArgs e)
+        {
+            if (Application.Current.MainWindow is MainWindow mainWindow)
+            {
+                if (activeButton == ButtonPluginCrossair)
+                {
+                    AppState.PluginsButtonTurnContent = AppState.CrossairIsActive ? "ОТКЛЮЧИТЬ" : "ВКЛЮЧИТЬ";
+                }
+
+                else if (activeButton == ButtonPluginFPS)
+                {
+                    AppState.PluginsButtonTurnContent = AppState.FpsIsActive ? "ОТКЛЮЧИТЬ" : "ВКЛЮЧИТЬ";
+                }
+
+                else
+                {
+                    AppState.PluginsButtonTurnContent = "ВКЛЮЧИТЬ";
+                }
+
+                mainWindow.BorderAdd_ButtonTurn.Content = AppState.PluginsButtonTurnContent;
             }
         }
 
+        bool isActive = true;
         private async void AnimationBorderAdd(int fromMargin, int toMargin, int fromOpacity, int toOpacity)
         {
             if (Application.Current.MainWindow is MainWindow mainWindow)
@@ -59,7 +97,6 @@ namespace Moonlight_Optimize.Pages.Plugins
             }
         }
 
-        bool isActive = true;
         private async void ActivateBorderAdd()
         {
             if (Application.Current.MainWindow is MainWindow mainWindow)
@@ -79,13 +116,21 @@ namespace Moonlight_Optimize.Pages.Plugins
             }
         }
 
-        private void ChangeInformationInBorderAdd(string imagePath, string label, string textBlock)
+        private void ChangeInformationInBorderAdd(Button button, string imagePath, string label, string textBlock)
         {
             if (Application.Current.MainWindow is MainWindow mainWindow)
             {
                 mainWindow.BorderAdd_Image.Source = new BitmapImage(new Uri(imagePath, UriKind.RelativeOrAbsolute));
                 mainWindow.BorderAdd_Label.Content = label;
                 mainWindow.BorderAdd_TextBlock.Text = textBlock;
+
+                if (mainWindow.Border_Add.Visibility != Visibility.Visible || activeButton == button)
+                {
+                    ActivateBorderAdd();
+                }
+
+                activeButton = button;
+                ContentHandler?.Invoke(this, new SetContetButtonsArgs(""));
             }
         }
 
@@ -93,108 +138,96 @@ namespace Moonlight_Optimize.Pages.Plugins
         private void ButtonPluginCrossair_Click(object sender, RoutedEventArgs e)
         {
             ChangeInformationInBorderAdd(
+                ButtonPluginCrossair,
                 @"/Images/Plugins/Crosshair.png",
                 "Прицел",
                 "Данный плагин позволяет вам сделать кастомный прицел, который не повлияет на производительность.\nПоверх окон.");
-
-            if (Application.Current.MainWindow is MainWindow mainWindow && mainWindow.Border_Add.Visibility == Visibility.Visible)
-            {
-                if (activeButton == ButtonPluginCrossair)
-                {
-                    ActivateBorderAdd();
-                }
-            }
-
-            else ActivateBorderAdd();
-
-            activeButton = ButtonPluginCrossair;
         }
 
         private void ButtonPluginTimeInGame_Click(object sender, RoutedEventArgs e)
         {
             ChangeInformationInBorderAdd(
+                ButtonPluginTimeInGame,
                 @"/Images/Plugins/Time_In_Game.png",
                 "Время",
                 "Показывает количество времени, проведенной в игре.\nПоверх окон.");
-
-            if (Application.Current.MainWindow is MainWindow mainWindow && mainWindow.Border_Add.Visibility == Visibility.Visible)
-            {
-                if (activeButton == ButtonPluginTimeInGame)
-                {
-                    ActivateBorderAdd();
-                }
-            }
-
-            else ActivateBorderAdd();
-
-            activeButton = ButtonPluginTimeInGame;
         }
 
         private void ButtonPluginFPS_Click(object sender, RoutedEventArgs e)
         {
             ChangeInformationInBorderAdd(
+                ButtonPluginFPS,
                 @"/Images/Plugins/FPS.png",
                 "FPS",
                 "Плагин, который показывает количество кадров в секунду (FPS).\nПоверх окон.");
-
-            if (Application.Current.MainWindow is MainWindow mainWindow && mainWindow.Border_Add.Visibility == Visibility.Visible)
-            {
-                if (activeButton == ButtonPluginFPS)
-                {
-                    ActivateBorderAdd();
-                }
-            }
-
-            else ActivateBorderAdd();
-
-            activeButton = ButtonPluginFPS;
         }
 
         private void ButtonPluginPerfomance_Click(object sender, RoutedEventArgs e)
         {
             ChangeInformationInBorderAdd(
+                ButtonPluginPerfomance,
                 @"/Images/Plugins/Perfomance.png",
                 "Показатели",
                 "Плагин, показывающий нагрузку и показатели системы (CPU, GPU).\nПоверх окон.");
-
-            if (Application.Current.MainWindow is MainWindow mainWindow && mainWindow.Border_Add.Visibility == Visibility.Visible)
-            {
-                if (activeButton == ButtonPluginPerfomance)
-                {
-                    ActivateBorderAdd();
-                }
-            }
-
-            else ActivateBorderAdd();
-
-            activeButton = ButtonPluginPerfomance;
         }
 
-        bool pluginIsActive = false;
         private void BorderAddButton_Handler(object sender, RoutedEventArgs e)
         {
             if (Application.Current.MainWindow is MainWindow mainWindow)
             {
                 if (activeButton == ButtonPluginCrossair)
                 {
-                    using (var crossair = new Crossair())
+                    if (!AppState.CrossairIsActive)
                     {
-                        if (!pluginIsActive)
+                        mainWindow.Closed += (sender, e) =>
                         {
-                            crossair.Show();
-                        }
+                            AppState.CrossairInstance?.Close();
+                        };
 
-                        else crossair.Close();
+                        AppState.CrossairInstance = new Crossair();
+                        AppState.CrossairInstance.Show();
+                        AppState.CrossairIsActive = true;
+                        AppState.PluginsButtonTurnContent = "ОТКЛЮЧИТЬ";
+                    }
+
+                    else
+                    {
+                        AppState.CrossairInstance?.Close();
+                        AppState.CrossairIsActive = false;
+                        AppState.PluginsButtonTurnContent = "ВКЛЮЧИТЬ";
+                    }
+                }
+
+                else if (activeButton == ButtonPluginFPS)
+                {
+                    if (!AppState.FpsIsActive)
+                    {
+                        mainWindow.Closed += (sender, e) =>
+                        {
+                            AppState.FpsInstance?.Close();
+                        };
+
+                        AppState.FpsInstance = new FPS();
+                        AppState.FpsInstance.Show();
+                        AppState.FpsIsActive = true;
+                        AppState.PluginsButtonTurnContent = "ОТКЛЮЧИТЬ";
+                    }
+
+                    else
+                    {
+                        AppState.FpsInstance?.Close();
+                        AppState.FpsIsActive = false;
+                        AppState.PluginsButtonTurnContent = "ВКЛЮЧИТЬ";
                     }
                 }
 
                 else
                 {
-                    new ErrorDialog("Такой кнопки нетку").ShowDialog();
+                    new ErrorDialog("Такой кнопки нету").ShowDialog();
+                    AppState.PluginsButtonTurnContent = "ВКЛЮЧИТЬ";
                 }
 
-                mainWindow.BorderAdd_Button.Content = "ОТКЛЮЧИТЬ";
-                pluginIsActive = !pluginIsActive;
+                mainWindow.BorderAdd_ButtonTurn.Content = AppState.PluginsButtonTurnContent;
             }
         }
     }

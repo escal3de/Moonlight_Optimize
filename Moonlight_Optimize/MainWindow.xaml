@@ -537,22 +537,49 @@
                                    Opacity="0.7"></TextBlock>
                     </Grid>
 
-                    <Button x:Name="BorderAdd_Button"
-                            Grid.Row="3"
-                            Height="50"
-                            Background="#540797"
-                            Style="{StaticResource NoHoverButton}"
-                            Cursor="Hand"
-                            Content="ИСПОЛЬЗОВАТЬ"
-                            FontFamily="Druk Cyr"
-                            FontSize="12"
-                            Foreground="#FFFFFF">
-                        <Button.Resources>
-                            <Style TargetType="Border">
-                                <Setter Property="CornerRadius" Value="15"></Setter>
-                            </Style>
-                        </Button.Resources>
-                    </Button>
+                    <Grid Grid.Row="3">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"></ColumnDefinition>
+                            <ColumnDefinition Width="50"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="BorderAdd_ButtonTurn"
+                                Height="50"
+                                Width="145"
+                                HorizontalAlignment="Left"
+                                Grid.Column="0"
+                                Background="#540797"
+                                Style="{StaticResource NoHoverButton}"
+                                Cursor="Hand"
+                                Content="ВКЛЮЧИТЬ"
+                                FontFamily="Druk Cyr"
+                                FontSize="12"
+                                Foreground="#FFFFFF">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="15"></Setter>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+
+                        <Button x:Name="BorderAdd_ButtonSettings"
+                                Height="50"
+                                Width="50"
+                                HorizontalAlignment="Right"
+                                Grid.Column="1"
+                                Background="#540797"
+                                Style="{StaticResource NoHoverButton}"
+                                Cursor="Hand">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="15"></Setter>
+                                </Style>
+                            </Button.Resources>
+
+                            <Image Source="/Images/Icons/Settings_Menu_Icon.png"
+                                   Width="40" Height="40"
+                                   RenderOptions.BitmapScalingMode="HighQuality"></Image>
+                        </Button>
+                    </Grid>
                 </Grid>
             </Border>
         </Canvas>

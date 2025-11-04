@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:Moonlight_Optimize.Pages.Plugins.PluginsExtension"
         AllowsTransparency="True" Background="Transparent" WindowStyle="None" ShowInTaskbar="False" WindowStartupLocation="CenterScreen"
+        Topmost="True"
         Title="Crossair" Height="50" Width="50">
     <Grid>
         <Canvas Width="200" Height="200" HorizontalAlignment="Center" VerticalAlignment="Center">

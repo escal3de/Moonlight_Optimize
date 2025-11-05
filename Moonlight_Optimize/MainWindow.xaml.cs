@@ -305,6 +305,27 @@ namespace Moonlight_Optimize
             }
         }
 
+        private void AnimationForScrollWindow()
+        {
+            DoubleAnimation opacityAnimation = new DoubleAnimation
+            {
+                To = 0,
+                Duration = TimeSpan.FromSeconds(0.3),
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
+                FillBehavior = FillBehavior.Stop
+            };
+
+            opacityAnimation.Completed += (sender, e) =>
+            {
+                WindowState = WindowState.Minimized;
+                Border_Main.Opacity = 1;
+            };
+
+            Border_Main.BeginAnimation(OpacityProperty, opacityAnimation);
+        }
+
+
+        // ---------------------- NAVIGATION ----------------------
         private void Button_Main_Menu_Swipe_Click(object sender, RoutedEventArgs e)
         {
             MainFrame.Navigate(new MainPage());
@@ -348,9 +369,11 @@ namespace Moonlight_Optimize
             MainFrameButtons.Source = new Uri("Pages/Account/AccountPageButtons.xaml", UriKind.Relative);
             AnimationBetweenSwipe("Account");
         }
+        // --------------------------------------------------------
 
 
 
+        // ---------------------- SOCIALS ----------------------
         private void YoutubeLinkButton_Click(object sender, RoutedEventArgs e)
             => OpenURL("https://www.youtube.com/@escal3de");
 
@@ -359,21 +382,22 @@ namespace Moonlight_Optimize
 
         private void TelegramLinkButton_Click(object sender, RoutedEventArgs e)
             => OpenURL("https://t.me/escal3deit");
+        // -----------------------------------------------------
 
-        private void ScrollButton_Click(object sender, RoutedEventArgs e)
-        {
-            WindowState = WindowState.Minimized;
-        }
+
+
+        private async void ScrollButton_Click(object sender, RoutedEventArgs e)
+            => AnimationForScrollWindow();
+
         private async void CloseButton_Click(object sender, RoutedEventArgs e)
         {
             AnimationMainWindowOpacity(false);
             await Task.Delay(500);
             Close();
         }
+
         private void Border_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            DragMove();
-        }
+            => DragMove();
 
 
 

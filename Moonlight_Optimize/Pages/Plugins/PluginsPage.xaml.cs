@@ -116,7 +116,7 @@ namespace Moonlight_Optimize.Pages.Plugins
             }
         }
 
-        private void ChangeInformationInBorderAdd(Button button, string imagePath, string label, string textBlock)
+        private async void ChangeInformationInBorderAdd(Button button, string imagePath, string label, string textBlock)
         {
             if (Application.Current.MainWindow is MainWindow mainWindow)
             {

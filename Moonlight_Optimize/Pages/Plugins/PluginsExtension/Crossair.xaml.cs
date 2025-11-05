@@ -29,6 +29,8 @@ namespace Moonlight_Optimize.Pages.Plugins.PluginsExtension
         static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int X, int Y, int cx, int cy, uint uFlags);
 
         private const int GWL_EXSTYLE = -20;
+        private const int WS_EX_TRANSPARENT = 0x00000020;
+        private const int WS_EX_LAYERED = 0x00080000;
         private const int WS_EX_TOOLWINDOW = 0x00000080;
         private static readonly IntPtr HWND_TOPMOST = new IntPtr(-1);
         private const uint SWP_NOSIZE = 0x0001;
@@ -37,6 +39,19 @@ namespace Moonlight_Optimize.Pages.Plugins.PluginsExtension
         public Crossair()
         {
             InitializeComponent();
+            SetPosition();
+        }
+
+        private void SetPosition()
+        {
+            Dispatcher.BeginInvoke(new Action(() =>
+            {
+                double screenWidth = SystemParameters.WorkArea.Width;
+                double screenHeight = SystemParameters.WorkArea.Height;
+
+                Left = (screenWidth - ActualWidth) / 2;
+                Top = (screenHeight - ActualHeight) / 2 + 24;
+            }), System.Windows.Threading.DispatcherPriority.Loaded);
         }
 
         protected override void OnSourceInitialized(EventArgs e)
@@ -44,11 +59,13 @@ namespace Moonlight_Optimize.Pages.Plugins.PluginsExtension
             base.OnSourceInitialized(e);
 
             var helper = new WindowInteropHelper(this);
+            var handle = helper.Handle;
 
-            int extendedStyle = GetWindowLong(helper.Handle, GWL_EXSTYLE);
-            SetWindowLong(helper.Handle, GWL_EXSTYLE, extendedStyle | WS_EX_TOOLWINDOW);
+            int style = GetWindowLong(handle, GWL_EXSTYLE);
+            style |= WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_TOOLWINDOW;
+            SetWindowLong(handle, GWL_EXSTYLE, style);
 
-            SetWindowPos(helper.Handle, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOMOVE);
+            SetWindowPos(handle, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOMOVE);
         }
     }
 }

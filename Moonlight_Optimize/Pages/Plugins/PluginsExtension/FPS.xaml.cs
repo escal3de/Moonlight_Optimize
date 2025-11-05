@@ -1,6 +1,7 @@
 ﻿using Moonlight_Optimize.Tools;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows;
@@ -30,15 +31,37 @@ namespace Moonlight_Optimize.Pages.Plugins.PluginsExtension
         static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int X, int Y, int cx, int cy, uint uFlags);
 
         private const int GWL_EXSTYLE = -20;
+        private const int WS_EX_TRANSPARENT = 0x00000020;
+        private const int WS_EX_LAYERED = 0x00080000;
         private const int WS_EX_TOOLWINDOW = 0x00000080;
         private static readonly IntPtr HWND_TOPMOST = new IntPtr(-1);
         private const uint SWP_NOSIZE = 0x0001;
         private const uint SWP_NOMOVE = 0x0002;
 
+        private readonly FPSCounter _fpsCounter;
+
         public FPS()
         {
             InitializeComponent();
             SetPosition();
+
+            _fpsCounter = new FPSCounter();
+            _fpsCounter.FPSUpdated += OnFPSUpdated;
+
+            CompositionTarget.Rendering += OnRendering;
+        }
+
+        private void OnRendering(object? sender, EventArgs e)
+        {
+            _fpsCounter.IncrementFrame();
+        }
+
+        private void OnFPSUpdated(double fps)
+        {
+            Dispatcher.BeginInvoke(() =>
+            {
+                FPS_Label.Content = Convert.ToInt32(fps);
+            });
         }
 
         private void SetPosition()
@@ -57,10 +80,18 @@ namespace Moonlight_Optimize.Pages.Plugins.PluginsExtension
             var helper = new WindowInteropHelper(this);
             var handle = helper.Handle;
 
-            int newStyle = WS_EX_TOOLWINDOW;
-            SetWindowLong(handle, GWL_EXSTYLE, newStyle);
+            int style = GetWindowLong(handle, GWL_EXSTYLE);
+            style |= WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_TOOLWINDOW;
+            SetWindowLong(handle, GWL_EXSTYLE, style);
 
             SetWindowPos(handle, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOMOVE);
+        }
+
+        protected override void OnClosed(EventArgs e)
+        {
+            _fpsCounter?.Dispose();
+            CompositionTarget.Rendering -= OnRendering;
+            base.OnClosed(e);
         }
     }
 }

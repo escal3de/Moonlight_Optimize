@@ -1,21 +1,19 @@
-﻿<Window x:Class="Moonlight_Optimize.Pages.Plugins.PluginsExtension.FPS"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        WindowStyle="None" AllowsTransparency="True" ResizeMode="NoResize" Background="Transparent"
-        ShowInTaskbar="False"
-        Width="200" Height="100"
-        Title="FPS">
+﻿<UserControl x:Class="Moonlight_Optimize.Pages.Plugins.PluginsExtension.FPS"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent"
+             Width="150" Height="50">
     <Border CornerRadius="20"
             ClipToBounds="True"
             Background="#B3500096"
             BorderBrush="#540797"
             BorderThickness="3">
         <Label x:Name="FPS_Label"
-               FontSize="30"
+               FontSize="25"
                FontFamily="Druk Cyr"
                Foreground="#FFFFFF"
                Content="-"
                HorizontalAlignment="Center"
-               VerticalAlignment="Center"></Label>
+               VerticalAlignment="Center"/>
     </Border>
-</Window>
+</UserControl>

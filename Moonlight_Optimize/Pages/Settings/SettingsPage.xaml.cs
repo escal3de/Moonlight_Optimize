@@ -28,7 +28,6 @@ namespace Moonlight_Optimize.Pages
         public SettingsPage()
         {
             InitializeComponent();
-            LoadSettings();
             ApplyStates();
 
             DropdownListVideoCard.ItemsSource = new List<string>
@@ -50,33 +49,6 @@ namespace Moonlight_Optimize.Pages
                 "КАСТОМ",
                 "ВСЕ"
             };
-        }
-
-        private void LoadSettings()
-        {
-            string path = @"Saves\Settings.json";
-
-            if (!File.Exists(path))
-            {
-                new ErrorDialog("Файл сохранения \"Settings.json\" не был обнаружен").ShowDialog();
-                return;
-            }
-
-            try
-            {
-                string json = File.ReadAllText(path);
-                var settings = JsonSerializer.Deserialize<AppSettings>(json);
-
-                if (settings != null)
-                {
-                    AppState.LoadFrom(settings);
-                }
-            }
-
-            catch (Exception ex)
-            {
-                new ErrorDialog($"Непредвиденная ошибка во время загрузки: {ex.Message}").ShowDialog();
-            }
         }
 
         private void ApplyStates()

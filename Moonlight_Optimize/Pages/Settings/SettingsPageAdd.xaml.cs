@@ -25,41 +25,16 @@ namespace Moonlight_Optimize.Pages.Settings
         public SettingsPageAdd()
         {
             InitializeComponent();
-            LoadSettings();
             ApplyStates();
-        }
-
-        private void LoadSettings()
-        {
-            string path = @"Saves\Settings.json";
-
-            if (!File.Exists(path))
-            {
-                new ErrorDialog("Файл сохранения \"Settings.json\" не был обнаружен").ShowDialog();
-                return;
-            }
-
-            try
-            {
-                string json = File.ReadAllText(path);
-                var settings = JsonSerializer.Deserialize<AppSettings>(json);
-
-                if (settings != null)
-                {
-                    AppState.LoadFrom(settings);
-                }
-            }
-
-            catch (Exception ex)
-            {
-                new ErrorDialog($"Непредвиденная ошибка во время загрузки: {ex.Message}").ShowDialog();
-            }
         }
 
         private void ApplyStates()
         {
             SetSwitchState(SwitchAnimationModeBorder, LabelAnimationMode, AppState.SettingsAnimationMode);
             SetSwitchState(SwitchSoundModeBorder, LabelSoundMode, AppState.SettingsSoundMode);
+
+            OpacitySlider.Value = AppState.WindowOpacity;
+            LabelOpacitySlideValue.Content = AppState.WindowOpacity;
         }
 
         private void SetSwitchState(Border border, Label label, bool isOn)
@@ -153,6 +128,20 @@ namespace Moonlight_Optimize.Pages.Settings
         {
             AppState.SettingsSoundMode = !AppState.SettingsSoundMode;
             SwitchAnimation(SwitchSoundModeBorder, LabelSoundMode, AppState.SettingsSoundMode);
+        }
+
+        // ADD
+        private void Slider_ValueChanged(object sender, RoutedEventArgs e)
+        {
+            if (sender is Slider slider 
+                && LabelOpacitySlideValue != null 
+                && IsLoaded
+                && Application.Current.MainWindow is MainWindow mainWindow)
+            {
+                AppState.WindowOpacity = slider.Value;
+                mainWindow.Opacity = AppState.WindowOpacity;
+                LabelOpacitySlideValue.Content = slider.Value;
+            }
         }
     }
 }

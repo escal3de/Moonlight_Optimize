@@ -161,11 +161,11 @@
             </Border>
 
             <Border CornerRadius="10" 
-            Background="#540797"
-            Width="180"
-            Height="30"
-            VerticalAlignment="Top"
-            HorizontalAlignment="Left">
+                    Background="#540797"
+                    Width="180"
+                    Height="30"
+                    VerticalAlignment="Top"
+                    HorizontalAlignment="Left">
                 <Border.Effect>
                     <DropShadowEffect Color="#000000"
                               Direction="320"
@@ -174,18 +174,18 @@
                               Opacity="0.7"/>
                 </Border.Effect>
                 <Label FontFamily="Druk Cyr"
-               FontSize="14"
-               Foreground="#FFFFFF"
-               Content="Переключатели"
-               VerticalAlignment="Center"
-               HorizontalAlignment="Center"></Label>
+                       FontSize="14"
+                       Foreground="#FFFFFF"
+                       Content="Переключатели"
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Center"></Label>
             </Border>
 
             <Canvas>
                 <Image Width="218"
-               Source="/Images/Settings/HyrlyandInSwitch.png"
-               RenderOptions.BitmapScalingMode="HighQuality"
-               HorizontalAlignment="Center" Canvas.Left="16" Canvas.Top="129" VerticalAlignment="Top"/>
+                       Source="/Images/Settings/HyrlyandInSwitch.png"
+                       RenderOptions.BitmapScalingMode="HighQuality"
+                       HorizontalAlignment="Center" Canvas.Left="16" Canvas.Top="129" VerticalAlignment="Top"/>
             </Canvas>
         </Grid>
 
@@ -230,7 +230,101 @@
                     HorizontalAlignment="Right"
                     Background="#540797"
                     CornerRadius="15">
-                
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="20"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="30"></RowDefinition>
+                    </Grid.RowDefinitions>
+
+                    <Label x:Name="LabelOpacitySlide"
+                           FontFamily="Druk Cyr" 
+                           Grid.Row="1"
+                           FontSize="14"
+                           Foreground="#FFFFFF"
+                           Content="Прозрачность"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Left"
+                           Opacity="1"></Label>
+
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="120"></ColumnDefinition>
+                            <ColumnDefinition Width="*"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+                        
+                        <Slider x:Name="OpacitySlider"
+                                ValueChanged="Slider_ValueChanged"
+                                Minimum="0.3" 
+                                Maximum="1" 
+                                Value="1" 
+                                Width="100" 
+                                Height="25"
+                                TickFrequency="0.1"
+                                IsSnapToTickEnabled="True">
+                            <Slider.Resources>
+                                <Style TargetType="Slider">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Slider">
+                                                <Grid>
+                                                    <Border x:Name="TrackBackground" 
+                                                            Height="6" 
+                                                            Background="#E8E8E8" 
+                                                            CornerRadius="3"
+                                                            VerticalAlignment="Center"/>
+
+                                                    <Border x:Name="TrackProgress" 
+                                                            Height="6" 
+                                                            Background="#540797" 
+                                                            CornerRadius="3"
+                                                            VerticalAlignment="Center"
+                                                            HorizontalAlignment="Left"/>
+
+                                                    <Track x:Name="PART_Track">
+                                                        <Track.Thumb>
+                                                            <Thumb Background="#540797" 
+                                                                   BorderBrush="#333333" 
+                                                                   BorderThickness="1">
+                                                                <Thumb.Template>
+                                                                    <ControlTemplate>
+                                                                        <Border Background="{TemplateBinding Background}"
+                                                                                BorderBrush="{TemplateBinding BorderBrush}"
+                                                                                BorderThickness="{TemplateBinding BorderThickness}"
+                                                                                CornerRadius="8"
+                                                                                Width="16"
+                                                                                Height="16">
+                                                                            <Border.Effect>
+                                                                                <DropShadowEffect ShadowDepth="1" Opacity="0.4"/>
+                                                                            </Border.Effect>
+                                                                        </Border>
+                                                                    </ControlTemplate>
+                                                                </Thumb.Template>
+                                                            </Thumb>
+                                                        </Track.Thumb>
+                                                    </Track>
+                                                </Grid>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Slider.Resources>
+                        </Slider>
+                        
+                        <Label x:Name="LabelOpacitySlideValue"
+                               Grid.Column="1"
+                               FontFamily="Druk Cyr" 
+                               Grid.Row="1"
+                               FontSize="14"
+                               Foreground="#FFFFFF"
+                               Content="1"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Left"
+                               Opacity="1"></Label>
+                    </Grid>
+                </Grid>
             </Border>
 
             <Border CornerRadius="10" 

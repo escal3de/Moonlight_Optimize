@@ -57,7 +57,7 @@ namespace Moonlight_Optimize.Pages.Plugins
 
                 else if (activeButton == ButtonPluginFPS)
                 {
-                    AppState.PluginsButtonTurnContent = AppState.FpsIsActive ? "ОТКЛЮЧИТЬ" : "ВКЛЮЧИТЬ";
+                    AppState.PluginsButtonTurnContent = AppState.PluginsWindowIsActive ? "ОТКЛЮЧИТЬ" : "ВКЛЮЧИТЬ";
                 }
 
                 else
@@ -171,54 +171,63 @@ namespace Moonlight_Optimize.Pages.Plugins
                 "Плагин, показывающий нагрузку и показатели системы (CPU, GPU).\nПоверх окон.");
         }
 
+        #region Плагины / Обработка плагинов
+        private void TogglePlugin(Func<bool> isActive,
+                                Action createInstance,
+                                Action closeInstance,
+                                Action<bool> setIsActive)
+        {
+            if (isActive())
+            {
+                if (Application.Current.MainWindow is MainWindow mainWindow)
+                {
+                    mainWindow.Closed += (sender, e) => closeInstance();
+                }
+
+                createInstance();
+                setIsActive(true);
+                AppState.PluginsButtonTurnContent = "ОТКЛЮЧИТЬ";
+            }
+
+            else
+            {
+                closeInstance();
+                setIsActive(false);
+                AppState.PluginsButtonTurnContent = "ВКЛЮЧИТЬ";
+            }
+        }
+
         private void BorderAddButton_Handler(object sender, RoutedEventArgs e)
         {
+            AppState.PluginsWindow = new PluginsWindow();
+            AppState.PluginsWindow.Show();
+            AppState.PluginsWindow.Closed += (s, args) => AppState.PluginsWindow = null;
+
             if (Application.Current.MainWindow is MainWindow mainWindow)
             {
                 if (activeButton == ButtonPluginCrossair)
                 {
-                    if (!AppState.CrossairIsActive)
-                    {
-                        mainWindow.Closed += (sender, e) =>
+                    TogglePlugin
+                    (
+                        () => !AppState.CrossairIsActive,
+                        () =>
                         {
-                            AppState.CrossairInstance?.Close();
-                        };
-
-                        AppState.CrossairInstance = new Crossair();
-                        AppState.CrossairInstance.Show();
-                        AppState.CrossairIsActive = true;
-                        AppState.PluginsButtonTurnContent = "ОТКЛЮЧИТЬ";
-                    }
-
-                    else
-                    {
-                        AppState.CrossairInstance?.Close();
-                        AppState.CrossairIsActive = false;
-                        AppState.PluginsButtonTurnContent = "ВКЛЮЧИТЬ";
-                    }
+                            AppState.CrossairInstance = new Crossair();
+                            AppState.CrossairInstance.Show();
+                        },
+                        () => AppState.CrossairInstance?.Close(),
+                        isActive => AppState.CrossairIsActive = isActive
+                    );
                 }
 
                 else if (activeButton == ButtonPluginFPS)
                 {
-                    if (!AppState.FpsIsActive)
-                    {
-                        mainWindow.Closed += (sender, e) =>
-                        {
-                            AppState.FpsInstance?.Close();
-                        };
+                    AppState.PluginsWindow.AddPage(new FPS());
+                }
 
-                        AppState.FpsInstance = new FPS();
-                        AppState.FpsInstance.Show();
-                        AppState.FpsIsActive = true;
-                        AppState.PluginsButtonTurnContent = "ОТКЛЮЧИТЬ";
-                    }
-
-                    else
-                    {
-                        AppState.FpsInstance?.Close();
-                        AppState.FpsIsActive = false;
-                        AppState.PluginsButtonTurnContent = "ВКЛЮЧИТЬ";
-                    }
+                else if (activeButton == ButtonPluginPerfomance)
+                {
+                    AppState.PluginsWindow.AddPage(new FPS());
                 }
 
                 else
@@ -230,5 +239,6 @@ namespace Moonlight_Optimize.Pages.Plugins
                 mainWindow.BorderAdd_ButtonTurn.Content = AppState.PluginsButtonTurnContent;
             }
         }
+        #endregion
     }
 }

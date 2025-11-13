@@ -4,14 +4,16 @@
         xmlns:local="clr-namespace:Moonlight_Optimize.Pages.Plugins.PluginsExtension"
         AllowsTransparency="True" Background="Transparent" WindowStyle="None" ShowInTaskbar="False"
         WindowStartupLocation="CenterScreen"
-        Title="Crossair" Height="50" Width="50">
+        Title="Crossair" Height="30" Width="30">
     <Grid>
-        <Canvas Width="200" Height="200" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <Line X1="0" Y1="100" X2="200" Y2="100" 
-                  Stroke="White" StrokeThickness="1"/>
+        <Canvas Width="30" Height="30" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Line X1="30" Y1="15" X2="0" Y2="15"
+                  Stroke="#FFFFFF"
+                  StrokeThickness="1"></Line>
 
-            <Line X1="100" Y1="0" X2="100" Y2="200" 
-                  Stroke="White" StrokeThickness="1"/>
+            <Line X1="15" Y1="30" X2="15" Y2="0"
+                  Stroke="#FFFFFF"
+                  StrokeThickness="1"></Line>
         </Canvas>
     </Grid>
 </Window>

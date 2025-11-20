@@ -54,9 +54,9 @@ namespace Moonlight_Optimize
         public static bool SettingsSoundMode { get; set; } = false;
         public static string? PluginsButtonTurnContent { get; set; } 
         public static Crossair? CrossairInstance { get; set; }
-        public static PluginsWindow? PluginsWindow { get; set; }
+        public static FPS? FPSWindowInstance { get; set; }
         public static bool CrossairIsActive { get; set; } = false;
-        public static bool PluginsWindowIsActive { get; set; } = false;
+        public static bool FPSWindowIsActive { get; set; } = false;
 
         public static AppSettings ToSerializable()
         {

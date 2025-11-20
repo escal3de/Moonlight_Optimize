@@ -57,7 +57,7 @@ namespace Moonlight_Optimize.Pages.Plugins
 
                 else if (activeButton == ButtonPluginFPS)
                 {
-                    AppState.PluginsButtonTurnContent = AppState.PluginsWindowIsActive ? "ОТКЛЮЧИТЬ" : "ВКЛЮЧИТЬ";
+                    AppState.PluginsButtonTurnContent = AppState.FPSWindowIsActive ? "ОТКЛЮЧИТЬ" : "ВКЛЮЧИТЬ";
                 }
 
                 else
@@ -199,10 +199,6 @@ namespace Moonlight_Optimize.Pages.Plugins
 
         private void BorderAddButton_Handler(object sender, RoutedEventArgs e)
         {
-            AppState.PluginsWindow = new PluginsWindow();
-            AppState.PluginsWindow.Show();
-            AppState.PluginsWindow.Closed += (s, args) => AppState.PluginsWindow = null;
-
             if (Application.Current.MainWindow is MainWindow mainWindow)
             {
                 if (activeButton == ButtonPluginCrossair)
@@ -222,23 +218,38 @@ namespace Moonlight_Optimize.Pages.Plugins
 
                 else if (activeButton == ButtonPluginFPS)
                 {
-                    AppState.PluginsWindow.AddPage(new FPS());
+                    TogglePlugin
+                    (
+                        () => !AppState.FPSWindowIsActive,
+                        () =>
+                        {
+                            AppState.FPSWindowInstance = new FPS();
+                            AppState.FPSWindowInstance.Show();
+                        },
+                        () => AppState.FPSWindowInstance?.Close(),
+                        isActive => AppState.FPSWindowIsActive = isActive
+                    );
                 }
 
                 else if (activeButton == ButtonPluginPerfomance)
                 {
-                    AppState.PluginsWindow.AddPage(new FPS());
+                    
                 }
 
                 else
                 {
                     new ErrorDialog("Такой кнопки нету").ShowDialog();
                     AppState.PluginsButtonTurnContent = "ВКЛЮЧИТЬ";
+                    activeButton = null;
                 }
 
                 mainWindow.BorderAdd_ButtonTurn.Content = AppState.PluginsButtonTurnContent;
             }
         }
+        #endregion
+
+        #region Настройка плагинов
+
         #endregion
     }
 }

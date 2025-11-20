@@ -3,7 +3,10 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-        <Style TargetType="Button" x:Key="PlaySound">
+        <Style TargetType="Button" x:Key="Animation">
+            <EventSetter Event="Click" Handler="Button_Click"></EventSetter>
+        </Style>
+        <Style TargetType="Button" x:Key="PlaySound" BasedOn="{StaticResource Animation}">
             <EventSetter Event="Click" Handler="PlayButtonSound"/>
         </Style>
         <Style x:Key="NoHoverButton" TargetType="Button" BasedOn="{StaticResource PlaySound}">

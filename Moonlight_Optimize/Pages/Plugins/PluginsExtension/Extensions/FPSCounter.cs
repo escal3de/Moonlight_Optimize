@@ -16,8 +16,9 @@ public class FPSCounter : IDisposable
     {
         _timer = new DispatcherTimer(DispatcherPriority.Background)
         {
-            Interval = TimeSpan.FromSeconds(0.25)
+            Interval = TimeSpan.FromSeconds(1)
         };
+
         _timer.Tick += OnTimerTick;
         _timer.Start();
     }
@@ -26,18 +27,14 @@ public class FPSCounter : IDisposable
 
     private void OnTimerTick(object sender, EventArgs e)
     {
-        var elapsed = _stopwatch.Elapsed.TotalSeconds;
-        if (elapsed > 0)
-        {
-            _fps = _frameCount / elapsed;
-            _frameCount = 0;
-            _stopwatch.Restart();
-            FPSUpdated?.Invoke(_fps);
-        }
+        _fps = _frameCount;
+        _frameCount = 0;
+        FPSUpdated?.Invoke(_fps);
     }
 
     public void Dispose()
     {
         _timer?.Stop();
+        _timer?.Tick -= OnTimerTick;
     }
 }

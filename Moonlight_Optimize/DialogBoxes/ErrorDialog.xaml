@@ -51,17 +51,48 @@
                 </Button>
             </Grid>
 
-            <TextBlock Grid.Row="1"
-                       Opacity="0.7"
-                       x:Name="ProblemTextBlock"
-                       Text="$problem"
-                       FontFamily="Druk Cyr"
-                       FontSize="12"
-                       Foreground="#FFFFFF"
-                       TextWrapping="Wrap"
-                       Margin="10,5,10,5"
-                       HorizontalAlignment="Stretch"
-                       VerticalAlignment="Top"/>
+            <TextBox Grid.Row="1"
+         Opacity="0.7"
+         x:Name="ProblemTextBlock"
+         Text="$problem"
+         FontFamily="Druk Cyr"
+         FontSize="12"
+         Foreground="#FFFFFF"
+         Background="Transparent"
+         BorderThickness="0"
+         TextWrapping="Wrap"
+         Margin="10,5,10,5"
+         VerticalScrollBarVisibility="Auto"
+         HorizontalScrollBarVisibility="Disabled"
+         IsReadOnly="True"
+         Focusable="False"
+         Cursor="Arrow">
+                <TextBox.Resources>
+                    <Style TargetType="ScrollBar">
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="Width" Value="4"/>
+                    </Style>
+
+                    <Style TargetType="Thumb">
+                        <Setter Property="Background" Value="#FFFFFF"/>
+                        <Setter Property="Opacity" Value="0.3"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Thumb">
+                                    <Border Background="{TemplateBinding Background}"
+                                CornerRadius="2"/>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+
+                    <Style TargetType="RepeatButton">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                    </Style>
+                </TextBox.Resources>
+            </TextBox>
         </Grid>
     </Border>
 </Window>

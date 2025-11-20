@@ -140,7 +140,7 @@ namespace Moonlight_Optimize.Pages.Settings
             {
                 AppState.WindowOpacity = slider.Value;
                 mainWindow.Opacity = AppState.WindowOpacity;
-                LabelOpacitySlideValue.Content = slider.Value;
+                LabelOpacitySlideValue.Content = $"{slider.Value:F1}";
             }
         }
     }

@@ -55,6 +55,7 @@ namespace Moonlight_Optimize
             await Task.Delay(500);
 
             Border_Add.Visibility = Visibility.Collapsed;
+            AppState.BorderAddIsActive = true;
         }
 
         private Type? _previousPageType;
@@ -102,8 +103,6 @@ namespace Moonlight_Optimize
             {
                 AppState.SettingsActivePage = "SettingsPageAdd";
             }
-
-            Save();
         }
 
         private void OpenURL(string url)
@@ -629,33 +628,6 @@ namespace Moonlight_Optimize
                 CircleAnimation(CircleSettingsPageAdd, 1, 0.5);
 
                 MainFrame.Navigate(new SettingsPage());
-            }
-        }
-
-        private void Save()
-        {
-            string path = @"Saves\Settings.json";
-
-            if (!File.Exists(path))
-            {
-                new ErrorDialog("Файл сохранения \"Settings.json\" не был обнаружен").ShowDialog();
-                return;
-            }
-
-            try
-            {
-                var settings = AppState.ToSerializable();
-                string json = JsonSerializer.Serialize(settings, new JsonSerializerOptions
-                {
-                    WriteIndented = true,
-                });
-
-                File.WriteAllText(path, json);
-            }
-
-            catch (Exception ex)
-            {
-                new ErrorDialog($"Непредвиденная ошибка во время сохранения: {ex.Message}").ShowDialog();
             }
         }
 

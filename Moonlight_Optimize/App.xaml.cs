@@ -30,7 +30,7 @@ namespace Moonlight_Optimize
         {
             var scaleAnimation = new DoubleAnimation
             {
-                To = 0.9,
+                To = 0.91,
                 Duration = TimeSpan.FromMilliseconds(100),
                 AutoReverse = true
             };

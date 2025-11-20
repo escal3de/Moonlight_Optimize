@@ -31,7 +31,7 @@ namespace Moonlight_Optimize.Pages.Plugins
     /// </summary>
     public partial class PluginsPage : Page
     {
-        public event EventHandler<SetContetButtonsArgs> ContentHandler;
+        private event EventHandler<SetContetButtonsArgs> ContentHandler;
 
         public PluginsPage()
         {
@@ -50,12 +50,12 @@ namespace Moonlight_Optimize.Pages.Plugins
         {
             if (Application.Current.MainWindow is MainWindow mainWindow)
             {
-                if (activeButton == ButtonPluginCrossair)
+                if (AppState.ActiveButtonPlugin == ButtonPluginCrossair)
                 {
                     AppState.PluginsButtonTurnContent = AppState.CrossairIsActive ? "ОТКЛЮЧИТЬ" : "ВКЛЮЧИТЬ";
                 }
 
-                else if (activeButton == ButtonPluginFPS)
+                else if (AppState.ActiveButtonPlugin == ButtonPluginFPS)
                 {
                     AppState.PluginsButtonTurnContent = AppState.FPSWindowIsActive ? "ОТКЛЮЧИТЬ" : "ВКЛЮЧИТЬ";
                 }
@@ -69,7 +69,6 @@ namespace Moonlight_Optimize.Pages.Plugins
             }
         }
 
-        bool isActive = true;
         private async void AnimationBorderAdd(int fromMargin, int toMargin, int fromOpacity, int toOpacity)
         {
             if (Application.Current.MainWindow is MainWindow mainWindow)
@@ -93,7 +92,7 @@ namespace Moonlight_Optimize.Pages.Plugins
                 mainWindow.Border_Add.BeginAnimation(MarginProperty, thicknessAnimation);
                 mainWindow.Border_Add.BeginAnimation(OpacityProperty, doubleAnimation);
 
-                isActive = !isActive;
+                AppState.BorderAddIsActive = !AppState.BorderAddIsActive;
             }
         }
 
@@ -101,7 +100,7 @@ namespace Moonlight_Optimize.Pages.Plugins
         {
             if (Application.Current.MainWindow is MainWindow mainWindow)
             {
-                if (isActive)
+                if (AppState.BorderAddIsActive)
                 {
                     mainWindow.Border_Add.Visibility = Visibility.Visible;
                     AnimationBorderAdd(570, 820, 0, 1);
@@ -124,17 +123,16 @@ namespace Moonlight_Optimize.Pages.Plugins
                 mainWindow.BorderAdd_Label.Content = label;
                 mainWindow.BorderAdd_TextBlock.Text = textBlock;
 
-                if (mainWindow.Border_Add.Visibility != Visibility.Visible || activeButton == button)
+                if (mainWindow.Border_Add.Visibility != Visibility.Visible || AppState.ActiveButtonPlugin == button)
                 {
                     ActivateBorderAdd();
                 }
 
-                activeButton = button;
+                AppState.ActiveButtonPlugin = button;
                 ContentHandler?.Invoke(this, new SetContetButtonsArgs(""));
             }
         }
 
-        Button? activeButton = null;
         private void ButtonPluginCrossair_Click(object sender, RoutedEventArgs e)
         {
             ChangeInformationInBorderAdd(
@@ -201,7 +199,7 @@ namespace Moonlight_Optimize.Pages.Plugins
         {
             if (Application.Current.MainWindow is MainWindow mainWindow)
             {
-                if (activeButton == ButtonPluginCrossair)
+                if (AppState.ActiveButtonPlugin == ButtonPluginCrossair)
                 {
                     TogglePlugin
                     (
@@ -216,7 +214,7 @@ namespace Moonlight_Optimize.Pages.Plugins
                     );
                 }
 
-                else if (activeButton == ButtonPluginFPS)
+                else if (AppState.ActiveButtonPlugin == ButtonPluginFPS)
                 {
                     TogglePlugin
                     (
@@ -231,16 +229,14 @@ namespace Moonlight_Optimize.Pages.Plugins
                     );
                 }
 
-                else if (activeButton == ButtonPluginPerfomance)
+                else if (AppState.ActiveButtonPlugin == ButtonPluginPerfomance)
                 {
                     
                 }
 
-                else
+                else if (AppState.ActiveButtonPlugin == ButtonPluginTimeInGame)
                 {
-                    new ErrorDialog("Такой кнопки нету").ShowDialog();
-                    AppState.PluginsButtonTurnContent = "ВКЛЮЧИТЬ";
-                    activeButton = null;
+
                 }
 
                 mainWindow.BorderAdd_ButtonTurn.Content = AppState.PluginsButtonTurnContent;

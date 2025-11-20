@@ -52,44 +52,77 @@
             </Grid>
 
             <TextBox Grid.Row="1"
-         Opacity="0.7"
-         x:Name="ProblemTextBlock"
-         Text="$problem"
-         FontFamily="Druk Cyr"
-         FontSize="12"
-         Foreground="#FFFFFF"
-         Background="Transparent"
-         BorderThickness="0"
-         TextWrapping="Wrap"
-         Margin="10,5,10,5"
-         VerticalScrollBarVisibility="Auto"
-         HorizontalScrollBarVisibility="Disabled"
-         IsReadOnly="True"
-         Focusable="False"
-         Cursor="Arrow">
+                     Opacity="0.7"
+                     x:Name="ProblemTextBlock"
+                     Text="$problem"
+                     FontFamily="Druk Cyr"
+                     FontSize="12"
+                     Foreground="#FFFFFF"
+                     Background="Transparent"
+                     BorderThickness="0"
+                     TextWrapping="Wrap"
+                     Margin="10,5,10,5"
+                     VerticalScrollBarVisibility="Auto"
+                     HorizontalScrollBarVisibility="Disabled"
+                     IsReadOnly="True"
+                     Focusable="False"
+                     Cursor="Hand">
                 <TextBox.Resources>
+                    <Style TargetType="ScrollViewer">
+                        <Setter Property="OverridesDefaultStyle" Value="True"/>
+                    </Style>
                     <Style TargetType="ScrollBar">
                         <Setter Property="Background" Value="Transparent"/>
                         <Setter Property="BorderThickness" Value="0"/>
-                        <Setter Property="Width" Value="4"/>
-                    </Style>
-
-                    <Style TargetType="Thumb">
-                        <Setter Property="Background" Value="#FFFFFF"/>
-                        <Setter Property="Opacity" Value="0.3"/>
-                        <Setter Property="BorderThickness" Value="0"/>
-                        <Setter Property="Template">
-                            <Setter.Value>
-                                <ControlTemplate TargetType="Thumb">
-                                    <Border Background="{TemplateBinding Background}"
-                                CornerRadius="2"/>
-                                </ControlTemplate>
-                            </Setter.Value>
-                        </Setter>
-                    </Style>
-
-                    <Style TargetType="RepeatButton">
-                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Setter Property="Width" Value="8"/>
+                        <Style.Triggers>
+                            <Trigger Property="Orientation" Value="Vertical">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ScrollBar">
+                                            <Grid>
+                                                <Track x:Name="PART_Track" 
+                                                        IsDirectionReversed="true">
+                                                    <Track.IncreaseRepeatButton>
+                                                        <RepeatButton Command="ScrollBar.LineDownCommand" 
+                                                                      Background="Transparent"
+                                                                      BorderThickness="0">
+                                                            <TextBlock Text="▼" 
+                                                                       Foreground="#8A2BE2" 
+                                                                       FontSize="8"
+                                                                       HorizontalAlignment="Center"
+                                                                       VerticalAlignment="Center"/>
+                                                        </RepeatButton>
+                                                    </Track.IncreaseRepeatButton>
+                                                    <Track.DecreaseRepeatButton>
+                                                        <RepeatButton Command="ScrollBar.LineUpCommand" 
+                                                          Background="Transparent"
+                                                          BorderThickness="0">
+                                                            <TextBlock Text="▲" 
+                                                                       Foreground="#8A2BE2" 
+                                                                       FontSize="8"
+                                                                       HorizontalAlignment="Center"
+                                                                       VerticalAlignment="Center"/>
+                                                        </RepeatButton>
+                                                    </Track.DecreaseRepeatButton>
+                                                    <Track.Thumb>
+                                                        <Thumb Background="#404040" 
+                                                               BorderThickness="0">
+                                                            <Thumb.Template>
+                                                                <ControlTemplate>
+                                                                    <Border Background="{TemplateBinding Background}" 
+                                                                            CornerRadius="4"/>
+                                                                </ControlTemplate>
+                                                            </Thumb.Template>
+                                                        </Thumb>
+                                                    </Track.Thumb>
+                                                </Track>
+                                            </Grid>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </Style.Triggers>
                     </Style>
                 </TextBox.Resources>
             </TextBox>

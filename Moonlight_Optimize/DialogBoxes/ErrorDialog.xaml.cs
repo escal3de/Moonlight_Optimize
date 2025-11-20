@@ -28,11 +28,6 @@ namespace Moonlight_Optimize.DialogBoxes
             Close();
         }
 
-        private void PlayButtonSound(object sender, RoutedEventArgs e)
-        {
-            new PlayButtonSound(@"Sound\Click.wav").Play();
-        }
-
         public void AnimationMainWindowOpacity(bool isOpen)
         {
             if (isOpen)

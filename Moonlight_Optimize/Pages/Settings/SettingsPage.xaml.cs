@@ -17,6 +17,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.IO;
 using System.Text.Json;
+using Moonlight_Optimize.Animations;
 
 namespace Moonlight_Optimize.Pages
 {
@@ -111,60 +112,18 @@ namespace Moonlight_Optimize.Pages
         {
             if (isOn)
             {
-                ThicknessAnimation marginAnimation = new ThicknessAnimation
-                {
-                    To = new Thickness(15, 0, 0, 0),
-                    Duration = TimeSpan.FromSeconds(0.3),
-                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
-                };
-
-                DoubleAnimation opacityAnimation = new DoubleAnimation
-                {
-                    To = 1,
-                    Duration = TimeSpan.FromSeconds(0.3),
-                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseInOut }
-                };
-
-                DoubleAnimation labelAnimation = new DoubleAnimation
-                {
-                    To = 1,
-                    Duration = TimeSpan.FromSeconds(0.3),
-                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseInOut }
-                };
-
-                label.BeginAnimation(OpacityProperty, labelAnimation);
-                border.BeginAnimation(OpacityProperty, opacityAnimation);
-                border.BeginAnimation(MarginProperty, marginAnimation);
+                label.DefaultOpacityAnimation(1);
+                border.DefaultMarginAnimation(new Thickness(15, 0, 0, 0));
+                border.DefaultOpacityAnimation(1);
 
                 isOn = !isOn;
             }
 
             else
             {
-                ThicknessAnimation marginAnimation = new ThicknessAnimation
-                {
-                    To = new Thickness(0, 0, 15, 0),
-                    Duration = TimeSpan.FromSeconds(0.3),
-                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
-                };
-
-                DoubleAnimation opacityAnimation = new DoubleAnimation
-                {
-                    To = 0.7,
-                    Duration = TimeSpan.FromSeconds(0.3),
-                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseInOut }
-                };
-
-                DoubleAnimation labelAnimation = new DoubleAnimation
-                {
-                    To = 0.5,
-                    Duration = TimeSpan.FromSeconds(0.3),
-                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseInOut }
-                };
-
-                label.BeginAnimation(OpacityProperty, labelAnimation);
-                border.BeginAnimation(OpacityProperty, opacityAnimation);
-                border.BeginAnimation(MarginProperty, marginAnimation);
+                label.DefaultOpacityAnimation(0.5);
+                border.DefaultMarginAnimation(new Thickness(0, 0, 15, 0));
+                border.DefaultOpacityAnimation(0.7);
 
                 isOn = !isOn;
             }

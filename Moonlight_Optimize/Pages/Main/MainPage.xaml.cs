@@ -18,14 +18,14 @@ namespace Moonlight_Optimize.Pages
             InitializeComponent();
         }
 
+        // реализовать слайдер через textbox со свойствами как у ErrorDialog
         private void Slider_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             if (e.RightButton == MouseButtonState.Pressed)
             {
+
             }
         }
-
-        //private void ChoiceGame () { }
 
         private void ButtonGameCS_Click(object sender, RoutedEventArgs e) => AppState.ChoicedGame = new Game("CS", AppState.OptimizeVariable);
         private void ButtonGameFortnite_Click(object sender, RoutedEventArgs e) => AppState.ChoicedGame = new Game("Fortnite", AppState.OptimizeVariable);

@@ -1,4 +1,5 @@
-﻿using Moonlight_Optimize.DialogBoxes;
+﻿using Moonlight_Optimize.Animations;
+using Moonlight_Optimize.DialogBoxes;
 using Moonlight_Optimize.Pages.Plugins.PluginsExtension;
 using System;
 using System.Collections.Generic;
@@ -69,33 +70,6 @@ namespace Moonlight_Optimize.Pages.Plugins
             }
         }
 
-        private async void AnimationBorderAdd(int fromMargin, int toMargin, int fromOpacity, int toOpacity)
-        {
-            if (Application.Current.MainWindow is MainWindow mainWindow)
-            {
-                ThicknessAnimation thicknessAnimation = new ThicknessAnimation
-                {
-                    From = new Thickness(fromMargin, 0, 0, 0),
-                    To = new Thickness(toMargin, 0, 0, 0),
-                    Duration = TimeSpan.FromSeconds(0.3),
-                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
-                };
-
-                DoubleAnimation doubleAnimation = new DoubleAnimation
-                {
-                    From = fromOpacity,
-                    To = toOpacity,
-                    Duration = TimeSpan.FromSeconds(0.5),
-                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
-                };
-
-                mainWindow.Border_Add.BeginAnimation(MarginProperty, thicknessAnimation);
-                mainWindow.Border_Add.BeginAnimation(OpacityProperty, doubleAnimation);
-
-                AppState.BorderAddIsActive = !AppState.BorderAddIsActive;
-            }
-        }
-
         private async void ActivateBorderAdd()
         {
             if (Application.Current.MainWindow is MainWindow mainWindow)
@@ -103,12 +77,12 @@ namespace Moonlight_Optimize.Pages.Plugins
                 if (AppState.BorderAddIsActive)
                 {
                     mainWindow.Border_Add.Visibility = Visibility.Visible;
-                    AnimationBorderAdd(570, 820, 0, 1);
+                    mainWindow.Border_Add.BorderAddAnimation(570, 820, 0, 1);
                 }
 
                 else
                 {
-                    AnimationBorderAdd(820, 570, 1, 0);
+                    mainWindow.Border_Add.BorderAddAnimation(820, 570, 1, 0);
                     await Task.Delay(500);
                     mainWindow.Border_Add.Visibility = Visibility.Hidden;
                 }

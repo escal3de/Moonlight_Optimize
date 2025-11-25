@@ -1,4 +1,4 @@
-﻿using Moonlight_Optimize.DialogBoxes;
+﻿using Moonlight_Optimize.Animations;
 using Moonlight_Optimize.Pages;
 using Moonlight_Optimize.Pages.Account;
 using Moonlight_Optimize.Pages.Custom;
@@ -6,14 +6,12 @@ using Moonlight_Optimize.Pages.Network;
 using Moonlight_Optimize.Pages.Plugins;
 using Moonlight_Optimize.Pages.Settings;
 using System.Diagnostics;
-using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Navigation;
-using System.IO;
 
 namespace Moonlight_Optimize
 {
@@ -31,60 +29,29 @@ namespace Moonlight_Optimize
             Opacity = AppState.WindowOpacity;
         }
 
-        private async void ScrollBorderAddEvent(object sender, NavigationEventArgs e)
+        private async void ScrollBorder()
         {
-            ThicknessAnimation thicknessAnimation = new ThicknessAnimation
-            {
-                From = new Thickness(820, 0, 0, 0),
-                To = new Thickness(570, 0, 0, 0),
-                Duration = TimeSpan.FromSeconds(0.3),
-                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
-            };
-
-            DoubleAnimation doubleAnimation = new DoubleAnimation
-            {
-                From = 1,
-                To = 0,
-                Duration = TimeSpan.FromSeconds(0.5),
-                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
-            };
-
-            Border_Add.BeginAnimation(MarginProperty, thicknessAnimation);
-            Border_Add.BeginAnimation(OpacityProperty, doubleAnimation);
+            Border_Add.DefaultCanvasAnimation(new Thickness(820, 0, 0, 0), new Thickness(570, 0, 0, 0), 1, 0);
 
             await Task.Delay(500);
 
             Border_Add.Visibility = Visibility.Collapsed;
             AppState.BorderAddIsActive = true;
         }
+        private async void ScrollBorderAddEvent(object sender, NavigationEventArgs e)
+            => ScrollBorder();
 
         private Type? _previousPageType;
         private void ShowSwitchButtonForSettings(object sender, NavigationEventArgs e)
         {
             if (MainFrame.Content is SettingsPage || MainFrame.Content is SettingsPageAdd)
             {
-                ThicknessAnimation thicknessAnimation = new ThicknessAnimation
-                {
-                    From = new Thickness(0, 0, 146, 0),
-                    To = new Thickness(0, 0, 146, 20),
-                    Duration = TimeSpan.FromSeconds(0.3),
-                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
-                };
-
-                DoubleAnimation doubleAnimation = new DoubleAnimation
-                {
-                    From = 0.1,
-                    To = 1,
-                    Duration = TimeSpan.FromSeconds(0.3),
-                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
-                };
-
                 SwitchButtonForSettings.Visibility = Visibility.Visible;
 
                 if (!(_previousPageType == typeof(SettingsPage) || _previousPageType == typeof(SettingsPageAdd)))
-                    CanvasForButtonsForSettings.BeginAnimation(MarginProperty, thicknessAnimation);
+                    CanvasForButtonsForSettings.DefaultMarginAnimation(new Thickness(0, 0, 146, 0), new Thickness(0, 0, 146, 20));
 
-                CanvasForButtonsForSettings.BeginAnimation(OpacityProperty, doubleAnimation);
+                CanvasForButtonsForSettings.DefaultOpacityAnimation(1);
             }
 
             else SwitchButtonForSettings.Visibility = Visibility.Hidden;
@@ -121,132 +88,22 @@ namespace Moonlight_Optimize
         private void AnimationBetweenSwipe(string button)
         {
             ChangeNavigationButtonsOpacity(button);
-            FrameAnimation(CanvasMainFrame);
-            FrameAnimationForButtons(CanvasMainFrameButtons);
+            CanvasMainFrame.DefaultCanvasAnimation(new Thickness(129, 40, 15, 0), new Thickness(129, 20, 15, 20), 0.1, 1);
+            CanvasMainFrameButtons.DefaultCanvasAnimation(new Thickness(401, -7, 18, 3), new Thickness(401, 7, 18, 13), 0.1, 1);
         }
 
-        private void FrameAnimation(Canvas canvas)
+        private void NavigationButtonsOpacity(Button button, bool isActive)
         {
-            ThicknessAnimation thicknessAnimation = new ThicknessAnimation
-            {
-                From = new Thickness(129, 40, 15, 0),
-                To = new Thickness(129, 20, 15, 20),
-                Duration = TimeSpan.FromSeconds(0.3),
-                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
-            };
+            if (isActive) button.DefaultOpacityAnimation(1);
 
-            DoubleAnimation doubleAnimation = new DoubleAnimation
-            {
-                From = 0.1,
-                To = 1,
-                Duration = TimeSpan.FromSeconds(0.3),
-                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
-            };
-
-            canvas.BeginAnimation(MarginProperty, thicknessAnimation);
-            canvas.BeginAnimation(OpacityProperty, doubleAnimation);
+            else button.DefaultOpacityAnimation(0.5);
         }
 
-        private void CircleAnimation(Border border, double from, double to)
+        private void AccountLabelOpacity(Label label, bool isActive)
         {
-            DoubleAnimation doubleAnimation = new DoubleAnimation
-            {
-                From = from,
-                To = to,
-                Duration = TimeSpan.FromSeconds(0.3),
-                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
-            };
+            if (isActive) label.DefaultOpacityAnimation(1);
 
-            border.BeginAnimation(OpacityProperty, doubleAnimation);
-        }
-
-        private void FrameAnimationSettings(Frame frame)
-        {
-            DoubleAnimation opacityAnimation = new DoubleAnimation
-            {
-                From = 0,
-                To = 1,
-                Duration = TimeSpan.FromSeconds(0.7),
-                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
-            };
-
-            frame.BeginAnimation(OpacityProperty, opacityAnimation);
-        }
-
-        private void FrameAnimationForButtons(Canvas canvas)
-        {
-            ThicknessAnimation thicknessAnimation = new ThicknessAnimation
-            {
-                From = new Thickness(401, -7, 18, 3),
-                To = new Thickness(401, 7, 18, 13),
-                Duration = TimeSpan.FromSeconds(0.3),
-                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
-            };
-
-            DoubleAnimation doubleAnimation = new DoubleAnimation
-            {
-                From = 0.1,
-                To = 1,
-                Duration = TimeSpan.FromSeconds(0.3),
-                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
-            };
-
-            canvas.BeginAnimation(MarginProperty, thicknessAnimation);
-            canvas.BeginAnimation(OpacityProperty, doubleAnimation);
-        }
-
-        private void NavigationButtonsOpacityAnimation(Button button, bool isActive)
-        {
-            if (isActive)
-            {
-                DoubleAnimation buttonAnimation = new DoubleAnimation
-                {
-                    To = 1,
-                    Duration = TimeSpan.FromSeconds(0.5),
-                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
-                };
-
-                button.BeginAnimation(OpacityProperty, buttonAnimation);
-            }
-
-            else
-            {
-                DoubleAnimation buttonAnimation = new DoubleAnimation
-                {
-                    To = 0.5,
-                    Duration = TimeSpan.FromSeconds(0.5),
-                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
-                };
-
-                button.BeginAnimation(OpacityProperty, buttonAnimation);
-            }
-        }
-
-        private void AccountLabelOpacityAnimation(Label label, bool isActive)
-        {
-            if (isActive)
-            {
-                DoubleAnimation labelAnimation = new DoubleAnimation
-                {
-                    To = 1,
-                    Duration = TimeSpan.FromSeconds(0.5),
-                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
-                };
-
-                label.BeginAnimation(OpacityProperty, labelAnimation);
-            }
-
-            else
-            {
-                DoubleAnimation labelAnimation = new DoubleAnimation
-                {
-                    To = 0.5,
-                    Duration = TimeSpan.FromSeconds(0.5),
-                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
-                };
-
-                label.BeginAnimation(OpacityProperty, labelAnimation);
-            }
+            else label.DefaultOpacityAnimation(0.5);
         }
 
         private void ChangeNavigationButtonsOpacity(string button)
@@ -254,52 +111,52 @@ namespace Moonlight_Optimize
             switch (button)
             {
                 case "Main":
-                    NavigationButtonsOpacityAnimation(Button_Main_Menu_Swipe, true);
-                    NavigationButtonsOpacityAnimation(Button_Settings_Menu_Swipe, false);
-                    NavigationButtonsOpacityAnimation(Button_Custom_Menu_Swipe, false);
-                    NavigationButtonsOpacityAnimation(Button_Network_Menu_Swipe, false);
-                    NavigationButtonsOpacityAnimation(Button_Plugins_Menu_Swipe, false);
-                    AccountLabelOpacityAnimation(LabelAccount, false);
+                    NavigationButtonsOpacity(Button_Main_Menu_Swipe, true);
+                    NavigationButtonsOpacity(Button_Settings_Menu_Swipe, false);
+                    NavigationButtonsOpacity(Button_Custom_Menu_Swipe, false);
+                    NavigationButtonsOpacity(Button_Network_Menu_Swipe, false);
+                    NavigationButtonsOpacity(Button_Plugins_Menu_Swipe, false);
+                    AccountLabelOpacity(LabelAccount, false);
                     break;
                 case "Settings":
-                    NavigationButtonsOpacityAnimation(Button_Main_Menu_Swipe, false);
-                    NavigationButtonsOpacityAnimation(Button_Settings_Menu_Swipe, true);
-                    NavigationButtonsOpacityAnimation(Button_Custom_Menu_Swipe, false);
-                    NavigationButtonsOpacityAnimation(Button_Network_Menu_Swipe, false);
-                    NavigationButtonsOpacityAnimation(Button_Plugins_Menu_Swipe, false);
-                    AccountLabelOpacityAnimation(LabelAccount, false);
+                    NavigationButtonsOpacity(Button_Main_Menu_Swipe, false);
+                    NavigationButtonsOpacity(Button_Settings_Menu_Swipe, true);
+                    NavigationButtonsOpacity(Button_Custom_Menu_Swipe, false);
+                    NavigationButtonsOpacity(Button_Network_Menu_Swipe, false);
+                    NavigationButtonsOpacity(Button_Plugins_Menu_Swipe, false);
+                    AccountLabelOpacity(LabelAccount, false);
                     break;
                 case "Custom":
-                    NavigationButtonsOpacityAnimation(Button_Main_Menu_Swipe, false);
-                    NavigationButtonsOpacityAnimation(Button_Settings_Menu_Swipe, false);
-                    NavigationButtonsOpacityAnimation(Button_Custom_Menu_Swipe, true);
-                    NavigationButtonsOpacityAnimation(Button_Network_Menu_Swipe, false);
-                    NavigationButtonsOpacityAnimation(Button_Plugins_Menu_Swipe, false);
-                    AccountLabelOpacityAnimation(LabelAccount, false);
+                    NavigationButtonsOpacity(Button_Main_Menu_Swipe, false);
+                    NavigationButtonsOpacity(Button_Settings_Menu_Swipe, false);
+                    NavigationButtonsOpacity(Button_Custom_Menu_Swipe, true);
+                    NavigationButtonsOpacity(Button_Network_Menu_Swipe, false);
+                    NavigationButtonsOpacity(Button_Plugins_Menu_Swipe, false);
+                    AccountLabelOpacity(LabelAccount, false);
                     break;
                 case "Network":
-                    NavigationButtonsOpacityAnimation(Button_Main_Menu_Swipe, false);
-                    NavigationButtonsOpacityAnimation(Button_Settings_Menu_Swipe, false);
-                    NavigationButtonsOpacityAnimation(Button_Custom_Menu_Swipe, false);
-                    NavigationButtonsOpacityAnimation(Button_Network_Menu_Swipe, true);
-                    NavigationButtonsOpacityAnimation(Button_Plugins_Menu_Swipe, false);
-                    AccountLabelOpacityAnimation(LabelAccount, false);
+                    NavigationButtonsOpacity(Button_Main_Menu_Swipe, false);
+                    NavigationButtonsOpacity(Button_Settings_Menu_Swipe, false);
+                    NavigationButtonsOpacity(Button_Custom_Menu_Swipe, false);
+                    NavigationButtonsOpacity(Button_Network_Menu_Swipe, true);
+                    NavigationButtonsOpacity(Button_Plugins_Menu_Swipe, false);
+                    AccountLabelOpacity(LabelAccount, false);
                     break;
                 case "Updates":
-                    NavigationButtonsOpacityAnimation(Button_Main_Menu_Swipe, false);
-                    NavigationButtonsOpacityAnimation(Button_Settings_Menu_Swipe, false);
-                    NavigationButtonsOpacityAnimation(Button_Custom_Menu_Swipe, false);
-                    NavigationButtonsOpacityAnimation(Button_Network_Menu_Swipe, false);
-                    NavigationButtonsOpacityAnimation(Button_Plugins_Menu_Swipe, true);
-                    AccountLabelOpacityAnimation(LabelAccount, false);
+                    NavigationButtonsOpacity(Button_Main_Menu_Swipe, false);
+                    NavigationButtonsOpacity(Button_Settings_Menu_Swipe, false);
+                    NavigationButtonsOpacity(Button_Custom_Menu_Swipe, false);
+                    NavigationButtonsOpacity(Button_Network_Menu_Swipe, false);
+                    NavigationButtonsOpacity(Button_Plugins_Menu_Swipe, true);
+                    AccountLabelOpacity(LabelAccount, false);
                     break;
                 case "Account":
-                    NavigationButtonsOpacityAnimation(Button_Main_Menu_Swipe, false);
-                    NavigationButtonsOpacityAnimation(Button_Settings_Menu_Swipe, false);
-                    NavigationButtonsOpacityAnimation(Button_Custom_Menu_Swipe, false);
-                    NavigationButtonsOpacityAnimation(Button_Network_Menu_Swipe, false);
-                    NavigationButtonsOpacityAnimation(Button_Plugins_Menu_Swipe, false);
-                    AccountLabelOpacityAnimation(LabelAccount, true);
+                    NavigationButtonsOpacity(Button_Main_Menu_Swipe, false);
+                    NavigationButtonsOpacity(Button_Settings_Menu_Swipe, false);
+                    NavigationButtonsOpacity(Button_Custom_Menu_Swipe, false);
+                    NavigationButtonsOpacity(Button_Network_Menu_Swipe, false);
+                    NavigationButtonsOpacity(Button_Plugins_Menu_Swipe, false);
+                    AccountLabelOpacity(LabelAccount, true);
                     break;
             }
         }
@@ -320,6 +177,7 @@ namespace Moonlight_Optimize
                 Border_Main.Opacity = 1;
             };
 
+            ScrollBorder();
             Border_Main.BeginAnimation(OpacityProperty, opacityAnimation);
         }
 
@@ -403,76 +261,21 @@ namespace Moonlight_Optimize
         bool isFlipped = false;
         private void Button_Menu_Flip_Button(object sender, RoutedEventArgs e)
         {
-            if (isFlipped)
-            {
-                FoldingAnimation();
-            }
-            else
-            {
-                OpeningAnimation();
-            }
+            if (isFlipped) FoldingAnimation();
+
+            else OpeningAnimation();
         }
 
         private void OpeningAnimation()
         {
             isFlipped = !isFlipped;
 
-            DoubleAnimation constellationAnimation = new DoubleAnimation
-            {
-                From = 1,
-                To = 0,
-                Duration = TimeSpan.FromSeconds(0.3),
-                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
-            };
-
-            DoubleAnimation leftSideAnimtaion = new DoubleAnimation
-            {
-                From = 50,
-                To = 219,
-                Duration = TimeSpan.FromSeconds(0.3),
-                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
-            };
-
-            DoubleAnimation buttonMenu = new DoubleAnimation
-            {
-                From = 50,
-                To = 219,
-                Duration = TimeSpan.FromSeconds(0.3),
-                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
-            };
-
-            DoubleAnimation arrowAnimation = new DoubleAnimation
-            {
-                To = 180,
-                Duration = TimeSpan.FromSeconds(0.3),
-                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
-            };
-
-            ThicknessAnimation imageAnimation = new ThicknessAnimation
-            {
-                From = new Thickness(0, 0, 0, 0),
-                To = new Thickness(0, 0, 170, 0),
-                Duration = TimeSpan.FromSeconds(0.3),
-                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
-            };
-
-            Constellation.BeginAnimation(OpacityProperty, constellationAnimation);
+            Constellation.DefaultOpacityAnimation(1, 0);
             Constellation.Visibility = Visibility.Hidden;
-            LeftSide.BeginAnimation(WidthProperty, leftSideAnimtaion);
-            Button_Menu_Flip.BeginAnimation(WidthProperty, buttonMenu);
-            ScrollMenuButtonImage.BeginAnimation(MarginProperty, imageAnimation);
-
-            if (ScrollMenuButtonImage.RenderTransform is RotateTransform rotateTransform)
-            {
-                rotateTransform.BeginAnimation(RotateTransform.AngleProperty, arrowAnimation);
-            }
-            else
-            {
-                rotateTransform = new RotateTransform();
-                ScrollMenuButtonImage.RenderTransform = rotateTransform;
-                ScrollMenuButtonImage.RenderTransformOrigin = new Point(0.5, 0.5);
-                rotateTransform.BeginAnimation(RotateTransform.AngleProperty, arrowAnimation);
-            }
+            LeftSide.DefaultWidthAnimation(50, 219);
+            Button_Menu_Flip.DefaultWidthAnimation(50, 219);
+            ScrollMenuButtonImage.DefaultMarginAnimation(new Thickness(0, 0, 0, 0), new Thickness(0, 0, 170, 0));
+            ScrollMenuButtonImage.DefaultAngleAnimation(180);
 
             CanvasAnimation(219);
         }
@@ -481,62 +284,12 @@ namespace Moonlight_Optimize
         {
             isFlipped = !isFlipped;
 
-            DoubleAnimation constellationAnimation = new DoubleAnimation
-            {
-                From = 0,
-                To = 1,
-                Duration = TimeSpan.FromSeconds(0.3),
-                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
-            };
-
-            DoubleAnimation leftSideAnimtaion = new DoubleAnimation
-            {
-                From = 219,
-                To = 50,
-                Duration = TimeSpan.FromSeconds(0.3),
-                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
-            };
-
-            DoubleAnimation buttonMenu = new DoubleAnimation
-            {
-                From = 219,
-                To = 50,
-                Duration = TimeSpan.FromSeconds(0.3),
-                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
-            };
-
-            DoubleAnimation arrowAnimation = new DoubleAnimation
-            {
-                To = 0,
-                Duration = TimeSpan.FromSeconds(0.3),
-                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
-            };
-
-            ThicknessAnimation imageAnimation = new ThicknessAnimation
-            {
-                From = new Thickness(0, 0, 170, 0),
-                To = new Thickness(0, 0, 0, 0),
-                Duration = TimeSpan.FromSeconds(0.3),
-                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
-            };
-
-            Constellation.BeginAnimation(OpacityProperty, constellationAnimation);
+            Constellation.DefaultOpacityAnimation(0, 1);
             Constellation.Visibility = Visibility.Visible;
-            LeftSide.BeginAnimation(WidthProperty, leftSideAnimtaion);
-            Button_Menu_Flip.BeginAnimation(WidthProperty, buttonMenu);
-            ScrollMenuButtonImage.BeginAnimation(MarginProperty, imageAnimation);
-
-            if (ScrollMenuButtonImage.RenderTransform is RotateTransform rotateTransform)
-            {
-                rotateTransform.BeginAnimation(RotateTransform.AngleProperty, arrowAnimation);
-            }
-            else
-            {
-                rotateTransform = new RotateTransform();
-                ScrollMenuButtonImage.RenderTransform = rotateTransform;
-                ScrollMenuButtonImage.RenderTransformOrigin = new Point(0.5, 0.5);
-                rotateTransform.BeginAnimation(RotateTransform.AngleProperty, arrowAnimation);
-            }
+            LeftSide.DefaultWidthAnimation(219, 50);
+            Button_Menu_Flip.DefaultWidthAnimation(219, 50);
+            ScrollMenuButtonImage.DefaultMarginAnimation(new Thickness(0, 0, 170, 0), new Thickness(0, 0, 0, 0));
+            ScrollMenuButtonImage.DefaultAngleAnimation(0);
 
             CanvasAnimation(50);
         }
@@ -554,28 +307,10 @@ namespace Moonlight_Optimize
         }
 
         private void AccountButton_MouseEnter(object sender, MouseEventArgs e)
-        {
-            DoubleAnimation doubleAnimation = new DoubleAnimation
-            {
-                To = 177,
-                Duration = TimeSpan.FromSeconds(0.3),
-                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
-            };
-
-            BorderForAccount.BeginAnimation(WidthProperty, doubleAnimation);
-        }
+            => BorderForAccount.DefaultWidthAnimation(177);
 
         private void AccountButton_MouseLeave(object sender, MouseEventArgs e)
-        {
-            DoubleAnimation doubleAnimation = new DoubleAnimation
-            {
-                To = 50,
-                Duration = TimeSpan.FromSeconds(0.5),
-                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
-            };
-
-            BorderForAccount.BeginAnimation(WidthProperty, doubleAnimation);
-        }
+            => BorderForAccount.DefaultWidthAnimation(50);
 
 
 
@@ -583,92 +318,36 @@ namespace Moonlight_Optimize
         {
             if (isOpen)
             {
-                DoubleAnimation doubleAnimation = new DoubleAnimation
-                {
-                    From = 0,
-                    To = AppState.WindowOpacity,
-                    Duration = TimeSpan.FromSeconds(0.9),
-                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
-                };
-
-                Border_Main.BeginAnimation(OpacityProperty, doubleAnimation);
-                Border_Add.BeginAnimation(OpacityProperty, doubleAnimation);
+                Border_Main.DefaultOpacityAnimation(AppState.WindowOpacity);
+                Border_Add.DefaultOpacityAnimation(AppState.WindowOpacity);
             }
 
             else
             {
-                DoubleAnimation doubleAnimation = new DoubleAnimation
-                {
-                    From = AppState.WindowOpacity,
-                    To = 0,
-                    Duration = TimeSpan.FromSeconds(0.5),
-                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
-                };
-
-                Border_Main.BeginAnimation(OpacityProperty, doubleAnimation);
-                Border_Add.BeginAnimation(OpacityProperty, doubleAnimation);
+                Border_Main.DefaultOpacityAnimation(0);
+                Border_Add.DefaultOpacityAnimation(0);
             }
         }
 
-        private async void SwitchButtonForSettings_Click(object sender, RoutedEventArgs e)
+        private void SwitchButtonForSettings_Click(object sender, RoutedEventArgs e)
         {
             if (MainFrame.Content is SettingsPage)
             {
-                CircleAnimation(CircleSettingsPage, 1, 0.5);
-                FrameAnimationSettings(MainFrame);
-                CircleAnimation(CircleSettingsPageAdd, 0.5, 1);
+                CircleSettingsPage.DefaultOpacityAnimation(1, 0.5);
+                MainFrame.DefaultOpacityAnimation(0.5, 1);
+                CircleSettingsPageAdd.DefaultOpacityAnimation(0.5, 1);
 
                 MainFrame.Navigate(new SettingsPageAdd());
             }
 
             else
             {
-                CircleAnimation(CircleSettingsPage, 0.5, 1);
-                FrameAnimationSettings(MainFrame);
-                CircleAnimation(CircleSettingsPageAdd, 1, 0.5);
+                CircleSettingsPage.DefaultOpacityAnimation(0.5, 1);
+                MainFrame.DefaultOpacityAnimation(0.5, 1);
+                CircleSettingsPageAdd.DefaultOpacityAnimation(1, 0.5);
 
                 MainFrame.Navigate(new SettingsPage());
             }
         }
-
-
-        // АНИМКА ДЛЯ ПРОГИ, КОТОРАЯ АКТИВИРУЕТ МУНЛАЙТ
-
-        //private void NavigateWithAnimation(Page page)
-        //{
-        //    DoubleAnimation fadeOut = new DoubleAnimation
-        //    {
-        //        From = 1,
-        //        To = 0,
-        //        Duration = TimeSpan.FromSeconds(0.2)
-        //    };
-
-        //    fadeOut.Completed += (s, _) =>
-        //    {
-        //        MainFrame.Navigate(page);
-
-        //        DoubleAnimation fadeIn = new DoubleAnimation
-        //        {
-        //            From = 0,
-        //            To = 1,
-        //            Duration = TimeSpan.FromSeconds(0.3)
-        //        };
-        //        MainFrame.BeginAnimation(OpacityProperty, fadeIn);
-        //    };
-
-        //    MainFrame.BeginAnimation(OpacityProperty, fadeOut);
-        //}
-
-        //private void Start()
-        //{
-        //    if (!AdministatorModeCheck.IsRunningAsAdministrator())
-        //    {
-        //        AdministatorModeCheck.RequestAdministratorPrivileges();
-        //        return;
-        //    }
-
-        //    MainFrame.Navigate(new MainPage());
-        //}
-
     }
 }

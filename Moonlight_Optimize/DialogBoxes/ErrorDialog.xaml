@@ -10,13 +10,13 @@
 
     <Border x:Name="Border_Main"
             CornerRadius="15"
-            BorderBrush="#540797"
+            BorderBrush="{DynamicResource MainColor}"
             BorderThickness="3"
             MouseLeftButtonDown="Border_MouseLeftButtonDown">
         <Border.Background>
             <LinearGradientBrush EndPoint="1,0" StartPoint="0.2,1">
-                <GradientStop Color="#3B016E" Offset="0"/>
-                <GradientStop Color="#000000" Offset="1"/>
+                <GradientStop Color="{DynamicResource GradientFirstColor}" Offset="0"/>
+                <GradientStop Color="{DynamicResource GradientSecondColor}" Offset="1"/>
             </LinearGradientBrush>
         </Border.Background>
         <Grid Margin="1">
@@ -27,7 +27,7 @@
 
             <Grid Grid.Row="0" Margin="3,0,0,0">
                 <Label Content="ПРОБЛЕМА"
-                       Foreground="#FFFFFF"
+                       Foreground="{DynamicResource TextColor}"
                        FontSize="14"
                        FontFamily="Druk Cyr"
                        Margin="20,1,0,0"></Label>
@@ -35,8 +35,15 @@
                        Width="20"
                        Height="20"
                        RenderOptions.BitmapScalingMode="HighQuality"
-                       HorizontalAlignment="Left"
-                       ></Image>
+                       HorizontalAlignment="Left">
+                    <Image.Effect>
+                        <DropShadowEffect Color="#000000"
+                                          Direction="320"
+                                          BlurRadius="5"
+                                          ShadowDepth="1"
+                                          Opacity="0.7"/>
+                    </Image.Effect>
+                </Image>
                 <Button x:Name="CloseButton" 
                         Width="25" Height="25"
                         Background="Transparent"
@@ -45,9 +52,10 @@
                         Cursor="Hand"
                         Style="{StaticResource NoHoverButton}" Margin="256,5,5,0">
 
-                    <Image Source="/Images/Buttons/Button_Close.png" 
-                                   Width="25" Height="25"
-                                   RenderOptions.BitmapScalingMode="HighQuality"/>
+                    <Path Data="M5.83324 3.33333C5.62001 3.33333 5.40655 3.41456 5.24405 3.57747L3.57738 5.24414C3.25155 5.56997 3.25155 6.09753 3.57738 6.42253L9.65486 12.5L3.57738 18.5775C3.25155 18.9033 3.25155 19.4309 3.57738 19.7559L5.24405 21.4225C5.56988 21.7484 6.09743 21.7484 6.42243 21.4225L12.4999 15.3451L18.5774 21.4225C18.9024 21.7484 19.4308 21.7484 19.7558 21.4225L21.4224 19.7559C21.7483 19.43 21.7483 18.9025 21.4224 18.5775L15.345 12.5L21.4224 6.42253C21.7483 6.09753 21.7483 5.56914 21.4224 5.24414L19.7558 3.57747C19.4299 3.25164 18.9024 3.25164 18.5774 3.57747L12.4999 9.65495L6.42243 3.57747C6.25952 3.41456 6.04647 3.33333 5.83324 3.33333Z"
+                          Fill="{DynamicResource AdditionalColor}"
+                          Width="25" Height="25"
+                          RenderOptions.BitmapScalingMode="HighQuality"></Path>
                 </Button>
             </Grid>
 
@@ -57,7 +65,7 @@
                      Text="$problem"
                      FontFamily="Druk Cyr"
                      FontSize="12"
-                     Foreground="#FFFFFF"
+                     Foreground="{DynamicResource TextColor}"
                      Background="Transparent"
                      BorderThickness="0"
                      TextWrapping="Wrap"
@@ -66,7 +74,7 @@
                      HorizontalScrollBarVisibility="Disabled"
                      IsReadOnly="True"
                      Focusable="False"
-                     Cursor="Hand">
+                     Cursor="">
                 <TextBox.Resources>
                     <Style TargetType="ScrollViewer">
                         <Setter Property="OverridesDefaultStyle" Value="True"/>

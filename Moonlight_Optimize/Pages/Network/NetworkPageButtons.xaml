@@ -13,7 +13,7 @@
     <Grid>
         <Button x:Name="AddProfileButton" 
                 Width="50" Height="50"
-                Background="#540797"
+                Background="{DynamicResource MainColor}"
                 BorderThickness="0"
                 Click="AddProfileButton_Click"
                 HorizontalAlignment="Left"
@@ -29,9 +29,9 @@
             <Button.ToolTip>
                 <ToolTip Content="Добавить профиль с настройками" 
                          Placement="Right"
-                         Background="#3B016E"
+                         Background="{DynamicResource AdditionalColor}"
                          Foreground="White"
-                         BorderBrush="#540797"/>
+                         BorderBrush="{DynamicResource MainColor}"/>
             </Button.ToolTip>
 
             <Image Source="/Images/Icons/Question_Icon.png" 
@@ -39,7 +39,7 @@
                    RenderOptions.BitmapScalingMode="HighQuality"/>
         </Button>
 
-        <Button Background="#540797"
+        <Button Background="{DynamicResource MainColor}"
                 Width="197"
                 Height="50"
                 FontFamily="Druk Cyr"

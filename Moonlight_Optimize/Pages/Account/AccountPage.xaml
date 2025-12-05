@@ -5,7 +5,7 @@
       Width="535" Height="310">
 
     <Grid>
-        <Border Background="#540797"
+        <Border Background="{DynamicResource MainColor}"
                 Width="366" Height="300"
                 CornerRadius="15"
                 HorizontalAlignment="Left">
@@ -38,9 +38,17 @@
                     <Canvas Width="22" Height="22"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Top">
-                        <Image Width="22" Height="22"
-                               Source="/Images/Decorations/Star_light.png"
-                               RenderOptions.BitmapScalingMode="HighQuality" Canvas.Left="5" Canvas.Top="-6"></Image>
+                        <Path Data="M10.6261 0L13.1346 7.7203H21.2522L14.6849 12.4917L17.1934 20.212L10.6261 15.4406L4.0588 20.212L6.56728 12.4917L-2.86102e-06 7.7203H8.1176L10.6261 0Z"
+                              Fill="{DynamicResource MainColor}"
+                              RenderOptions.BitmapScalingMode="HighQuality" Canvas.Left="4.15" Canvas.Top="-6"
+                              Width="22" Height="22" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Path.Effect>
+                                <DropShadowEffect Color="#FFFFFF"
+                                                  BlurRadius="5"
+                                                  ShadowDepth="0"
+                                                  Opacity="0.3"/>
+                            </Path.Effect>
+                        </Path>
                     </Canvas>
 
                     <Grid Grid.Column="2">
@@ -52,7 +60,7 @@
                         <Grid Grid.Row="0" Width="220" Height="41">
                             <Grid Width="177" Height="41"
                                   HorizontalAlignment="Left">
-                                <Border Background="#450082"
+                                <Border Background="{DynamicResource AdditionalColor}"
                                         Width="170" Height="35"
                                         CornerRadius="10"
                                         VerticalAlignment="Bottom"
@@ -73,7 +81,7 @@
                                 </Border>
 
                                 <Border CornerRadius="5" 
-                                        Background="#540797"
+                                        Background="{DynamicResource MainColor}"
                                         Width="60"
                                         Height="13"
                                         VerticalAlignment="Top"
@@ -95,7 +103,7 @@
                                 </Border>
                             </Grid>
 
-                            <Button Background="#450082"
+                            <Button Background="{DynamicResource AdditionalColor}"
                                     Width="35" Height="35"
                                     HorizontalAlignment="Left" Margin="185,6,0,0"
                                     Style="{StaticResource NoHoverButton}"
@@ -121,7 +129,7 @@
                         <Grid Grid.Row="1" Width="220" Height="41">
                             <Grid Width="177" Height="41"
                                   HorizontalAlignment="Left">
-                                <Border Background="#450082"
+                                <Border Background="{DynamicResource AdditionalColor}"
                                         Width="170" Height="35"
                                         CornerRadius="10"
                                         VerticalAlignment="Bottom"
@@ -142,7 +150,7 @@
                                 </Border>
 
                                 <Border CornerRadius="5" 
-                                        Background="#540797"
+                                        Background="{DynamicResource MainColor}"
                                         Width="80"
                                         Height="13"
                                         VerticalAlignment="Top"
@@ -164,7 +172,7 @@
                                 </Border>
                             </Grid>
 
-                            <Button Background="#450082"
+                            <Button Background="{DynamicResource AdditionalColor}"
                                     Width="35" Height="35"
                                     HorizontalAlignment="Left" Margin="185,6,0,0"
                                     Style="{StaticResource NoHoverButton}"
@@ -191,7 +199,7 @@
 
                 <Grid Grid.Row="1" Margin="10"
                       Width="341" Height="147">
-                    <Border Background="#450082"
+                    <Border Background="{DynamicResource AdditionalColor}"
                             Opacity="1"
                             CornerRadius="10"
                             Width="332" Height="140"
@@ -215,7 +223,7 @@
                                   HorizontalAlignment="Left">
                                 <Grid Width="177" Height="41"
                                       HorizontalAlignment="Left">
-                                    <Border Background="#540797"
+                                    <Border Background="{DynamicResource MainColor}"
                                         Width="170" Height="35"
                                         CornerRadius="10"
                                         VerticalAlignment="Bottom"
@@ -236,7 +244,7 @@
                                     </Border>
 
                                     <Border CornerRadius="5" 
-                                        Background="#540797"
+                                        Background="{DynamicResource MainColor}"
                                         Width="80"
                                         Height="13"
                                         VerticalAlignment="Top"
@@ -260,12 +268,12 @@
 
                                 <Border Width="1"
                                         Height="24"
-                                        Background="#540797" Margin="183,11,41,6"></Border>
+                                        Background="{DynamicResource MainColor}" Margin="183,11,41,6"></Border>
 
                                 <Button Width="35"
                                         Height="35"
                                         HorizontalAlignment="Left"
-                                        Background="#540797"
+                                        Background="{DynamicResource MainColor}"
                                         BorderBrush="Transparent"
                                         BorderThickness="0"
                                         Style="{StaticResource NoHoverButton}"
@@ -292,7 +300,7 @@
                                   HorizontalAlignment="Left">
                                 <Grid Width="177" Height="41"
                                       HorizontalAlignment="Left">
-                                    <Border Background="#540797"
+                                    <Border Background="{DynamicResource MainColor}"
                                             Width="170" Height="35"
                                             CornerRadius="10"
                                             VerticalAlignment="Bottom"
@@ -313,7 +321,7 @@
                                     </Border>
 
                                     <Border CornerRadius="5" 
-                                            Background="#540797"
+                                            Background="{DynamicResource MainColor}"
                                             Width="80"
                                             Height="13"
                                             VerticalAlignment="Top"
@@ -337,12 +345,12 @@
 
                                 <Border Width="1"
                                         Height="24"
-                                        Background="#540797" Margin="183,11,41,6"></Border>
+                                        Background="{DynamicResource MainColor}" Margin="183,11,41,6"></Border>
 
                                 <Button Width="35"
                                         Height="35"
                                         HorizontalAlignment="Left"
-                                        Background="#540797"
+                                        Background="{DynamicResource MainColor}"
                                         BorderBrush="Transparent"
                                         BorderThickness="0"
                                         Style="{StaticResource NoHoverButton}"
@@ -353,7 +361,7 @@
                                                           ShadowDepth="0"
                                                           Opacity="0.5"/>
                                     </Button.Effect>
-                                    
+
                                     <Button.Resources>
                                         <Style TargetType="Border">
                                             <Setter Property="CornerRadius" Value="10"></Setter>
@@ -365,7 +373,7 @@
                                                  Placement="Right"
                                                  Background="#3B016E"
                                                  Foreground="White"
-                                                 BorderBrush="#540797"/>
+                                                 BorderBrush="{DynamicResource MainColor}"/>
                                     </Button.ToolTip>
 
                                     <Image Source="/Images/Icons/Question_Icon.png"
@@ -377,7 +385,7 @@
                     </Border>
 
                     <Border CornerRadius="5" 
-                            Background="#540797"
+                            Background="{DynamicResource MainColor}"
                             Width="121"
                             Height="13"
                             VerticalAlignment="Top"
@@ -401,7 +409,7 @@
             </Grid>
         </Border>
 
-        <Border Background="#540797"
+        <Border Background="{DynamicResource MainColor}"
                 Width="154" Height="300"
                 CornerRadius="15"
                 HorizontalAlignment="Right">
@@ -459,7 +467,7 @@
 
                 <Button Grid.Row="2"
                         Width="134" Height="39"
-                        Background="#3B016E"
+                        Background="{DynamicResource AdditionalColor}"
                         VerticalAlignment="Bottom"
                         BorderBrush="Transparent"
                         BorderThickness="0"
@@ -472,6 +480,13 @@
                             <Setter Property="CornerRadius" Value="10"></Setter>
                         </Style>
                     </Button.Resources>
+
+                    <Button.Effect>
+                        <DropShadowEffect Color="#000000"
+                                          BlurRadius="7"
+                                          ShadowDepth="0"
+                                          Opacity="0.5"/>
+                    </Button.Effect>
 
                     <Grid Width="111" Height="20"
                           HorizontalAlignment="Center"

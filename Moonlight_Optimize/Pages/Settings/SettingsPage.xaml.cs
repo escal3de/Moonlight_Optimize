@@ -127,6 +127,8 @@ namespace Moonlight_Optimize.Pages
 
                 isOn = !isOn;
             }
+
+            SaveData();
         }
 
         // SWITCHES
@@ -167,6 +169,7 @@ namespace Moonlight_Optimize.Pages
             }
 
             DropdownPopupVideoCard.IsOpen = false;
+            SaveData();
         }
 
         private void DropdownButtonOptimizationLvl_Click(object sender, RoutedEventArgs e)
@@ -194,6 +197,7 @@ namespace Moonlight_Optimize.Pages
             }
 
             DropdownPopupOptimizationLvl.IsOpen = false;
+            SaveData();
         }
 
         // SWITCHES 2
@@ -245,6 +249,7 @@ namespace Moonlight_Optimize.Pages
             }
 
             DropdownPopupReset.IsOpen = false;
+            SaveData();
         }
 
         private void ResetButton_Click(object sender, RoutedEventArgs e)
@@ -252,6 +257,35 @@ namespace Moonlight_Optimize.Pages
             if (AppState.ResetVariable == Settings.SettingsResetVariable.Options) ResetData();
         }
 
+        #region ДАННЫЕ (СОХРАНЕНИЕ / УДАЛЕНИЕ)
+        private void SaveData()
+        {
+            string path = @"Saves\Settings.json";
+
+            if (!File.Exists(path))
+            {
+                new ErrorDialog("Файл сохранения \"Settings.json\" не был обнаружен").ShowDialog();
+                return;
+            }
+
+            try
+            {
+                var settings = AppState.ToSerializable();
+                string json = JsonSerializer.Serialize(settings, new JsonSerializerOptions
+                {
+                    WriteIndented = true,
+                });
+
+
+                File.WriteAllText(path, json);
+                //new InfoDialog("Успешно! Данные записаны в \"Settings.json\"").ShowDialog(); //исключительно для проверки 
+            }
+
+            catch (Exception ex)
+            {
+                new ErrorDialog($"Непредвиденная ошибка во время сохранения: {ex.Message}").ShowDialog();
+            }
+        }
         private void ResetData()
         {
             string path = @"Saves\Settings.json";
@@ -280,5 +314,6 @@ namespace Moonlight_Optimize.Pages
                 new ErrorDialog($"Непредвиденная ошибка во время сброса: {ex.Message}").ShowDialog();
             }
         }
+        #endregion
     }
 }

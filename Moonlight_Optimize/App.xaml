@@ -3,6 +3,14 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
+        <SolidColorBrush x:Key="MainColor" Color="#540797"></SolidColorBrush>
+        <SolidColorBrush x:Key="AdditionalColor" Color="#450082"></SolidColorBrush>
+        <SolidColorBrush x:Key="TextColor" Color="#FFFFFF"></SolidColorBrush>
+        <SolidColorBrush x:Key="GameBorderColor" Color="#80500096"></SolidColorBrush>
+        <Color x:Key="SpecialColor">#540797</Color>
+        <Color x:Key="GradientFirstColor">#3B016E</Color>
+        <Color x:Key="GradientSecondColor">#000000</Color>
+
         <Style TargetType="Button" x:Key="Animation">
             <EventSetter Event="Click" Handler="Button_Click"></EventSetter>
         </Style>

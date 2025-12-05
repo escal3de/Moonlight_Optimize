@@ -14,6 +14,7 @@
     <None Remove="Images\AddProfile_Icon.png" />
     <None Remove="Images\Bad_Icon.png" />
     <None Remove="Images\BegginerAutumn.png" />
+    <None Remove="Images\Buttons\Account_Logo.png" />
     <None Remove="Images\Button_Account.png" />
     <None Remove="Images\Button_Add_Profile.png" />
     <None Remove="Images\Button_Close.png" />
@@ -24,13 +25,16 @@
     <None Remove="Images\Constellation.png" />
     <None Remove="Images\Custom_Icon.png" />
     <None Remove="Images\Custom_Menu_Icon.png" />
-    <None Remove="Images\Decorations\Star_light.png" />
+    <None Remove="Images\Decorations\Leaffall.png" />
+    <None Remove="Images\Decorations\Snowflakes.png" />
+    <None Remove="Images\Decorations\Springfall.png" />
     <None Remove="Images\Decorations\Telegram_Logo.png" />
     <None Remove="Images\Decoration_Block_2.png" />
     <None Remove="Images\Edit_Icon.png" />
     <None Remove="Images\Export_Icon.png" />
     <None Remove="Images\Games\Counter-Strike %281%29.png" />
     <None Remove="Images\Games\Counter-Strike.png" />
+    <None Remove="Images\Games\CS_2_Logo.png" />
     <None Remove="Images\Games\CS_GAME.png" />
     <None Remove="Images\Games\Cyberpunk.png" />
     <None Remove="Images\Games\CYBERPUNK_GAME.png" />
@@ -38,6 +42,7 @@
     <None Remove="Images\Games\FORTNITE_GAME.png" />
     <None Remove="Images\Games\GTA 5.png" />
     <None Remove="Images\Games\GTA_5.png" />
+    <None Remove="Images\Games\GTA_5_Logo.png" />
     <None Remove="Images\Games\GTA_GAME.png" />
     <None Remove="Images\Games\Squad.png" />
     <None Remove="Images\Games\SQUAD_GAME.png" />
@@ -94,10 +99,25 @@
     <Content Include="Fonts\Druk Wide Cyr.ttf">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Decorations\Star_light.png">
+    <Content Include="Images\Buttons\Account_Logo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Decorations\Leaffall.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Decorations\Snowflakes.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Decorations\Springfall.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Decorations\Telegram_Logo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Games\CS_2_Logo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Games\GTA_5_Logo.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Icons\AddProfile_Icon.png">
@@ -107,18 +127,6 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Custom\BegginerAutumn.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Images\Buttons\Button_Account.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Images\Buttons\Button_Close.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Images\Buttons\Button_Scroll.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Images\Decorations\Cloud.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Icons\Buy_Icon.png">
@@ -146,9 +154,6 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Settings\Cloud_Block_3.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Images\Decorations\Cloud_With_Socials.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Decorations\Constellation.png">
@@ -266,12 +271,6 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Icons\ShowTG_Icon.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Images\Decorations\Star.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Images\Decorations\Star_Another.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Icons\Telegram_Icon.png">

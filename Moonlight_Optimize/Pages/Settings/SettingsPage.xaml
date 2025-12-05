@@ -4,7 +4,7 @@
       Title="Moonlight Optimize | Настройки"
       Width="507" Height="310">
 
-    <Grid>
+    <Grid Cursor="">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="234"></ColumnDefinition>
             <ColumnDefinition Width="39"></ColumnDefinition>
@@ -21,7 +21,7 @@
             <Border Width="219" Height="136"
                     VerticalAlignment="Bottom"
                     HorizontalAlignment="Right"
-                    Background="#540797"
+                    Background="{DynamicResource MainColor}"
                     CornerRadius="15">
                 <Grid>
                     <Grid.RowDefinitions>
@@ -50,7 +50,7 @@
                             <Border x:Name="SwitchSmartModeBorder"
                                     Width="14" Height="13"
                                     CornerRadius="3"
-                                    Background="#540797"
+                                    Background="{DynamicResource MainColor}"
                                     VerticalAlignment="Center"
                                     HorizontalAlignment="Left" 
                                     Margin="0,0,15,0"
@@ -92,7 +92,7 @@
                             <Border x:Name="SwitchFPSModeBorder"
                                     Width="14" Height="13"
                                     CornerRadius="3"
-                                    Background="#540797"
+                                    Background="{DynamicResource MainColor}"
                                     VerticalAlignment="Center"
                                     HorizontalAlignment="Left" 
                                     Margin="0,0,15,0"
@@ -134,7 +134,7 @@
                             <Border x:Name="SwitchBestGraphBorder"
                                     Width="14" Height="13"
                                     CornerRadius="3"
-                                    Background="#540797"
+                                    Background="{DynamicResource MainColor}"
                                     VerticalAlignment="Center"
                                     HorizontalAlignment="Left" 
                                     Margin="0,0,15,0"
@@ -162,7 +162,7 @@
             </Border>
 
             <Border CornerRadius="10" 
-                    Background="#540797"
+                    Background="{DynamicResource MainColor}"
                     Width="180"
                     Height="30"
                     VerticalAlignment="Top"
@@ -195,7 +195,7 @@
             <Border Width="219" Height="136"
                     VerticalAlignment="Bottom"
                     HorizontalAlignment="Right"
-                    Background="#540797"
+                    Background="{DynamicResource MainColor}"
                     CornerRadius="15">
                 <Grid>
                     <Grid.RowDefinitions>
@@ -209,7 +209,7 @@
                           HorizontalAlignment="Left" Margin="10,0,0,0">
                         <Button x:Name="DropdownButtonVideoCard"
                                 Width="150" Height="37"
-                                Background="#3B016E"
+                                Background="{DynamicResource AdditionalColor}"
                                 BorderBrush="Transparent"
                                 Click="DropdownButtonVideoCard_Click"
                                 Content="NVIDIA"
@@ -220,6 +220,13 @@
                                 FontFamily="Druk Cyr"
                                 FontSize="12"
                                 Cursor="Hand">
+
+                            <Button.Effect>
+                                <DropShadowEffect Color="#000000"
+                                                  BlurRadius="7"
+                                                  ShadowDepth="0"
+                                                  Opacity="0.5"/>
+                            </Button.Effect>
 
                             <Button.Style>
                                 <Style TargetType="Button" BasedOn="{StaticResource PlaySound}">
@@ -260,14 +267,14 @@
                                PopupAnimation="Slide"
                                AllowsTransparency="True">
 
-                            <Border Background="#3B016E"
-                                    BorderBrush="#540797"
+                            <Border Background="{DynamicResource AdditionalColor}"
+                                    BorderBrush="{DynamicResource MainColor}"
                                     BorderThickness="2"
                                     CornerRadius="5"
                                     Width="{Binding ActualWidth, ElementName=DropdownButton}">
 
                                 <StackPanel>
-                                    <Border Background="#540797" CornerRadius="3,3,0,0" Padding="10,5">
+                                    <Border Background="{DynamicResource MainColor}" CornerRadius="3,3,0,0" Padding="10,5">
                                         <TextBlock Text="Видеокарта:" Foreground="White" FontWeight="Bold" FontFamily="Druk Cyr"/>
                                     </Border>
 
@@ -291,10 +298,10 @@
                                                 <Setter Property="BorderThickness" Value="0"/>
                                                 <Style.Triggers>
                                                     <Trigger Property="IsMouseOver" Value="True">
-                                                        <Setter Property="Background" Value="#540797"/>
+                                                        <Setter Property="Background" Value="{DynamicResource MainColor}"/>
                                                     </Trigger>
                                                     <Trigger Property="IsSelected" Value="True">
-                                                        <Setter Property="Background" Value="#7209B7"/>
+                                                        <Setter Property="Background" Value="{DynamicResource AdditionalColor}"/>
                                                     </Trigger>
                                                 </Style.Triggers>
                                             </Style>
@@ -309,7 +316,7 @@
                           HorizontalAlignment="Left" Margin="10,0,0,0">
                         <Button x:Name="DropdownButtonOptimizationLvl"
                                 Width="150" Height="37"
-                                Background="#3B016E"
+                                Background="{DynamicResource AdditionalColor}"
                                 BorderBrush="Transparent"
                                 Click="DropdownButtonOptimizationLvl_Click"
                                 Content="ВЫСОКИЙ"
@@ -320,6 +327,13 @@
                                 FontFamily="Druk Cyr"
                                 FontSize="12"
                                 Cursor="Hand">
+
+                            <Button.Effect>
+                                <DropShadowEffect Color="#000000"
+                                                  BlurRadius="7"
+                                                  ShadowDepth="0"
+                                                  Opacity="0.5"/>
+                            </Button.Effect>
 
                             <Button.Style>
                                 <Style TargetType="Button" BasedOn="{StaticResource PlaySound}">
@@ -360,14 +374,14 @@
                                PopupAnimation="Slide"
                                AllowsTransparency="True">
 
-                            <Border Background="#3B016E"
-                                    BorderBrush="#540797"
+                            <Border Background="{DynamicResource AdditionalColor}"
+                                    BorderBrush="{DynamicResource MainColor}"
                                     BorderThickness="2"
                                     CornerRadius="5"
                                     Width="{Binding ActualWidth, ElementName=DropdownButton}">
 
                                 <StackPanel>
-                                    <Border Background="#540797" CornerRadius="3,3,0,0" Padding="10,5">
+                                    <Border Background="{DynamicResource MainColor}" CornerRadius="3,3,0,0" Padding="10,5">
                                         <TextBlock Text="Уровень оптимизации:" Foreground="White" FontWeight="Bold" FontFamily="Druk Cyr"/>
                                     </Border>
 
@@ -391,10 +405,10 @@
                                                 <Setter Property="BorderThickness" Value="0"/>
                                                 <Style.Triggers>
                                                     <Trigger Property="IsMouseOver" Value="True">
-                                                        <Setter Property="Background" Value="#540797"/>
+                                                        <Setter Property="Background" Value="{DynamicResource MainColor}"/>
                                                     </Trigger>
                                                     <Trigger Property="IsSelected" Value="True">
-                                                        <Setter Property="Background" Value="#7209B7"/>
+                                                        <Setter Property="Background" Value="{DynamicResource AdditionalColor}"/>
                                                     </Trigger>
                                                 </Style.Triggers>
                                             </Style>
@@ -416,7 +430,7 @@
 
 
             <Border CornerRadius="10" 
-                    Background="#540797"
+                    Background="{DynamicResource MainColor}"
                     Width="180"
                     Height="30"
                     VerticalAlignment="Top"
@@ -443,7 +457,7 @@
             <Border Width="219" Height="136"
                     VerticalAlignment="Bottom"
                     HorizontalAlignment="Right"
-                    Background="#540797"
+                    Background="{DynamicResource MainColor}"
                     CornerRadius="15">
                 <Grid>
                     <Grid.RowDefinitions>
@@ -472,7 +486,7 @@
                             <Border x:Name="SwitchShadowBorder"
                                     Width="14" Height="13"
                                     CornerRadius="3"
-                                    Background="#540797"
+                                    Background="{DynamicResource MainColor}"
                                     VerticalAlignment="Center"
                                     HorizontalAlignment="Left" 
                                     Margin="0,0,15,0"
@@ -514,7 +528,7 @@
                             <Border x:Name="SwitchGrassBorder"
                                     Width="14" Height="13"
                                     CornerRadius="3"
-                                    Background="#540797"
+                                    Background="{DynamicResource MainColor}"
                                     VerticalAlignment="Center"
                                     HorizontalAlignment="Left" 
                                     Margin="0,0,15,0"
@@ -556,7 +570,7 @@
                             <Border x:Name="SwitchParticlesBorder"
                                     Width="14" Height="13"
                                     CornerRadius="3"
-                                    Background="#540797"
+                                    Background="{DynamicResource MainColor}"
                                     VerticalAlignment="Center"
                                     HorizontalAlignment="Left" 
                                     Margin="0,0,15,0"
@@ -583,7 +597,7 @@
             </Border>
 
             <Border CornerRadius="10" 
-                    Background="#540797"
+                    Background="{DynamicResource MainColor}"
                     Width="180"
                     Height="30"
                     VerticalAlignment="Top"
@@ -617,7 +631,7 @@
             <Border Width="219" Height="136"
                         VerticalAlignment="Bottom"
                         HorizontalAlignment="Right"
-                        Background="#540797"
+                        Background="{DynamicResource MainColor}"
                         CornerRadius="15">
                 <Grid>
                     <Grid.RowDefinitions>
@@ -632,7 +646,7 @@
                           HorizontalAlignment="Left" Margin="10,0,0,0">
                         <Button x:Name="DropdownButtonReset"
                                 Width="150" Height="37"
-                                Background="#3B016E"
+                                Background="{DynamicResource AdditionalColor}"
                                 BorderBrush="Transparent"
                                 Click="DropdownButtonReset_Click"
                                 Content="КОНФИГ"
@@ -643,6 +657,13 @@
                                 FontFamily="Druk Cyr"
                                 FontSize="12"
                                 Cursor="Hand">
+
+                            <Button.Effect>
+                                <DropShadowEffect Color="#000000"
+                                                  BlurRadius="7"
+                                                  ShadowDepth="0"
+                                                  Opacity="0.5"/>
+                            </Button.Effect>
 
                             <Button.Style>
                                 <Style TargetType="Button" BasedOn="{StaticResource PlaySound}">
@@ -683,14 +704,14 @@
                                PopupAnimation="Slide"
                                AllowsTransparency="True">
 
-                            <Border Background="#3B016E"
-                                    BorderBrush="#540797"
+                            <Border Background="{DynamicResource AdditionalColor}"
+                                    BorderBrush="{DynamicResource MainColor}"
                                     BorderThickness="2"
                                     CornerRadius="5"
                                     Width="{Binding ActualWidth, ElementName=DropdownButton}">
 
                                 <StackPanel>
-                                    <Border Background="#540797" CornerRadius="3,3,0,0" Padding="10,5">
+                                    <Border Background="{DynamicResource MainColor}" CornerRadius="3,3,0,0" Padding="10,5">
                                         <TextBlock Text="Сбросить:" Foreground="White" FontWeight="Bold" FontFamily="Druk Cyr"/>
                                     </Border>
 
@@ -714,10 +735,10 @@
                                                 <Setter Property="BorderThickness" Value="0"/>
                                                 <Style.Triggers>
                                                     <Trigger Property="IsMouseOver" Value="True">
-                                                        <Setter Property="Background" Value="#540797"/>
+                                                        <Setter Property="Background" Value="{DynamicResource MainColor}"/>
                                                     </Trigger>
                                                     <Trigger Property="IsSelected" Value="True">
-                                                        <Setter Property="Background" Value="#7209B7"/>
+                                                        <Setter Property="Background" Value="{DynamicResource AdditionalColor}"/>
                                                     </Trigger>
                                                 </Style.Triggers>
                                             </Style>
@@ -733,7 +754,7 @@
                             Grid.Row="3" 
                             HorizontalAlignment="Left"
                             Width="145" Height="38"
-                            Background="#540797"
+                            Background="{DynamicResource MainColor}"
                             BorderBrush="#000000"
                             Foreground="#FFFFFF"
                             Content="СБРОСИТЬ"
@@ -752,7 +773,7 @@
             </Border>
 
             <Border CornerRadius="10" 
-                    Background="#540797"
+                    Background="{DynamicResource MainColor}"
                     Width="180"
                     Height="30"
                     VerticalAlignment="Top"

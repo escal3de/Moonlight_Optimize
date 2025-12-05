@@ -8,7 +8,7 @@
       d:DesignHeight="50" d:DesignWidth="260">
 
     <Grid>
-        <Button Background="#540797"
+        <Button Background="{DynamicResource MainColor}"
                 Width="197"
                 Height="50"
                 Content="ОБНОВИТЬ"

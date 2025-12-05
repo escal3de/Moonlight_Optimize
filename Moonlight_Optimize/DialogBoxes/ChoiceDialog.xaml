@@ -11,12 +11,12 @@
     <Border x:Name="Border_Main"
             CornerRadius="15" 
             MouseLeftButtonDown="Border_MouseLeftButtonDown"
-            BorderBrush="#540797"
+            BorderBrush="{DynamicResource MainColor}"
             BorderThickness="3">
         <Border.Background>
             <LinearGradientBrush EndPoint="1,0" StartPoint="0.2,1">
-                <GradientStop Color="#3B016E" Offset="0"/>
-                <GradientStop Color="#000000" Offset="1"/>
+                <GradientStop Color="{DynamicResource GradientFirstColor}" Offset="0"/>
+                <GradientStop Color="{DynamicResource GradientSecondColor}" Offset="1"/>
             </LinearGradientBrush>
         </Border.Background>
         <Grid Margin="10" Cursor="">
@@ -42,20 +42,28 @@
                        Grid.Column="0"
                        VerticalAlignment="Top"
                        RenderOptions.BitmapScalingMode="HighQuality" 
-                       Margin="0,6,0,0"></Image>
+                       Margin="0,6,0,0">
+                    <Image.Effect>
+                        <DropShadowEffect Color="#000000"
+                                          Direction="320"
+                                          BlurRadius="5"
+                                          ShadowDepth="1"
+                                          Opacity="0.7"/>
+                    </Image.Effect>
+                </Image>
 
                 <Label FontFamily="Druk Cyr"
                        FontSize="18"
                        Grid.Row="0"
                        Grid.Column="1"
                        Content="ВЫБЕРИТЕ РЕЖИМ"
-                       Foreground="#FFFFFF"></Label>
+                       Foreground="{DynamicResource TextColor}"></Label>
             </Grid>
 
             <Label Content="ИГРА: $game"
                    FontFamily="Druk Cyr"
                    FontSize="18"
-                   Foreground="#FFFFFF"
+                   Foreground="{DynamicResource TextColor}"
                    Grid.Row="1"
                    VerticalAlignment="Center"
                    x:Name="GameChoicedLabel"></Label>
@@ -64,8 +72,8 @@
                   HorizontalAlignment="Left">
                 <Button x:Name="DropdownButton"
                         Width="200" Height="50"
-                        Background="#3B016E"
-                        BorderBrush="#540797"
+                        Background="{DynamicResource AdditionalColor}"
+                        BorderBrush="{DynamicResource MainColor}"
                         BorderThickness="3"
                         Click="DropdownButton_Click"
                         Content="СКОРОСТЬ"
@@ -114,14 +122,14 @@
                        PopupAnimation="Slide"
                        AllowsTransparency="True">
 
-                    <Border Background="#3B016E"
-                            BorderBrush="#540797"
+                    <Border Background="{DynamicResource AdditionalColor}"
+                            BorderBrush="{DynamicResource MainColor}"
                             BorderThickness="2"
                             CornerRadius="5"
                             Width="{Binding ActualWidth, ElementName=DropdownButton}">
 
                         <StackPanel>
-                            <Border Background="#540797" CornerRadius="3,3,0,0" Padding="10,5">
+                            <Border Background="{DynamicResource MainColor}" CornerRadius="3,3,0,0" Padding="10,5">
                                 <TextBlock Text="Выберите режим:" Foreground="White" FontWeight="Bold" FontFamily="Druk Cyr"/>
                             </Border>
 
@@ -159,7 +167,7 @@
                 </Popup>
             </Grid>
 
-            <Button Background="#540797"
+            <Button Background="{DynamicResource MainColor}"
                     x:Name="ClaimSettingsButton"
                     Click="ClaimSettingsButton_Click"
                     Grid.Column="1"
@@ -168,7 +176,7 @@
                     Height="50"
                     HorizontalAlignment="Left" 
                     Margin="25,4,0,4"
-                    BorderBrush="#540797"
+                    BorderBrush="{DynamicResource MainColor}"
                     BorderThickness="3"
                     Style="{StaticResource NoHoverButton}"
                     Cursor="Hand">
@@ -199,9 +207,10 @@
                         Background="#D9D9D9"
                         Opacity="0.5" Canvas.Left="340" Canvas.Top="-10" HorizontalAlignment="Left" VerticalAlignment="Center">
                     <Canvas Margin="31,0,-31,0">
-                        <Image Source="/Images/Decorations/Star_Another.png"
-                               Width="12" Height="12"
-                               RenderOptions.BitmapScalingMode="HighQuality" Canvas.Left="-36.5" Canvas.Top="51" HorizontalAlignment="Left" VerticalAlignment="Center"></Image>
+                        <Path Data="M5.7063 0L7.05338 4.1459H11.4126L7.88593 6.7082L9.23301 10.8541L5.7063 8.2918L2.17959 10.8541L3.52667 6.7082L-4.00543e-05 4.1459H4.35921L5.7063 0Z"
+                              Fill="{DynamicResource MainColor}"
+                              Width="12" Height="12"
+                              RenderOptions.BitmapScalingMode="HighQuality" Canvas.Left="-36.19" Canvas.Top="51" HorizontalAlignment="Center" VerticalAlignment="Center"></Path>
                     </Canvas>
                 </Border>
 
@@ -218,9 +227,10 @@
                                 Style="{StaticResource NoHoverButton}" Canvas.Left="-92" Canvas.Top="12"
                                 Opacity="1">
 
-                            <Image Source="/Images/Buttons/Button_Close.png"
-                               Width="25" Height="25"
-                               RenderOptions.BitmapScalingMode="HighQuality" Canvas.Left="-92" Canvas.Top="10"></Image>
+                            <Path Data="M5.83324 3.33333C5.62001 3.33333 5.40655 3.41456 5.24405 3.57747L3.57738 5.24414C3.25155 5.56997 3.25155 6.09753 3.57738 6.42253L9.65486 12.5L3.57738 18.5775C3.25155 18.9033 3.25155 19.4309 3.57738 19.7559L5.24405 21.4225C5.56988 21.7484 6.09743 21.7484 6.42243 21.4225L12.4999 15.3451L18.5774 21.4225C18.9024 21.7484 19.4308 21.7484 19.7558 21.4225L21.4224 19.7559C21.7483 19.43 21.7483 18.9025 21.4224 18.5775L15.345 12.5L21.4224 6.42253C21.7483 6.09753 21.7483 5.56914 21.4224 5.24414L19.7558 3.57747C19.4299 3.25164 18.9024 3.25164 18.5774 3.57747L12.4999 9.65495L6.42243 3.57747C6.25952 3.41456 6.04647 3.33333 5.83324 3.33333Z"
+                                  Fill="{DynamicResource AdditionalColor}"
+                                  Width="25" Height="25"
+                                  RenderOptions.BitmapScalingMode="HighQuality" Canvas.Left="-92" Canvas.Top="10"></Path>
                         </Button>
                     </Canvas>
                 </Border>

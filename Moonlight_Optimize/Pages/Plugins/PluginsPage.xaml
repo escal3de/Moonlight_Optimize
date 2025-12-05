@@ -4,7 +4,7 @@
       Title="Moonlight Optimize | Плагины"
       Width="535" Height="310">
 
-    <Border Background="#540797"
+    <Border Background="{DynamicResource MainColor}"
             CornerRadius="15">
         <Grid>
             <Grid.ColumnDefinitions>
@@ -39,7 +39,7 @@
                 <Button x:Name="ButtonPluginCrossair"
                         Click="ButtonPluginCrossair_Click"
                         Grid.Row="0" Grid.Column="0"
-                        Background="#450082"
+                        Background="{DynamicResource AdditionalColor}"
                         Style="{StaticResource NoHoverButton}"
                         Cursor="Hand"
                         BorderThickness="0">
@@ -105,7 +105,7 @@
                 <Button Grid.Row="0" Grid.Column="2"
                         x:Name="ButtonPluginTimeInGame"
                         Click="ButtonPluginTimeInGame_Click"
-                        Background="#450082"
+                        Background="{DynamicResource AdditionalColor}"
                         Style="{StaticResource NoHoverButton}"
                         Cursor="Hand"
                         BorderThickness="0">
@@ -171,7 +171,7 @@
                 <Button x:Name="ButtonPluginFPS"
                         Click="ButtonPluginFPS_Click"
                         Grid.Row="2" Grid.Column="0"
-                        Background="#450082"
+                        Background="{DynamicResource AdditionalColor}"
                         Style="{StaticResource NoHoverButton}"
                         Cursor="Hand"
                         BorderThickness="0">
@@ -236,7 +236,7 @@
                 <Button x:Name="ButtonPluginPerfomance"
                         Click="ButtonPluginPerfomance_Click"
                         Grid.Row="2" Grid.Column="2"
-                        Background="#450082"
+                        Background="{DynamicResource AdditionalColor}"
                         Style="{StaticResource NoHoverButton}"
                         Cursor="Hand"
                         BorderThickness="0">

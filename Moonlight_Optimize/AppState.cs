@@ -55,8 +55,10 @@ namespace Moonlight_Optimize
         public static string? PluginsButtonTurnContent { get; set; }
         public static Crossair? CrossairInstance { get; set; }
         public static FPS? FPSWindowInstance { get; set; }
+        public static Time? TimeWindowInstance { get; set; }
         public static bool CrossairIsActive { get; set; } = false;
         public static bool FPSWindowIsActive { get; set; } = false;
+        public static bool TimeWindowIsActive { get; set; } = false;
         public static Button? ActiveButtonPlugin { get; set; } = null;
         public static bool BorderAddIsActive { get; set; } = true;
 

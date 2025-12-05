@@ -31,6 +31,7 @@ namespace Moonlight_Optimize.Pages.Custom
             if (Application.Current.MainWindow is MainWindow mainWindow)
             {
                 mainWindow.Border_Main.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#1A000000"));
+                mainWindow.Border_Add_Border.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#1A000000"));
             }
         }
         private void ExportProfileButton_Click(object sender, RoutedEventArgs e)

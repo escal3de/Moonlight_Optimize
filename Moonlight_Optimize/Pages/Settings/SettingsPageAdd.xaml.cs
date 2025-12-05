@@ -73,6 +73,8 @@ namespace Moonlight_Optimize.Pages.Settings
 
                 isOn = !isOn;
             }
+
+            SaveData();
         }
 
 
@@ -100,6 +102,37 @@ namespace Moonlight_Optimize.Pages.Settings
                 AppState.WindowOpacity = slider.Value;
                 mainWindow.Opacity = AppState.WindowOpacity;
                 LabelOpacitySlideValue.Content = $"{slider.Value:F1}";
+            }
+
+            SaveData();
+        }
+
+        private void SaveData()
+        {
+            string path = @"Saves\Settings.json";
+
+            if (!File.Exists(path))
+            {
+                new ErrorDialog("Файл сохранения \"Settings.json\" не был обнаружен").ShowDialog();
+                return;
+            }
+
+            try
+            {
+                var settings = AppState.ToSerializable();
+                string json = JsonSerializer.Serialize(settings, new JsonSerializerOptions
+                {
+                    WriteIndented = true,
+                });
+
+
+                File.WriteAllText(path, json);
+                //new InfoDialog("Успешно! Данные записаны в \"Settings.json\"").ShowDialog(); //исключительно для проверки 
+            }
+
+            catch (Exception ex)
+            {
+                new ErrorDialog($"Непредвиденная ошибка во время сохранения: {ex.Message}").ShowDialog();
             }
         }
     }

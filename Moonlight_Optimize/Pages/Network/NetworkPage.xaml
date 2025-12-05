@@ -4,7 +4,7 @@
       Title="Moonlight Optimize | Нетворк" 
       Width="535" Height="310">
 
-    <Border Background="#540797"
+    <Border Background="{DynamicResource MainColor}"
             CornerRadius="15">
         <Image Source="/Images/Icons/Question_Icon.png"
                Width="100"

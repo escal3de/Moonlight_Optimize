@@ -12,7 +12,7 @@
     <!--Центр-->
     <!--Левый сайд-->
     <!--Основной контент (игры)-->
-    <Border Background="#80500096" Width="507" Height="310"
+    <Border Background="{DynamicResource GameBorderColor}" Width="507" Height="310"
                     Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
                     CornerRadius="15">
         <Grid Margin="10">
@@ -37,9 +37,26 @@
                             HorizontalAlignment="Left"
                             Style="{StaticResource NoHoverButton}">
 
-                <Image Source="/Images/Games/Counter-Strike.png" 
-                               Width="140" Height="140"
-                               RenderOptions.BitmapScalingMode="HighQuality"/>
+                <Border Width="135" Height="135"
+                        CornerRadius="15">
+                    <Border.Background>
+                        <LinearGradientBrush EndPoint="1,1" StartPoint="0.2,0">
+                            <GradientStop Color="{DynamicResource GradientFirstColor}" Offset="0"/>
+                            <GradientStop Color="{DynamicResource GradientSecondColor}" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+
+                    <Image Source="/Images/Games/CS_2_Logo.png" 
+                           Width="100" Height="100"
+                           RenderOptions.BitmapScalingMode="HighQuality"/>
+                </Border>
+
+                <Button.Effect>
+                    <DropShadowEffect Color="#000000"
+                                      BlurRadius="7"
+                                      ShadowDepth="0"
+                                      Opacity="0.5"/>
+                </Button.Effect>
             </Button>
 
             <Button x:Name="ButtonGameFortnite"

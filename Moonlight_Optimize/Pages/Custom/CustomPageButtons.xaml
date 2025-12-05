@@ -17,7 +17,7 @@
             <Button x:Name="CustomButton" 
                 Click="CustomButton_Click"
                 Width="50" Height="50"
-                Background="#540797"
+                Background="{DynamicResource MainColor}"
                 BorderThickness="0"
                 HorizontalAlignment="Right"
                 Cursor="Hand"
@@ -32,9 +32,9 @@
                 <Button.ToolTip>
                     <ToolTip Content="Полная кастомизация" 
                          Placement="Right"
-                         Background="#3B016E"
+                         Background="{DynamicResource AdditionalColor}"
                          Foreground="White"
-                         BorderBrush="#540797"/>
+                         BorderBrush="{DynamicResource MainColor}"/>
                 </Button.ToolTip>
 
                 <Image Source="/Images/Icons/Custom_Icon.png" 
@@ -46,7 +46,7 @@
         <Button x:Name="ExportProfileButton" 
                 Click="ExportProfileButton_Click"
                 Width="50" Height="50"
-                Background="#540797"
+                Background="{DynamicResource MainColor}"
                 BorderThickness="0"
                 HorizontalAlignment="Left"
                 Cursor="Hand"
@@ -61,9 +61,9 @@
             <Button.ToolTip>
                 <ToolTip Content="Экспортировать профиль с настройками" 
                          Placement="Right"
-                         Background="#3B016E"
+                         Background="{DynamicResource AdditionalColor}"
                          Foreground="White"
-                         BorderBrush="#540797"/>
+                         BorderBrush="{DynamicResource MainColor}"/>
             </Button.ToolTip>
 
             <Image Source="/Images/Icons/Export_Icon.png" 
@@ -76,7 +76,7 @@
             <Button x:Name="SettingsClaimButton" 
                 Click="SettingsClaimButton_Click"
                 Width="50" Height="50"
-                Background="#540797"
+                Background="{DynamicResource MainColor}"
                 BorderThickness="0"
                 HorizontalAlignment="Left"
                 Cursor="Hand"
@@ -91,9 +91,9 @@
                 <Button.ToolTip>
                     <ToolTip Content="Применить настройки" 
                          Placement="Right"
-                         Background="#3B016E"
+                         Background="{DynamicResource AdditionalColor}"
                          Foreground="White"
-                         BorderBrush="#540797"/>
+                         BorderBrush="{DynamicResource MainColor}"/>
                 </Button.ToolTip>
 
                 <Image Source="/Images/Icons/OK_Icon.png" 
@@ -104,7 +104,7 @@
             <Button x:Name="SettingsUnclaimButton" 
                 Click="SettingsUnclaimButton_Click"
                 Width="50" Height="50"
-                Background="#540797"
+                Background="{DynamicResource MainColor}"
                 BorderThickness="0"
                 HorizontalAlignment="Right"
                 Cursor="Hand"
@@ -119,9 +119,9 @@
                 <Button.ToolTip>
                     <ToolTip Content="Отменить настройки" 
                          Placement="Right"
-                         Background="#3B016E"
+                         Background="{DynamicResource AdditionalColor}"
                          Foreground="White"
-                         BorderBrush="#540797"/>
+                         BorderBrush="{DynamicResource MainColor}"/>
                 </Button.ToolTip>
 
                 <Image Source="/Images/Icons/Bad_Icon.png" 

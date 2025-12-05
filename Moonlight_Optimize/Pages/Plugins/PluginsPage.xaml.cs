@@ -205,11 +205,22 @@ namespace Moonlight_Optimize.Pages.Plugins
 
                 else if (AppState.ActiveButtonPlugin == ButtonPluginPerfomance)
                 {
-                    
+
                 }
 
                 else if (AppState.ActiveButtonPlugin == ButtonPluginTimeInGame)
                 {
+                    TogglePlugin
+                    (
+                        () => !AppState.TimeWindowIsActive,
+                        () =>
+                        {
+                            AppState.TimeWindowInstance = new Time();
+                            AppState.TimeWindowInstance.Show();
+                        },
+                        () => AppState.TimeWindowInstance?.Close(),
+                        isActive => AppState.TimeWindowIsActive = isActive
+                    );
 
                 }
 

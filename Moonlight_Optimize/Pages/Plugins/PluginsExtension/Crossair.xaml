@@ -8,11 +8,11 @@
     <Grid>
         <Canvas Width="30" Height="30" HorizontalAlignment="Center" VerticalAlignment="Center">
             <Line X1="30" Y1="15" X2="0" Y2="15"
-                  Stroke="#FFFFFF"
+                  Stroke="{DynamicResource MainColor}"
                   StrokeThickness="1"></Line>
 
             <Line X1="15" Y1="30" X2="15" Y2="0"
-                  Stroke="#FFFFFF"
+                  Stroke="{DynamicResource MainColor}"
                   StrokeThickness="1"></Line>
         </Canvas>
     </Grid>

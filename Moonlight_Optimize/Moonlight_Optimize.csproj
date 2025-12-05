@@ -32,22 +32,13 @@
     <None Remove="Images\Decoration_Block_2.png" />
     <None Remove="Images\Edit_Icon.png" />
     <None Remove="Images\Export_Icon.png" />
-    <None Remove="Images\Games\Counter-Strike %281%29.png" />
-    <None Remove="Images\Games\Counter-Strike.png" />
     <None Remove="Images\Games\CS_2_Logo.png" />
-    <None Remove="Images\Games\CS_GAME.png" />
-    <None Remove="Images\Games\Cyberpunk.png" />
-    <None Remove="Images\Games\CYBERPUNK_GAME.png" />
-    <None Remove="Images\Games\Fortnite.png" />
-    <None Remove="Images\Games\FORTNITE_GAME.png" />
+    <None Remove="Images\Games\Cyberpunk_Logo.png" />
+    <None Remove="Images\Games\Fortnite_Logo.png" />
     <None Remove="Images\Games\GTA 5.png" />
-    <None Remove="Images\Games\GTA_5.png" />
     <None Remove="Images\Games\GTA_5_Logo.png" />
-    <None Remove="Images\Games\GTA_GAME.png" />
-    <None Remove="Images\Games\Squad.png" />
-    <None Remove="Images\Games\SQUAD_GAME.png" />
-    <None Remove="Images\Games\Valorant.png" />
-    <None Remove="Images\Games\VALORANT_GAME.png" />
+    <None Remove="Images\Games\Squad_Logo.png" />
+    <None Remove="Images\Games\Valorant_Logo.png" />
     <None Remove="Images\Girlyanda.png" />
     <None Remove="Images\HyrlyandInSwitch.png" />
     <None Remove="Images\Icons\Buy_Icon.png" />
@@ -117,7 +108,19 @@
     <Content Include="Images\Games\CS_2_Logo.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Images\Games\Cyberpunk_Logo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Games\Fortnite_Logo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Images\Games\GTA_5_Logo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Games\Squad_Logo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\Games\Valorant_Logo.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Icons\AddProfile_Icon.png">
@@ -172,45 +175,6 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Icons\Export_Icon.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Images\Games\Counter-Strike (1).png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Images\Games\Counter-Strike.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Images\Games\CS_GAME.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Images\Games\Cyberpunk.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Images\Games\CYBERPUNK_GAME.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Images\Games\Fortnite.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Images\Games\FORTNITE_GAME.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Images\Games\GTA_5.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Images\Games\GTA_GAME.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Images\Games\Squad.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Images\Games\SQUAD_GAME.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Images\Games\Valorant.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Images\Games\VALORANT_GAME.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Settings\Girlyanda.png">

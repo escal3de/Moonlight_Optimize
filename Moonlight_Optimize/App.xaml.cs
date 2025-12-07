@@ -1,7 +1,6 @@
 ﻿using Moonlight_Optimize.DialogBoxes;
 using Moonlight_Optimize.Tools;
-using System.Configuration;
-using System.Data;
+using System.Diagnostics;
 using System.IO;
 using System.Text.Json;
 using System.Windows;
@@ -89,8 +88,19 @@ namespace Moonlight_Optimize
 
         protected override void OnStartup(StartupEventArgs e)
         {
-            LoadSettings();
+            Process currentProcess = Process.GetCurrentProcess();
 
+            Process[] processes = Process.GetProcessesByName(currentProcess.ProcessName);
+
+            if (processes.Length > 1)
+            {
+                new ErrorDialog("Программа уже запущена.").ShowDialog();
+
+                Shutdown();
+                return;
+            }
+
+            LoadSettings();
             base.OnStartup(e);
         }
     }

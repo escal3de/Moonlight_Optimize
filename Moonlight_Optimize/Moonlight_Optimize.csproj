@@ -32,11 +32,9 @@
     <None Remove="Images\Decoration_Block_2.png" />
     <None Remove="Images\Edit_Icon.png" />
     <None Remove="Images\Export_Icon.png" />
-    <None Remove="Images\Games\CS_2_Logo.png" />
     <None Remove="Images\Games\Cyberpunk_Logo.png" />
     <None Remove="Images\Games\Fortnite_Logo.png" />
     <None Remove="Images\Games\GTA 5.png" />
-    <None Remove="Images\Games\GTA_5_Logo.png" />
     <None Remove="Images\Games\Squad_Logo.png" />
     <None Remove="Images\Games\Valorant_Logo.png" />
     <None Remove="Images\Girlyanda.png" />
@@ -105,7 +103,7 @@
     <Content Include="Images\Decorations\Telegram_Logo.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Games\CS_2_Logo.png">
+    <Content Include="Images\Games\CS_Logo.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Games\Cyberpunk_Logo.png">
@@ -114,7 +112,7 @@
     <Content Include="Images\Games\Fortnite_Logo.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Images\Games\GTA_5_Logo.png">
+    <Content Include="Images\Games\GTA_Logo.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\Games\Squad_Logo.png">

@@ -74,7 +74,7 @@
                      HorizontalScrollBarVisibility="Disabled"
                      IsReadOnly="True"
                      Focusable="False"
-                     Cursor="">
+                     Cursor="Arrow">
                 <TextBox.Resources>
                     <Style TargetType="ScrollViewer">
                         <Setter Property="OverridesDefaultStyle" Value="True"/>
@@ -96,7 +96,7 @@
                                                                       Background="Transparent"
                                                                       BorderThickness="0">
                                                             <TextBlock Text="▼" 
-                                                                       Foreground="#8A2BE2" 
+                                                                       Foreground="{DynamicResource AdditionalColor}" 
                                                                        FontSize="8"
                                                                        HorizontalAlignment="Center"
                                                                        VerticalAlignment="Center"/>
@@ -107,7 +107,7 @@
                                                           Background="Transparent"
                                                           BorderThickness="0">
                                                             <TextBlock Text="▲" 
-                                                                       Foreground="#8A2BE2" 
+                                                                       Foreground="{DynamicResource AdditionalColor}" 
                                                                        FontSize="8"
                                                                        HorizontalAlignment="Center"
                                                                        VerticalAlignment="Center"/>

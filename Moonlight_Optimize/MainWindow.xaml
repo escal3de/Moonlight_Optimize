@@ -394,7 +394,7 @@
                         <Button.ToolTip>
                             <ToolTip Content="Наш Telegram канал" 
                                      Placement="Right"
-                                     Background="#3B016E"
+                                     Background="{DynamicResource AdditionalColor}"
                                      Foreground="White"
                                      BorderBrush="{DynamicResource MainColor}"/>
                         </Button.ToolTip>
@@ -416,7 +416,7 @@
                         <Button.ToolTip>
                             <ToolTip Content="YouTube канал разработчика" 
                                      Placement="Right"
-                                     Background="#3B016E"
+                                     Background="{DynamicResource AdditionalColor}"
                                      Foreground="White"
                                      BorderBrush="{DynamicResource MainColor}"/>
                         </Button.ToolTip>
@@ -438,7 +438,7 @@
                         <Button.ToolTip>
                             <ToolTip Content="TikTok разработчика" 
                                      Placement="Right"
-                                     Background="#3B016E"
+                                     Background="{DynamicResource AdditionalColor}"
                                      Foreground="White"
                                      BorderBrush="{DynamicResource MainColor}"/>
                         </Button.ToolTip>

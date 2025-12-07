@@ -5,29 +5,43 @@
       Width="535" Height="310">
 
     <Border Background="{DynamicResource MainColor}"
-            CornerRadius="15">
-        <Grid>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"></ColumnDefinition>
-                <ColumnDefinition Width="10"></ColumnDefinition>
-                <ColumnDefinition Width="5"></ColumnDefinition>
-            </Grid.ColumnDefinitions>
-
-            <!--Слайдер-->
-            <Border Background="#FFFFFF" 
-                    Width="7" 
-                    Height="140" 
-                    CornerRadius="5"
-                    Grid.Column="1"
-                    Cursor="Hand"
-                    x:Name="Slider"
-                    VerticalAlignment="Top" Margin="2,13,1,0">
-            </Border>
-
+            CornerRadius="15" Width="535" Height="310">
+        <ScrollViewer VerticalScrollBarVisibility="Auto"
+                      Margin="5">
+            <ScrollViewer.Resources>
+                <Style TargetType="ScrollBar">
+                    <Setter Property="Background" Value="#1E1E1E"/>
+                    <Setter Property="BorderBrush" Value="Transparent"/>
+                    <Setter Property="Width" Value="8"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="ScrollBar">
+                                <Grid>
+                                    <Track x:Name="PART_Track" IsDirectionReversed="True">
+                                        <Track.Thumb>
+                                            <Thumb x:Name="Thumb">
+                                                <Thumb.Template>
+                                                    <ControlTemplate TargetType="Thumb">
+                                                        <Border CornerRadius="5" 
+                                                    Background="{DynamicResource AdditionalColor}"
+                                                    Margin="2"
+                                                    Width="10"/>
+                                                    </ControlTemplate>
+                                                </Thumb.Template>
+                                            </Thumb>
+                                        </Track.Thumb>
+                                    </Track>
+                                </Grid>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </ScrollViewer.Resources>
+            
             <Grid Grid.Column="0" Margin="10">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*"></RowDefinition>
-                    <RowDefinition Height="20"></RowDefinition>
+                    <RowDefinition Height="10"></RowDefinition>
                     <RowDefinition Height="*"></RowDefinition>
                 </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
@@ -297,6 +311,6 @@
                     </Button.Effect>
                 </Button>
             </Grid>
-        </Grid>
+        </ScrollViewer>
     </Border>
 </Page>

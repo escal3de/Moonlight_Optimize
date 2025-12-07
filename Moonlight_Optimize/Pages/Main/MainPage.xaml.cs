@@ -1,12 +1,10 @@
 ﻿using Moonlight_Optimize.DialogBoxes;
 using Moonlight_Optimize.Games;
-using Moonlight_Optimize.Tools;
-using System.Diagnostics;
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Animation;
 using System.Windows.Media.Effects;
 using System.Windows.Media.Imaging;
 
@@ -20,19 +18,19 @@ namespace Moonlight_Optimize.Pages
 
             List<Button> buttons = new List<Button>
             {
-                CreateGameButton("CS", new BitmapImage(new Uri("/Images/Games/CS_2_Logo.png", UriKind.Relative))),
-                CreateGameButton("Fortnite", new BitmapImage(new Uri("/Images/Games/Fortnite_Logo.png", UriKind.Relative))),
-                CreateGameButton("GTA", new BitmapImage(new Uri("/Images/Games/GTA_5_Logo.png", UriKind.Relative))),
-                CreateGameButton("Valorant", new BitmapImage(new Uri("/Images/Games/Valorant_Logo.png", UriKind.Relative))),
-                CreateGameButton("Squad", new BitmapImage(new Uri("/Images/Games/Squad_Logo.png", UriKind.Relative))),
-                CreateGameButton("Cyberpunk", new BitmapImage(new Uri("/Images/Games/Cyberpunk_Logo.png", UriKind.Relative))),
-                CreateGameButton("Cyberpunk")
+                CreateGameButton("CS"),
+                CreateGameButton("Fortnite"),
+                CreateGameButton("GTA"),
+                CreateGameButton("Valorant"),
+                CreateGameButton("Squad"),
+                CreateGameButton("Cyberpunk"),
+                CreateGameButton("Cyberpun")
             };
 
-            OverflowGrid(buttons); // добавить еще дистинкт, чтобы оставлять только универсальные игры
+            OverflowGrid(buttons.Distinct(new GameButtonIEqualityComparer()).ToList());
         }
 
-        private Button CreateGameButton(string gameId, ImageSource? imagePath = null)
+        private Button CreateGameButton(string gameId)
         {
             Button button = new Button
             {
@@ -50,6 +48,15 @@ namespace Moonlight_Optimize.Pages
             };
             button.Click += ButtonGame_Click;
 
+            button.ToolTip = new ToolTip
+            {
+                Content = gameId,
+                Placement = System.Windows.Controls.Primitives.PlacementMode.Right,
+                Background = Application.Current.Resources["MainColor"] as SolidColorBrush,
+                Foreground = new SolidColorBrush(Colors.White),
+                BorderBrush = Application.Current.Resources["AdditionalColor"] as SolidColorBrush,
+            };
+
             Style borderStyle = new Style(typeof(Border));
             borderStyle.Setters.Add(new Setter(Border.CornerRadiusProperty, new CornerRadius(15)));
 
@@ -64,7 +71,7 @@ namespace Moonlight_Optimize.Pages
 
             Image image = new Image
             {
-                Source = imagePath,
+                Source = GetImage(gameId),
                 Width = 100,
                 Height = 100
             };
@@ -94,8 +101,31 @@ namespace Moonlight_Optimize.Pages
             return button;
         }
 
+        private BitmapImage GetImage(string gameId)
+        {
+            string path = $"/Images/Games/{gameId}_Logo.png";
+            string plug = "/Images/Icons/Question_Icon.png";
+
+            try
+            {
+                var streamInfo = Application.GetResourceStream(new Uri(path, UriKind.Relative));
+                return new BitmapImage(new Uri(path, UriKind.Relative));
+            }
+
+            catch
+            {
+                return new BitmapImage(new Uri(plug, UriKind.Relative));
+            }
+        }
+
         private void OverflowGrid(List<Button> gameButtons)
         {
+            if (gameButtons.Count == 0)
+            {
+                NotDetectedGameErrorText.Visibility = Visibility.Visible;
+                return;
+            }
+
             GamesGrid.Children.Clear();
 
             int buttonsAmount = gameButtons.Count;
